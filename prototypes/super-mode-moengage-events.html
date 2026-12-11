@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Mode MoEngage events</title>
+<meta name="claude:search" content="An event tracking spec for a study-plan feature called Super Mode, listing the MoEngage events and attributes to send when a plan is created, each morning, for planned tests and at the end of each day. Attribute tables include deep links to the next item and to Super Mode, followed by user profile attributes, suggested extra events, edge cases and open questions. Also known as an analytics tracking plan or event taxonomy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a tracking spec for engineers and the CRM team, in the app's own research-page style
+   IDEA the app team's Figma research sheet: white rounded cards on a cool grey canvas, blue for what matters
+   PICTURE the figure row in a blue tint card, like the readiness card in the payment screens
+   COLOUR canvas #f4f6fa, white cards, navy ink #182033, slate #64748b, primary #008dff, green chips #dcfce7/#15803d
+   TYPE Poppins throughout, 600-700 for titles; Geist Mono only for event and attribute names
+   LAYOUT title and figures across the top, sticky section links, one card per section; phone stacks tables */
+:root{color-scheme:light dark;--page:light-dark(#f4f6fa,#0e1320);--bg:light-dark(#ffffff,#161d2d);--ink:light-dark(#182033,#e8edf5);--mut:light-dark(#64748b,#94a3b8);--rule:light-dark(#e2e8f0,#263045);--tint:light-dark(#f5faff,#122238);--tintb:light-dark(#e0efff,#1d3a5c);--sel:light-dark(#e2f2ff,#15304f);--pri:light-dark(#008dff,#4fb0ff);--prib:light-dark(#71bfff,#2d7fc4);--gbg:light-dark(#dcfce7,#12321f);--gink:light-dark(#15803d,#6ee79a);--card:light-dark(#f8fafc,#111827)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(14px,2vw,24px);padding-left:max(4vw,12px);padding-right:max(4vw,12px)}
+.in{max-width:1240px;margin:0 auto}
+section .in{background:var(--bg);border:1px solid var(--rule);border-radius:24px;padding:clamp(20px,3vw,36px)}
+.top{padding-top:clamp(28px,4vw,48px)}
+h1{font-weight:700;font-size:clamp(30px,4.2vw,44px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance;max-width:22ch}
+h2{font-weight:600;font-size:24px;line-height:1.25;margin:0 0 8px;text-wrap:balance}
+h3{font-weight:600;font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+.lede{font-size:16px;color:var(--mut);max-width:72ch;margin-bottom:22px}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:4px 16px;background:var(--tint);border:1px solid var(--tintb);border-radius:16px;padding:16px 20px;margin-bottom:8px}
+.figs div{padding:6px 0}
+.figs b{display:block;font-size:clamp(26px,3.2vw,36px);font-weight:600;line-height:1.15;color:var(--pri);white-space:nowrap}
+.figs span{color:var(--mut);font-size:13px}
+nav.scroll{display:flex;gap:6px 8px;padding:10px max(4vw,12px);background:var(--page);white-space:nowrap;font-size:14px}
+nav a{color:var(--pri);font-weight:500;text-decoration:none;padding:6px 14px;flex:none;border:1px solid var(--tintb);background:var(--bg);border-radius:20px}
+nav a:hover,nav a:focus-visible{background:var(--sel);border-color:var(--prib);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2;flex-wrap:wrap}}
+.ev{margin-top:30px;padding-top:24px;border-top:1px solid var(--rule)}
+.ev:first-of-type{margin-top:18px}
+.ev h3 code{font-size:19px;font-weight:500}
+.tag{display:inline-block;font:700 11px/1 Poppins,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding:6px 10px;border-radius:20px;margin-left:10px;vertical-align:3px}
+.tag.req{background:var(--pri);color:#fff}.tag.sug{background:var(--gbg);color:var(--gink)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:6px 28px;margin:10px 0 16px;font-size:14px;background:var(--tint);border:1px solid var(--tintb);border-radius:16px;padding:14px 18px}
+.meta b{font-weight:500;display:block;color:var(--pri);font-size:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 4px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;border-bottom:1px solid var(--rule);padding:8px 12px 8px 0}
+td{border-bottom:1px solid var(--rule);padding:10px 12px 10px 0;vertical-align:top}
+td:first-child{white-space:nowrap;font-weight:500}
+td.ty{color:var(--mut);white-space:nowrap}
+td.ex code{color:var(--pri)}
+td a{color:var(--pri);text-decoration:none}td a:hover{text-decoration:underline}
+h4{font-size:16px;font-weight:600;margin:28px 0 6px}
+ol,ul{padding-left:1.3em;max-width:78ch}
+li{margin-bottom:8px}
+li::marker{color:var(--pri);font-weight:600}
+.pre{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:16px;margin:10px 0}
+pre{margin:0;padding:18px;overflow-x:auto;font:13px/1.55 "Geist Mono",ui-monospace,monospace}
+.copy{position:absolute;top:10px;right:10px;min-height:38px;padding:6px 18px;font:600 14px Poppins,sans-serif;background:var(--pri);color:#fff;border:0;border-radius:10px;cursor:pointer}
+.copy:hover{filter:brightness(1.08)}.copy:focus-visible{outline:2px solid var(--prib);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:12px}
+.two>div{background:var(--tint);border:1px solid var(--tintb);border-radius:16px;padding:4px 18px 8px}
+.two h4{color:var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:600px){
+section .in{border-radius:18px}
+table{font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}
+.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;white-space:normal}
+.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px;font-weight:400}
+.stack td:empty{display:none}
+}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+<h1>Super Mode events for MoEngage</h1>
+<p class="lede">Send five events from the backend: one when a plan is created, a morning snapshot of the open day, two follow-ups when that day holds tests, and an end-of-day summary. Keep the user attributes below current so campaigns can segment without reading events, and add the suggested events to cover onboarding drop-off, pace changes and plan edits.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#events">Events at a glance</a><a href="#common">Common attributes</a><a href="#ev-plan">Plan created</a><a href="#ev-snapshot">Day snapshot</a><a href="#ev-assess">Assessments planned</a><a href="#ev-test">Test planned</a><a href="#ev-summary">Day summary</a><a href="#profile">User attributes</a><a href="#suggested">Suggested events</a><a href="#edge">Edge cases</a><a href="#build">Implementation</a><a href="#questions">Open questions</a>
+</nav>
+
+<section class="band" id="events"><div class="in">
+<h2>Five backend events describe the plan and every study day</h2>
+<p>All five are sent server-side, because the morning and night events must reach students who never open the app that day. Names use the <code>sm_</code> prefix and snake case.</p>
+<div id="glance"></div>
+
+<h2 id="common" style="margin-top:40px">Every Super Mode event carries the same plan context</h2>
+<p>Send these on every <code>sm_</code> event, asked for or suggested, so any campaign can filter by NORCET, hours or phase without joining events.</p>
+<div id="commonT"></div>
+
+<div id="evs"></div>
+
+<h4>Sample payload: <code>sm_day_snapshot</code> on a half-done day</h4>
+<p class="note">The student opened Day 12 yesterday, finished one video and its QBank, and stopped. Values are examples.</p>
+<div class="pre"><button class="copy" id="copyBtn" type="button">Copy</button><pre id="sample"></pre></div>
+</div></section>
+
+<section class="band" id="profile"><div class="in">
+<h2>User attributes keep each student's current state on their profile</h2>
+<p>Events say what happened; profile attributes say where the student stands now. Update them in the same jobs that send the snapshot and summary, and on plan edits and access changes. MoEngage segments and campaign filters read these directly.</p>
+<div id="profileT"></div>
+</div></section>
+
+<section class="band" id="suggested"><div class="in">
+<h2>Suggested events close the gaps the PRD's flows open</h2>
+<p>Each one maps to a step in the PRD that the five events above can't see: onboarding drop-off, admin grants ending, silent pace downgrades and plan edits. Start with the first two groups.</p>
+<div id="sugT"></div>
+</div></section>
+
+<section class="band" id="edge"><div class="in">
+<h2>Rules in the PRD that change what the events must say</h2>
+<div class="two" id="edgeL"></div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<h2>Implementation notes</h2>
+<ul id="buildL"></ul>
+</div></section>
+
+<section class="band" id="questions" style="padding-bottom:48px"><div class="in">
+<h2>Decisions needed before build</h2>
+<ol id="qL"></ol>
+<p class="note">Written 11 Dec 2026 from the Super Mode PRD (backend as of 9 Dec 2026). Example values are illustrative.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=s=>`<code>${s}</code>`;
+const table=(heads,rows,cls)=>`<div class="scroll"><table class="stack"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${heads[i]}"${cls&&cls[i]?` class="${cls[i]}"`:''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const attrT=rows=>table(['Attribute','Type','Example','Notes'],rows.map(r=>[C(r[0]),r[1],r[2]===''?'':C(r[2]),r[3]||'']),[0,'ty','ex',0]);
+
+const COMMON=[
+['plan_id','String','sm_88213','Stable for the life of a plan'],
+['norcet_name','String','NORCET 13',''],
+['norcet_exam_date','Date','2027-09-12',''],
+['daily_hours','Number','6','1 to 6'],
+['plan_phase','String','learn','learn or revision'],
+['day_number','Number','12','The Nth day studied, not a calendar date'],
+['total_days','Number','166','From the same forecast as the Weekly view'],
+['access_source','String','gold_rollout','gold_rollout or admin_grant'],
+['super_mode_link','String','nprep://super-mode/today','Deep link to the Super Mode Today screen; onboarding if no plan yet'],
+['event_source','String','server','server or app']];
+
+const EV=[
+{id:'ev-plan',name:'sm_plan_created',when:'Once, when the student confirms hours and the plan is saved',by:'Backend, on plan save',per:'Once per plan',
+why:'Start of the plan journey: welcome message, cohort by NORCET and hours, plan fit.',
+attrs:[
+['degree','String','B.Sc Nursing','From onboarding step 1'],
+['year_of_study','String','4th year',''],
+['expected_passout','Date','2027-07-31','Year plus the July session end'],
+['norcet_id','String','norcet_13',''],
+['study_days_left','Number','276','Days to exam minus live-test days'],
+['live_test_days','Number','2','Live-test dates removed from study days'],
+['finish_date','Date','2027-05-24','Forecast finish of learning'],
+['fits_before_exam','Boolean','true','False for the 2 h on NORCET 13 case in the PRD'],
+['daily_minutes','Number','360',''],
+['subjects_total','Number','24',''],
+['gold_subjects','Number','9','Subjects planned at Gold depth'],
+['rr_subjects','Number','8','At Rapid Revision depth'],
+['pyq_only_subjects','Number','7','At PYQ-only depth'],
+['pyq_rationed','Boolean','false','True when even PYQ-only did not fit and PYQs were handed out by importance'],
+['first_subject','String','Medical Surgical Nursing',''],
+['first_subject_depth','String','gold','gold, rr or pyq_only'],
+['subject_order','Array of strings','["Medical Surgical Nursing", …]','All 24, in plan order'],
+['is_first_plan','Boolean','true','False when re-created after an earlier plan'],
+['access_end_date','Date','','Admin grants only; empty for rollout']]},
+
+{id:'ev-snapshot',name:'sm_day_snapshot',when:'Every morning at 06:00 IST, for every active plan whose exam has not passed',by:'Backend, scheduled job',per:'1 a day',
+why:'One event holds the whole open day: what is planned, what is already done, what is pending, and how long it takes. Drives the morning push and in-app card.',
+attrs:[
+['snapshot_date','Date','2026-12-23','The calendar date of this send'],
+['day_status','String','in_progress','not_started, in_progress, forecast or live_test'],
+['is_forecast','Boolean','false','True when the next day is not built yet; the list comes from the Weekly forecast and can change when it is built'],
+['is_carry_over','Boolean','true','Day N was opened on an earlier date and is not finished'],
+['day_opened_on','Date','2026-12-22','Empty when forecast'],
+['days_open','Number','2','Calendar days this Day N has stayed open'],
+['day_type','String','learn','learn, pyq_test, weak_area_test, revision or live_test'],
+['subject_name','String','Medical Surgical Nursing','One subject per day'],
+['subject_position','Number','1','Place in plan order, 1 to 24'],
+['subject_depth','String','gold','gold, rr or pyq_only'],
+['subject_progress_pct','Number','34',''],
+['planned_minutes','Number','143','Sum of item estimates; up to 80% of daily hours'],
+['done_minutes','Number','42','Estimates of items already done'],
+['pending_minutes','Number','101',''],
+['time_spent_minutes','Number','47','Actual watch and attempt time, if tracked'],
+['items_total','Number','6','Excludes the daily quiz'],
+['items_done','Number','2',''],
+['items_pending','Number','4',''],
+['videos_planned','Array of strings','["Cardiac assessment", "Heart failure", "Arrhythmias"]','Titles in day order'],
+['videos_done','Array of strings','["Cardiac assessment"]',''],
+['videos_pending','Array of strings','["Heart failure", "Arrhythmias"]',''],
+['qbanks_planned','Array of strings','["Cardiac assessment", …]','Same three arrays for QBanks'],
+['qbanks_done / qbanks_pending','Array of strings','',''],
+['tests_planned / tests_done / tests_pending','Array of strings','','Filled on test and revision days'],
+['pending_item_ids','Array of strings','["v_4471", "q_9120", …]','For deep links'],
+['video_count / qbank_count / test_count','Number','3 / 3 / 0','Planned, as single values for push copy'],
+['next_item_title','String','Heart failure','What the sticky button opens'],
+['next_item_type','String','video','video, qbank or test'],
+['next_item_link','String','nprep://super-mode/day/12/item/v_4471','Deep link that opens the next item inside Super Mode; the Today screen when is_forecast is true'],
+['in_progress_item_title','String','Heart failure','The “Continue watching” item; empty if none'],
+['in_progress_item_link','String','nprep://super-mode/day/12/item/v_4471?resume=1','Resumes where they stopped; empty if none'],
+['has_getting_started','Boolean','false','Day 1 only'],
+['daily_quiz_available','Boolean','true','Not counted in items'],
+['on_track','Boolean','true',''],
+['finish_date','Date','2027-05-24',''],
+['streak_days','Number','11',''],
+['has_assessment','Boolean','false','True means the two test events follow']]},
+
+{id:'ev-assess',name:'sm_day_assessments_planned',when:'Right after the snapshot, only when the open day holds a PYQ test, weak-area test, subject test, Rapid Revision videos or a live test',by:'Backend, same job',per:'0 or 1 a day',
+why:'Flags for test and revision days, so campaigns can say “Your PYQ test is today” without parsing arrays.',
+attrs:[
+['snapshot_date','Date','2027-05-30',''],
+['day_start_date','Date','2027-05-30','When this Day N was first opened; today if forecast'],
+['day_type','String','revision',''],
+['first_item_type','String','pyq_test','The day\'s first item'],
+['first_item_title','String','PYQ test · Mixed',''],
+['first_item_link','String','nprep://super-mode/day/171/item/t_60218','Opens the first item'],
+['pyq_test_planned','Boolean','true',''],
+['weak_area_test_planned','Boolean','false',''],
+['subject_test_planned','Boolean','true','Revision days'],
+['rr_videos_planned','Boolean','true','Revision days'],
+['rr_video_count','Number','2',''],
+['norcet_daily_test_planned','Boolean','false','True once PYQs run out in revision'],
+['live_test_today','Boolean','false',''],
+['tests_count','Number','2','Equals the number of sm_test_planned that follow'],
+['revision_subject','String','Pharmacology','The weekday\'s subject on revision days'],
+['weekday','String','Tuesday',''],
+['weak_topics_count','Number','7','Open weak topics now'],
+['weak_topics','Array of strings','["Antibiotics", "Diuretics", …]','Those picking today\'s RR videos'],
+['skips_left','Number','3','Weak-area skips left of 5']]},
+
+{id:'ev-test',name:'sm_test_planned',when:'Right after the assessments event, one per test in the open day',by:'Backend, same job',per:'0 to 2 a day',
+why:'Everything about one test: subject, size, length, attempts so far and pass rules. Lets each test get its own reminder.',
+attrs:[
+['test_id','String','t_55102',''],
+['test_type','String','weak_area','pyq, weak_area, revision_subject, norcet_daily or live_test'],
+['test_name','String','Weak areas · Community Health Nursing',''],
+['test_link','String','nprep://super-mode/day/14/item/t_55102','Opens this test inside Super Mode'],
+['subject_name','String','Community Health Nursing','Empty for mixed tests'],
+['question_count','Number','40','PYQ tests cap at 100'],
+['planned_minutes','Number','60','45 s a question plus 30 min review'],
+['time_limit_minutes','Number','30','Timer on the test engine, if set'],
+['attempt_number','Number','2','The attempt a start today would be'],
+['previous_attempts','Number','1','Weak-area tests can be retaken'],
+['last_score_pct','Number','58','Empty if never attempted'],
+['best_score_pct','Number','58',''],
+['pass_mark_pct','Number','70','Weak-area only'],
+['can_skip','Boolean','true','Weak-area only'],
+['skips_used','Number','2',''],
+['skips_left','Number','3',''],
+['pass_on_finish','Boolean','false','True once all skips are used: finishing counts as passed'],
+['source_topics','Array of strings','["Epidemiology", "Biostatistics"]','Weak-area topics the test draws from'],
+['pyq_sources','Array of strings','["Prelims", "Mains"]','PYQ tests'],
+['is_two_day','Boolean','false','Live tests across two dates'],
+['snapshot_date','Date','2026-12-24','']]},
+
+{id:'ev-summary',name:'sm_day_summary',when:'Every night at 23:30 IST, for every active plan, also when nothing was done',by:'Backend, scheduled job',per:'1 a day',
+why:'What was completed today and what is still pending. Sending it on empty days is what makes missed-day campaigns possible.',
+attrs:[
+['summary_date','Date','2026-12-23',''],
+['active_today','Boolean','true','False when nothing was done'],
+['day_numbers_worked','Array of numbers','[12, 13]','More than one when the student used “Start next day”'],
+['days_completed_today','Number','1',''],
+['day_completed','Boolean','true','Whether this morning\'s open day was finished'],
+['open_day_at_end','Number','13','The Day N waiting tomorrow'],
+['day_type','String','learn',''],
+['subject_name','String','Medical Surgical Nursing',''],
+['planned_minutes','Number','143','For this morning\'s open day'],
+['done_minutes_today','Number','143',''],
+['time_spent_minutes','Number','156','If tracked'],
+['completion_pct','Number','100','Of this morning\'s open day'],
+['items_done_today','Number','4',''],
+['videos_done_today / qbanks_done_today / tests_done_today','Array of strings','["Heart failure", …]',''],
+['items_pending','Number','0','Still open at 23:30'],
+['videos_pending / qbanks_pending / tests_pending','Array of strings','[]',''],
+['pending_minutes','Number','0',''],
+['carry_over','Boolean','false','True when Day N stays open into tomorrow'],
+['next_item_title','String','Heart failure','First pending item of the open day; empty if the day is done'],
+['next_item_link','String','nprep://super-mode/day/12/item/v_4471','For a “pick up where you left off” push; the Today screen when the day is done'],
+['tests_submitted_today','Number','0',''],
+['avg_score_today','Number','','Empty without tests'],
+['weak_topics_added / weak_topics_cleared','Number','3 / 1',''],
+['daily_quiz_done','Boolean','true',''],
+['streak_days','Number','12',''],
+['streak_broken','Boolean','false',''],
+['on_track','Boolean','true',''],
+['finish_date','Date','2027-05-24','']]}];
+
+const PROFILE=[
+['sm_active','Boolean','Can use Super Mode and has a live plan'],
+['sm_access_source','String','gold_rollout or admin_grant'],
+['sm_access_end_date','Date','Admin grants'],
+['sm_plan_id','String',''],
+['sm_norcet','String','NORCET 13'],
+['sm_exam_date','Date',''],
+['sm_daily_hours','Number',''],
+['sm_plan_created_on','Date',''],
+['sm_phase','String','learn or revision'],
+['sm_current_day','Number','Day N open now'],
+['sm_total_days','Number',''],
+['sm_finish_date','Date',''],
+['sm_on_track','Boolean',''],
+['sm_current_subject','String',''],
+['sm_current_depth','String','gold, rr or pyq_only'],
+['sm_subjects_done','Number','Of 24'],
+['sm_streak','Number',''],
+['sm_last_study_date','Date','Last date any item was completed'],
+['sm_pending_minutes','Number','Left in the open day'],
+['sm_next_item_title','String','For campaigns not triggered by an event'],
+['sm_next_item_link','String','Deep link to that item'],
+['sm_weak_topics','Number','Open weak topics'],
+['sm_skips_left','Number','Weak-area skips left'],
+['sm_plan_edits','Number','Times Edit plan was saved']];
+
+const SUG=[
+['Onboarding and access','sm_entry_viewed','App: the home card shows (<code>can_use</code> is true)','entry_point','Top of the funnel: who sees Super Mode against who starts'],
+['Onboarding and access','sm_onboarding_started','App: first onboarding screen','had_degree_on_file',''],
+['Onboarding and access','sm_norcet_list_viewed','App: NORCET step','norcets_shown, none_available','Counts students who hit “no NORCET available for you”'],
+['Onboarding and access','sm_hours_preview_viewed','App: hours step','options_seen, options_not_fitting, hours_selected','Shows how often a chosen option does not fit the exam'],
+['Onboarding and access','sm_plan_blocked','Backend: under 1 hour of total time','minutes_available','The one hard block'],
+['Onboarding and access','sm_access_granted / sm_access_removed','Backend: admin grant, rollout admission, grant end, kill switch','source, end_date, reason','Tags pilot cohorts; stops campaigns when access ends'],
+['Onboarding and access','sm_access_ending','Backend: 3 days before an admin grant ends','end_date','Renewal or GOLD upgrade message'],
+['Day and item progress','sm_day_opened','Backend: Day N is built and frozen','opened_via (new_date or start_next_day), depth_changed','Gives the real list after a forecast snapshot'],
+['Day and item progress','sm_item_completed','Backend: video at 80%, QBank full attempt, test submit','item_type, item_title, subject_name, planned_minutes','Real-time nudges: “2 items left today”'],
+['Day and item progress','sm_fix_my_misses_started','App: QBank “Fix my misses” or “Reattempt”','qbank_title, misses_count, mode',''],
+['Subject cycle and tests','sm_subject_started','Backend: first item of a new subject','subject_name, position, depth',''],
+['Subject cycle and tests','sm_weak_area_test_skipped','Backend: Skip tapped','skips_used, skips_left','Skips run out after 5'],
+['Subject cycle and tests','sm_subject_completed','Backend: weak-area step passed or skipped','subject_name, depth, days_taken, pyq_score_pct, weak_area_result',''],
+['Subject cycle and tests','sm_phase_changed','Backend: learning ends, revision starts','day_number, subjects_done','Switch to revision messaging'],
+['Pace and plan changes','sm_pace_adjusted','Backend: daily pace check changes a depth','direction, subjects_changed, from_depth, to_depth, minutes_short, total_days_before, total_days_after','Today this is invisible to the student; a “you’re behind” message can explain it'],
+['Pace and plan changes','sm_plan_edited','Backend: Edit plan saved','hours_before, hours_after, norcet_before, norcet_after, total_days_before, total_days_after, fits_before_exam',''],
+['Pace and plan changes','sm_live_test_day','Backend: morning of a NORCET live-test date','test_name, already_taken, waiting_day_number','The study day waits until tomorrow'],
+['Pace and plan changes','sm_plan_ended','Backend: exam reached, exam date passed, access removed or plan replaced','reason, final_day_number, subjects_done','Stops the daily events and closes the journey'],
+['Screens','sm_screen_viewed','App: Today, Weekly, Calendar, Roadmap, Day report, Toppers, Edit plan','screen, day_number_viewed','One event with a screen attribute rather than seven'],
+['Screens','sm_banner_clicked','App','banner_id',''],
+['Screens','sm_topper_card_opened','App','card_id','']];
+
+const EDGE=[
+['Day N is not a date.','Every event sends both day_number and a date. A student on Day 12 on 23 Dec may be on Day 12 on 24 Dec too.'],
+['The next day is built on first open, then frozen.','The 06:00 job should not build it: building runs the pace check and freezes the list early. Send the Weekly forecast with is_forecast true, and the real list with sm_day_opened.'],
+['No partial days.','An unfinished Day N carries over. The snapshot splits it into done and pending, with days_open, which covers the half-finished case.'],
+['“Start next day” allows several days in one date.','The summary is per calendar date and lists every Day N worked.'],
+['A live-test date takes the whole day.','day_type is live_test, the test goes out as sm_test_planned with test_type live_test, and the waiting Day N is named. Two-day tests send on both dates.'],
+['The daily quiz belongs to the date.','Keep it out of item counts and minutes; send it as its own booleans.'],
+['Quant and Reasoning have no NORCET PYQs.','They never produce a pyq_test day; do not alert on the gap.'],
+['The pace check can lower depth when a day is built.','The snapshot shows depth as it is now; sm_pace_adjusted says why it changed.'],
+['Edit plan keeps the current subject\'s depth.','Send sm_plan_edited and refresh the profile; the next snapshot picks up the new total_days.'],
+['Weak-area skips run out after 5.','pass_on_finish tells campaigns that finishing is enough.'],
+['Exam passed or access removed.','Stop the 06:00 and 23:30 sends that day and send sm_plan_ended once.'],
+['Plan length is changing (#2921 / #2922 in review).','total_days and finish_date should come from the Weekly forecast. Go live after the merge, or the first weeks of data use the old header formula. Finish dates also still ignore live-test days.']];
+
+const BUILD=[
+'Send scheduled and completion events from the backend planner module (<code>dynamic-planner</code>) through MoEngage\'s server-side Data API. Send only screen and tap events from the app SDK.',
+'Use the same MoEngage customer ID the app uses, so server and app events land on one profile.',
+'Run the snapshot job at 06:00 IST and the summary job at 23:30 IST, so the summary stays on the same date. Make both times admin settings, like the other Super Mode numbers.',
+'Send snapshot, assessments and test events from one job, in that order, seconds apart. Flows that wait for all three can then trigger on the snapshot.',
+'Send each scheduled event at most once per plan per date, keyed on plan_id, date and event name, so retries never double-send.',
+'Keep each attribute\'s type the same on every send. A Number sent once as a String breaks segments on it.',
+'Use arrays for lists, but always add single values too (counts, next_item_title, first_item_title). Push templates and segment filters work best on single values. Check array support and size limits on your MoEngage plan.',
+'Send dates as ISO 8601 with the +05:30 offset.',
+'Deep links must open the item inside Super Mode, so the completion counts toward the day. If the item is no longer open or the day has changed by the time the student taps, fall back to the Today screen. A link to a locked future day also falls back to Today.',
+'Use super_mode_link as the default click action on every Super Mode push and in-app message; use the item links only where the copy names that item.',
+'Send content titles and IDs only. No names, phone numbers or emails in attributes.',
+'Send only for students where <code>super_mode.can_use</code> is true. Start with the admin-grant pilot before raising <code>FEATURE_SUPER_MODE_PERCENT</code>.'];
+
+const Q=[
+'What deep link format does the app support for the Super Mode Today screen and for a single item inside a day? The nprep://super-mode/… links on this page are placeholders.',
+'Build the day at 06:00, or send a forecast and wait for first open? Building fixes the list but runs the pace check before the student shows up.',
+'Keep sending daily snapshots to students inactive for 14 days or more, or switch them to a weekly re-engagement event?',
+'Does the backend record real watch and attempt time, or only completion? time_spent_minutes depends on it.',
+'Are 06:00 and 23:30 IST the right times? Students who study past midnight will get a summary that misses their late work.',
+'Does the daily quiz go in these events, or stay with the existing quiz events?',
+'Wait for #2921 / #2922 before go-live so total_days and finish_date match the Weekly view?'];
+
+const students=2336,perDay=3.5;
+$('figs').innerHTML=[
+[EV.length,'events asked for'],
+[SUG.length,'suggested events'],
+[PROFILE.length,'user attributes'],
+['~'+(Math.round(students*perDay/100)/10).toFixed(1)+'k','scheduled events a day at full GOLD rollout']
+].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+$('glance').innerHTML=table(['Event','When it fires','How many'],EV.map(e=>[`<a href="#${e.id}">${C(e.name)}</a>`,e.when,e.per]));
+$('commonT').innerHTML=attrT(COMMON);
+$('evs').innerHTML=EV.map(e=>`<article class="ev" id="${e.id}"><h3>${C(e.name)}<span class="tag req">Asked for</span></h3><p>${e.why}</p><div class="meta"><div><b>When</b>${e.when}</div><div><b>Sent by</b>${e.by}</div><div><b>Volume</b>${e.per} per student</div></div>${attrT(e.attrs)}<p class="note">Plus the common attributes.</p></article>`).join('');
+$('profileT').innerHTML=table(['Attribute','Type','Notes'],PROFILE.map(r=>[C(r[0]),r[1],r[2]]),[0,'ty',0]);
+
+let groups=[...new Set(SUG.map(s=>s[0]))];
+$('sugT').innerHTML=groups.map(g=>`<h4>${g}</h4>`+table(['Event','Fires','Key attributes','Why'],SUG.filter(s=>s[0]===g).map(s=>[C(s[1]),s[2],`<code>${s[3]}</code>`,s[4]]))).join('');
+$('edgeL').innerHTML=EDGE.map(([a,b])=>`<div><h4 style="margin-top:12px">${a}</h4><p>${b}</p></div>`).join('');
+$('buildL').innerHTML=BUILD.map(b=>`<li>${b}</li>`).join('');
+$('qL').innerHTML=Q.map(q=>`<li>${q}</li>`).join('');
+
+const sample={event:'sm_day_snapshot',plan_id:'sm_88213',norcet_name:'NORCET 13',norcet_exam_date:'2027-09-12',daily_hours:6,plan_phase:'learn',day_number:12,total_days:166,access_source:'gold_rollout',super_mode_link:'nprep://super-mode/today',event_source:'server',
+snapshot_date:'2026-12-23T06:00:00+05:30',day_status:'in_progress',is_forecast:false,is_carry_over:true,day_opened_on:'2026-12-22',days_open:2,day_type:'learn',
+subject_name:'Medical Surgical Nursing',subject_position:1,subject_depth:'gold',subject_progress_pct:34,
+planned_minutes:143,done_minutes:42,pending_minutes:101,time_spent_minutes:47,items_total:6,items_done:2,items_pending:4,
+videos_planned:['Cardiac assessment','Heart failure','Arrhythmias'],videos_done:['Cardiac assessment'],videos_pending:['Heart failure','Arrhythmias'],
+qbanks_planned:['Cardiac assessment','Heart failure','Arrhythmias'],qbanks_done:['Cardiac assessment'],qbanks_pending:['Heart failure','Arrhythmias'],
+video_count:3,qbank_count:3,test_count:0,next_item_title:'Heart failure',next_item_type:'video',next_item_link:'nprep://super-mode/day/12/item/v_4471',in_progress_item_title:'Heart failure',in_progress_item_link:'nprep://super-mode/day/12/item/v_4471?resume=1',
+has_getting_started:false,daily_quiz_available:true,on_track:true,finish_date:'2027-05-24',streak_days:11,has_assessment:false};
+const txt=JSON.stringify(sample,null,2);
+$('sample').textContent=txt;
+$('copyBtn').addEventListener('click',async()=>{const b=$('copyBtn');try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)});
+}
+</script>
+</body>
+</html>
