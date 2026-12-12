@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>College PYQs PRD</title>
-<meta name="claude:search" content="Product requirements document for the College PYQs feature of a nursing exam-prep app, in the NPrep PRD template style: navy-to-cyan header, sticky jump navigation and numbered sections. It covers every user flow screen by screen, shared UI rules, a flow map, consolidated edge cases and the MoEngage events and user attributes to track, with a copy-as-JSON button for the events.">
+<meta name="claude:search" content="Product requirements document for the College PYQs feature of a nursing exam-prep app, in the NPrep PRD template style: navy-to-cyan header, sticky jump navigation and numbered sections. It covers every user flow screen by screen, shared UI rules, a flow map, a report-an-issue flow, edge cases mapped to their screens, and the MoEngage events and user attributes to track, with a copy-as-JSON button for the events.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},1500);</script>
 <style>
 /* VOICE work: an internal NPrep PRD for dev, QA and analytics
    IDEA the NPrep PRD template (Topper Banners) with this feature's content poured in
-   PICTURE the flow map of the seven modules, drawn in the template's midnight and sky
+   PICTURE the flow map of the modules, drawn in the template's midnight and sky
    COLOUR midnight #131B63, sky #15CAE8, ice #E5F0F8 on white; red only for error paths
    TYPE Poppins throughout, light 300 body as in the template
    LAYOUT gradient hero, sticky jump nav, 1080px column of numbered sections, stacked rows on phones */
@@ -24,8 +24,6 @@
 *{margin:0;padding:0;box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;background:#fff}
 body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-
-/* ---------- hero ---------- */
 .hero{background:linear-gradient(135deg,#131B63 0%,#1B2580 55%,#15CAE8 160%);color:#fff;padding:60px 32px 48px;position:relative;overflow:hidden}
 .hero::after{content:'';position:absolute;width:440px;height:440px;border-radius:50%;background:rgba(21,202,232,.16);top:-200px;right:-130px;filter:blur(6px)}
 .hero-in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
@@ -35,16 +33,12 @@ body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(
 .hero p a{color:#8FE4F5;font-weight:500}
 .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .hm{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:100px;font-size:12px;font-weight:500;backdrop-filter:blur(10px)}
-
-/* ---------- sticky jump nav ---------- */
 .navbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{max-width:1080px;margin:0 auto;display:flex;gap:0;overflow-x:auto;padding:0 20px;scrollbar-width:none}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex-shrink:0;padding:15px 13px 12px;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:all .25s var(--ease);white-space:nowrap}
 .nav a:hover,.nav a:focus-visible{color:var(--midnight);outline:none}
 .nav a.on{color:var(--midnight);font-weight:600;border-bottom-color:var(--sky)}
-
-/* ---------- layout ---------- */
 .wrap{max-width:1080px;margin:0 auto;padding:20px 32px 100px}
 .sec{padding-top:44px;margin-bottom:16px}
 .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;padding-bottom:12px;border-bottom:2px solid var(--ice)}
@@ -59,8 +53,6 @@ ul,ol{margin:0 0 14px 20px}
 li{font-size:13.5px;font-weight:300;margin-bottom:6px;color:#333A5C}
 li strong,p strong,td strong,dd strong{font-weight:600;color:var(--midnight)}
 a.x{color:var(--sky);font-weight:600;text-decoration:none}
-
-/* ---------- tables ---------- */
 table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(19,27,99,.06),0 6px 20px rgba(19,27,99,.05)}
 thead th{background:var(--midnight);color:#fff;text-align:left;padding:11px 14px;font-weight:600;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase}
 td{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:300;color:#333A5C;vertical-align:top}
@@ -68,33 +60,25 @@ tbody tr:last-child td{border-bottom:none}
 tbody tr{transition:background .2s var(--ease)}
 tbody tr:hover{background:#F7FAFF}
 td:first-child{font-weight:500;color:var(--midnight)}
-.sid{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:6px;background:var(--midnight);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.sid{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:6px;background:var(--midnight);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;margin:0 4px 4px 0}
 .ev{font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--midnight);background:var(--ice);padding:2px 6px;border-radius:6px;white-space:nowrap}
-
-/* ---------- cards ---------- */
 .grid{display:grid;gap:16px}
 .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;transition:all .28s var(--ease)}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(19,27,99,.1);border-color:#D3DDF3}
 .card h4{margin-top:0}
-.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
 .card .k{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
-
 .note{background:var(--ice);border-left:4px solid var(--midnight);border-radius:0 10px 10px 0;padding:16px 20px;margin:18px 0}
 .note p:last-child,.note ul:last-child{margin-bottom:0}
 .note .lbl{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--midnight);margin-bottom:6px}
 .note.good{background:#F0FDF4;border-left-color:var(--ok)}
 .note.good .lbl{color:var(--ok)}
-.note.warn{background:#FFF7ED;border-left-color:var(--warn)}
-.note.warn .lbl{color:#C2410C}
-
-/* ---------- pills ---------- */
 .pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
 .p-nice{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
 .p-next{background:var(--ice);color:var(--midnight);border:1px solid #CFE0F2}
-
-/* ---------- screen blocks ---------- */
+.p-new{background:#F0FDF4;color:var(--ok);border:1px solid #BBF7D0}
 .screen{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px;transition:box-shadow .28s var(--ease)}
 .screen:hover{box-shadow:0 10px 34px rgba(19,27,99,.09)}
 .screen-h{background:var(--soft);padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -105,37 +89,27 @@ td:first-child{font-weight:500;color:var(--midnight)}
 .kv{display:grid;grid-template-columns:158px 1fr;gap:9px 18px;font-size:13px}
 .kv dt{font-weight:600;color:var(--midnight);font-size:12.5px}
 .kv dd{font-weight:300;color:#333A5C}
-
-/* ---------- steps ---------- */
 .steps{counter-reset:s;list-style:none;margin:0 0 14px}
 .steps li{counter-increment:s;position:relative;padding-left:36px;margin-bottom:14px;font-size:13.5px;font-weight:300;color:#333A5C}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ice);color:var(--midnight);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
-
-/* ---------- component anatomy ---------- */
 .eng{counter-reset:e;list-style:none;margin:16px 0}
 .eng li{counter-increment:e;position:relative;padding:16px 18px 16px 56px;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;font-size:13.5px;font-weight:300;color:#333A5C;transition:all .25s var(--ease)}
 .eng li:hover{border-color:var(--sky);transform:translateX(4px)}
 .eng li::before{content:counter(e);position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--midnight),#2A3690);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-
-/* ---------- flow map ---------- */
 .map{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;box-shadow:0 1px 3px rgba(19,27,99,.06),0 6px 20px rgba(19,27,99,.05)}
 .map svg{display:block;width:100%;min-width:960px;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin:12px 0 4px}
 .legend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
-
 .btn{font:600 13px 'Poppins',system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:100px;border:0;background:var(--midnight);color:#fff;cursor:pointer;transition:all .25s var(--ease)}
 .btn:hover{background:#1B2580}
 .btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}
 .bar span{font-size:12.5px;color:var(--muted)}
-
 .reveal{transition:opacity .55s var(--ease),transform .55s var(--ease)}
 .js .reveal{opacity:0;transform:translateY(18px)}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card,.eng li{transition:none}}
-
 .foot{border-top:1px solid var(--line);padding:26px 32px;text-align:center;font-size:12px;color:var(--muted);font-weight:300}
-
 @media(max-width:720px){
   .hero{padding:42px 20px 36px} .hero h1{font-size:29px}
   .wrap{padding:14px 18px 70px}
@@ -154,14 +128,15 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <div class="hero-in">
     <div class="eyebrow">NPrep · Product requirements</div>
     <h1>College PYQs</h1>
-    <p>Students set their university, college, course and academic year once, then browse their own university’s previous-year papers by exam year or by subject. Every question list shares one filter bar, any question can be saved to the Revision List, and papers are shared as links. Screens match the <a href="https://www.figma.com/design/ZIu4lcltEZGeDIjJb2ttaC/App-Main-File?node-id=22073-1798">Figma College PYQs page</a>.</p>
+    <p>Students set their university, college, course and semester or year once, then browse their own university’s previous-year papers by exam year or by subject. Every question list shares one filter bar, any question can be saved to the Revision List or reported, and papers are shared as links. Screens match the <a href="https://www.figma.com/design/ZIu4lcltEZGeDIjJb2ttaC/App-Main-File?node-id=22073-1798">Figma College PYQs page</a>.</p>
     <div class="hero-meta">
       <span class="hm">Android + iOS</span>
+      <span class="hm">Entry: Home banner</span>
       <span class="hm">View-only PYQs</span>
       <span class="hm">Year · Chapter · Marks · Type · Sort</span>
-      <span class="hm">Save to Revision List</span>
-      <span class="hm">Share as link · no downloads</span>
-      <span class="hm">15 MoEngage events</span>
+      <span class="hm">Save · Report · Share</span>
+      <span class="hm">No downloads, no uploads</span>
+      <span class="hm">16 MoEngage events</span>
     </div>
   </div>
 </header>
@@ -180,9 +155,9 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <a href="#s10">Original paper & share</a>
     <a href="#s11">Edit profile</a>
     <a href="#s12">Request papers</a>
-    <a href="#s13">Edge cases</a>
-    <a href="#s14">MoEngage events</a>
-    <a href="#s15">Open questions</a>
+    <a href="#s13">Report an issue</a>
+    <a href="#s14">Edge cases</a>
+    <a href="#s15">MoEngage events</a>
     <a href="#s16">Screen index</a>
   </div>
 </nav>
@@ -197,7 +172,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <div class="card">
       <div class="k">Surface 1</div>
       <h4>Academic profile setup</h4>
-      <p>University, college (optional), course and academic year, picked once. Search, location and “Tell us” cover anything missing.</p>
+      <p>University, college (optional), course and semester or year, picked once. Search, location and “Tell us” cover anything missing.</p>
     </div>
     <div class="card">
       <div class="k">Surface 2</div>
@@ -206,18 +181,19 @@ td:first-child{font-weight:500;color:var(--midnight)}
     </div>
     <div class="card">
       <div class="k">Surface 3</div>
-      <h4>Share, edit, request</h4>
-      <p>Original paper viewer, share as a link, edit profile with dependent resets, Notify me and paper requests with status.</p>
+      <h4>Share, edit, request, report</h4>
+      <p>Original paper viewer, share as a link, edit profile with dependent resets, Notify me, paper requests, and reporting a wrong question or paper.</p>
     </div>
   </div>
   <table>
     <thead><tr><th style="width:230px">Dimension</th><th>Decision</th></tr></thead>
     <tbody>
       <tr><td data-l="Dimension">Platforms</td><td data-l="Decision"><strong>Android and iOS</strong> (NPrep app)</td></tr>
-      <tr><td data-l="Dimension">Entry points</td><td data-l="Decision">Home banner “Explore PYQs” (primary), Explore → Previous papers, push and deep links, shared links</td></tr>
-      <tr><td data-l="Dimension">Content mapping</td><td data-l="Decision"><strong>University + course + academic year</strong>. College identifies the student only</td></tr>
+      <tr><td data-l="Dimension">Entry point</td><td data-l="Decision">The <strong>College PYQs banner on NPrep Home</strong>. Push, deep links and shared links also open College PYQs</td></tr>
+      <tr><td data-l="Dimension">Content mapping</td><td data-l="Decision"><strong>University → course → academic year</strong>, shown as <strong>semester</strong> for B.Sc Nursing on the semester scheme and <strong>year</strong> for every other course. College identifies the student only</td></tr>
       <tr><td data-l="Dimension">Question lists</td><td data-l="Decision"><strong>View only</strong> in this release; tapping a question body does nothing</td></tr>
-      <tr><td data-l="Dimension">Downloads</td><td data-l="Decision"><strong>None.</strong> Original papers open in an in-app viewer; papers are shared as links</td></tr>
+      <tr><td data-l="Dimension">Downloads and uploads</td><td data-l="Decision"><strong>None.</strong> Original papers open in an in-app viewer and are shared as links; students never upload papers</td></tr>
+      <tr><td data-l="Dimension">Reporting</td><td data-l="Decision">Any question or paper can be <strong>flagged</strong> with a reason; reports go to the content team’s review queue</td></tr>
       <tr><td data-l="Dimension">Out of scope <span class="pill p-next">Next phase</span></td><td data-l="Decision">Attempting questions, auto-evaluation and readiness (Figma section 03, blurred); timed tests; “Got it wrong” and “Guess” save reasons</td></tr>
     </tbody>
   </table>
@@ -225,19 +201,24 @@ td:first-child{font-weight:500;color:var(--midnight)}
 
 <!-- 2 -->
 <section class="sec reveal" id="s2">
-  <div class="sec-h"><span class="idx">02</span><h2>Decisions this PRD assumes</h2></div>
-  <p class="sec-sub">From PRD §10 and the review rounds on the Figma file. Change one and the flows change with it.</p>
+  <div class="sec-h"><span class="idx">02</span><h2>Decisions</h2></div>
+  <p class="sec-sub">From PRD §10, the review rounds and the answered open questions. Change one and the flows change with it.</p>
   <table>
     <thead><tr><th style="width:150px">Ref</th><th style="width:330px">Decision</th><th>Effect</th></tr></thead>
     <tbody>
       <tr><td data-l="Ref">Q1</td><td data-l="Decision">College is <strong>optional</strong></td><td data-l="Effect">“Skip for now” on 1.2; it can be added later from Edit profile</td></tr>
-      <tr><td data-l="Ref">Q2 / Q8</td><td data-l="Decision">Content is mapped by <strong>university + course + academic year</strong></td><td data-l="Effect">Copy says “your university”, never “your college”, when it talks about papers</td></tr>
-      <tr><td data-l="Ref">Q3</td><td data-l="Decision">“Year” in browsing means the <strong>examination year</strong></td><td data-l="Effect">Academic year (1st–4th) is a profile field only; exam years are 2025, 2024 …</td></tr>
+      <tr><td data-l="Ref">Q2 / Q8</td><td data-l="Decision">Content is mapped by <strong>university → course → academic year</strong>; academic year is a <strong>semester</strong> for B.Sc on the semester scheme and a <strong>year</strong> for other courses</td><td data-l="Effect">Setup step 4 shows Sem 1–8 (1.4a) or 1st–4th year (1.4). Copy says “your university”, never “your college”, about papers</td></tr>
+      <tr><td data-l="Ref">Q3</td><td data-l="Decision">“Year” in browsing means the <strong>examination year</strong></td><td data-l="Effect">Semester or year of study is a profile field only; exam years are 2025, 2024 …</td></tr>
       <tr><td data-l="Ref">Q4</td><td data-l="Decision"><strong>No downloads</strong>; view and share only</td><td data-l="Effect">Paper cards carry a share icon; “View original paper” opens a view-only viewer</td></tr>
       <tr><td data-l="Ref">Q7</td><td data-l="Decision">No timed practice in this release</td><td data-l="Effect">Question lists are view only</td></tr>
-      <tr><td data-l="Ref">Q10</td><td data-l="Decision">Students can report what’s missing from <strong>every empty or not-found state</strong></td><td data-l="Effect">“Tell us” on setup, “Notify me” on empty states, “Request papers” on Home</td></tr>
-      <tr><td data-l="Ref">Review</td><td data-l="Decision">“Topic” is called <strong>chapter</strong> everywhere</td><td data-l="Effect">Chapter filter, Chapter weightage, chapter on each question</td></tr>
-      <tr><td data-l="Ref">Review</td><td data-l="Decision"><strong>Filter memory</strong></td><td data-l="Effect">Filters stay when the student returns to a list and reset when another paper or subject opens; sort is remembered across lists</td></tr>
+      <tr><td data-l="Ref">Q10</td><td data-l="Decision">Students can report what’s missing <strong>and what’s wrong</strong></td><td data-l="Effect">“Tell us” on setup, “Notify me” on empty states, “Request papers” on Home, and a flag on every question and paper (section 13)</td></tr>
+      <tr><td data-l="Ref">Entry</td><td data-l="Decision">The <strong>Home banner</strong> is the entry point</td><td data-l="Effect">No Explore listing tile</td></tr>
+      <tr><td data-l="Ref">Chapters</td><td data-l="Decision">“Topic” is called <strong>chapter</strong>; chapters are mapped at extraction</td><td data-l="Effect">Unmapped questions sit under <strong>“Other”</strong> so counts still add up</td></tr>
+      <tr><td data-l="Ref">Year chip</td><td data-l="Decision">Inside one paper the Year chip is <strong>greyed</strong> and fixed to that paper’s year</td><td data-l="Effect">The filter bar stays identical on every list</td></tr>
+      <tr><td data-l="Ref">Filter memory</td><td data-l="Decision">Filters stay when the student returns to a list; they reset when another paper or subject opens</td><td data-l="Effect">Sort is remembered across lists</td></tr>
+      <tr><td data-l="Ref">Colour</td><td data-l="Decision">Brand blue <strong>#008DFF</strong> stays for fills; the design-system owner may move text links to #0072CE for contrast</td><td data-l="Effect">No change needed in this release</td></tr>
+      <tr><td data-l="Ref">Deep links</td><td data-l="Decision">The <strong>tech team decides</strong> the link format for shared papers and years</td><td data-l="Effect">Designs show nprep.in/pyq/… only as a placeholder</td></tr>
+      <tr><td data-l="Ref">Uploads</td><td data-l="Decision"><strong>No upload option</strong> anywhere for students</td><td data-l="Effect">The request form has no upload field</td></tr>
     </tbody>
   </table>
 </section>
@@ -248,7 +229,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <p class="sec-sub">One profile drives everything the student sees. Every route ends somewhere useful, never on a blank screen.</p>
   <figure>
   <div class="map">
-  <svg viewBox="0 0 1180 405" role="img" aria-label="Flow map: Entry checks for a saved profile. Without one the student goes through Setup to PYQ Home; with one, straight to Home. Home leads to question lists, which branch to Filter and sort, Save question, Original paper and Share link. Home with no content leads to No content and Request papers, which returns to Home when papers go live. Edit profile and Home connect both ways. Shared links and Chapter weightage lead into question lists.">
+  <svg viewBox="0 0 1180 470" role="img" aria-label="Flow map: the Home banner checks for a saved profile. Without one the student goes through Setup to PYQ Home; with one, straight to Home. Home leads to question lists, which branch to Filter and sort, Save question, Original paper, Share link and Report an issue. Home with no content leads to No content and Request papers, which returns to Home when papers go live. Edit profile and Home connect both ways. Shared links and Chapter weightage lead into question lists.">
    <defs>
     <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131B63"/></marker>
     <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0FA9C4"/></marker>
@@ -266,6 +247,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <rect x="1010" y="130" width="150" height="56" rx="12"/>
      <rect x="1010" y="220" width="150" height="56" rx="12"/>
      <rect x="1010" y="310" width="150" height="56" rx="12"/>
+     <rect x="1010" y="400" width="150" height="56" rx="12"/>
      <rect x="790" y="300" width="170" height="56" rx="12"/>
      <rect x="370" y="330" width="160" height="56" rx="12"/>
      <rect x="580" y="330" width="160" height="56" rx="12"/>
@@ -273,8 +255,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <rect x="790" y="40" width="170" height="56" rx="12"/>
     </g>
     <polygon points="245,202 285,172 325,202 285,232" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
-    <text x="90" y="197" text-anchor="middle" fill="#fff" font-weight="600">Entry</text>
-    <text x="90" y="216" text-anchor="middle" fill="#8FE4F5" font-size="12">1.0 · banner, Explore</text>
+    <text x="90" y="197" text-anchor="middle" fill="#fff" font-weight="600">Home banner</text>
+    <text x="90" y="216" text-anchor="middle" fill="#8FE4F5" font-size="12">1.0 · Explore PYQs</text>
     <text x="285" y="206" text-anchor="middle" font-size="11" fill="#C2410C" font-weight="600">Profile?</text>
     <g font-weight="600">
      <text x="450" y="197" text-anchor="middle">Setup</text>
@@ -284,6 +266,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <text x="1085" y="154" text-anchor="middle">Save question</text>
      <text x="1085" y="244" text-anchor="middle">Original paper</text>
      <text x="1085" y="334" text-anchor="middle">Share link</text>
+     <text x="1085" y="424" text-anchor="middle">Report an issue</text>
      <text x="875" y="324" text-anchor="middle">Chapter weightage</text>
      <text x="450" y="354" text-anchor="middle">No content</text>
      <text x="660" y="354" text-anchor="middle">Request papers</text>
@@ -295,9 +278,10 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <text x="660" y="216">2.0 year · 2.3 subject</text>
      <text x="875" y="216">2.2 paper · 2.4 subject</text>
      <text x="1085" y="82">2.8 → 2.9a</text>
-     <text x="1085" y="172">2.11 → 2.11c</text>
+     <text x="1085" y="172">2.11 → 2.11d</text>
      <text x="1085" y="262">4.1 · 4.4</text>
      <text x="1085" y="352">4.2 · 4.2a · 4.3</text>
+     <text x="1085" y="442">7.1 → 7.6</text>
      <text x="875" y="342">2.12 → 2.13</text>
      <text x="450" y="372">2.5 · Notify me</text>
      <text x="660" y="372">6.1 → 6.5</text>
@@ -313,7 +297,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <path d="M960 190Q985 190 985 170V78Q985 68 995 68H1008" stroke="#131B63" marker-end="url(#am)"/>
      <path d="M960 198H995Q1000 198 1000 190V160Q1000 158 1008 158" stroke="#131B63" marker-end="url(#am)"/>
      <path d="M960 210H995Q1000 210 1000 220V246Q1000 248 1008 248" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
-     <path d="M960 222Q985 222 985 240V328Q985 338 995 338H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M960 218Q985 218 985 236V328Q985 338 995 338H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M960 226Q972 226 972 240V418Q972 428 982 428H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M875 298V236" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M875 96V168" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M620 234V280Q620 290 610 290H460Q450 290 450 300V328" stroke="#DC2626" stroke-dasharray="8 6" marker-end="url(#ar)"/>
@@ -322,7 +307,6 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <path d="M720 168V78Q720 68 710 68H532" stroke="#0FA9C4" stroke-dasharray="8 6" marker-start="url(#as)" marker-end="url(#as)"/>
     </g>
     <g font-size="12" fill="#6B7394">
-     <text x="204" y="194" text-anchor="middle">Explore</text>
      <text x="347" y="194" text-anchor="middle">No</text>
      <text x="472" y="114" text-anchor="middle">Yes, profile saved</text>
      <text x="535" y="282" text-anchor="middle" fill="#DC2626">no content mapped</text>
@@ -336,10 +320,10 @@ td:first-child{font-weight:500;color:var(--midnight)}
   </figure>
   <h3>Main path</h3>
   <ol class="steps">
-    <li>Student taps <strong>Explore PYQs</strong> on Home (1.0). If a profile is saved they land on <strong>PYQ Home</strong> (2.0); otherwise setup starts at 1.1.</li>
-    <li>Setup: <strong>University → College (optional) → Course → Academic year → Confirm</strong> (1.1 → 1.5). “Show my PYQs” saves the profile.</li>
+    <li>Student taps <strong>Explore PYQs</strong> on the Home banner (1.0). If a profile is saved they land on <strong>PYQ Home</strong> (2.0); otherwise setup starts at 1.1.</li>
+    <li>Setup: <strong>University → College (optional) → Course → Semester or year → Confirm</strong> (1.1 → 1.5). B.Sc on the semester scheme picks a semester (1.4a); everyone else picks a year (1.4). “Show my PYQs” saves the profile.</li>
     <li>PYQ Home lists the exam years that have papers. A year opens its subject papers (2.1); a paper opens its question list (2.2). The By Subject tab (2.3) opens a subject’s questions across years (2.4).</li>
-    <li>From any question list the student filters and sorts, expands long questions, saves questions, views the original paper or shares the paper.</li>
+    <li>From any question list the student filters and sorts, expands long questions, saves or reports questions, views the original paper or shares the paper.</li>
     <li>If nothing is mapped for the profile, Home shows <strong>No content</strong> (2.5) with Notify me and Request papers; the request status replaces it until papers go live.</li>
   </ol>
 </section>
@@ -348,7 +332,6 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <section class="sec reveal" id="s4">
   <div class="sec-h"><span class="idx">04</span><h2>Shared UI rules</h2></div>
   <p class="sec-sub">Built once as shared components (they exist in the Figma components section) so every list behaves the same.</p>
-
   <h3>Filter bar anatomy</h3>
   <ol class="eng">
     <li><strong>Filters</strong> chip with a filter icon and a <strong>badge</strong> counting applied values. Opens Filter &amp; sort on the last-used tab</li>
@@ -357,15 +340,13 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <li>The row <strong>scrolls sideways</strong> and never wraps. Inside one paper (2.2) Year is greyed and fixed to that paper’s year</li>
     <li>While scrolling, the <strong>app bar and filter bar stay pinned</strong>; the paper summary, tiles and result line scroll away (Figma 02b)</li>
   </ol>
-
   <h3>Question tile anatomy</h3>
   <ol class="eng">
     <li><strong>Lead line</strong>: question number (in a paper) or exam year (in a subject) · question type · marks</li>
     <li><strong>Question text</strong>, clamped to <strong>3 lines</strong> with “View more” when longer (2.10)</li>
     <li><strong>Footer line</strong>: either repeat info (“Repeated 5× · 2025 · 2024 …”) or chapter + “View original paper”</li>
-    <li><strong>Bookmark</strong> top-right: outline = not saved, filled blue = saved. 44 × 44 tap area</li>
+    <li><strong>Flag</strong> and <strong>bookmark</strong> top-right. Flag opens Report this question (7.1) and turns red once reported; bookmark is outline when not saved, filled blue when saved. Each has a 44 × 44 tap area</li>
   </ol>
-
   <h3>Rules</h3>
   <table>
     <thead><tr><th style="width:230px">Rule</th><th>Behaviour</th></tr></thead>
@@ -375,9 +356,9 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Rule">Sheets</td><td data-l="Behaviour">Handle, title and <strong>×</strong> on every sheet; swipe down, scrim tap and Android back also close; bottom padding 32</td></tr>
       <tr><td data-l="Rule">Snackbars</td><td data-l="Behaviour">3 s by default; <strong>5 s</strong> when they carry Undo</td></tr>
       <tr><td data-l="Rule">Loading</td><td data-l="Behaviour">Skeleton cards (2.14); header and filter bar stay usable; no full-screen spinners</td></tr>
-      <tr><td data-l="Rule">Offline</td><td data-l="Behaviour">The error replaces <strong>only the list area</strong>; filters and the view are kept; Retry reloads (2.7)</td></tr>
+      <tr><td data-l="Rule">Offline</td><td data-l="Behaviour">The error replaces <strong>only the list area</strong>; filters and the view are kept; Retry reloads (2.7, 1.1f, 4.1a)</td></tr>
       <tr><td data-l="Rule">Empty states</td><td data-l="Behaviour">Icon, title, one sentence, one main action. Any “Notify me” turns into the green <strong>“You’re on the list”</strong> confirmation after tapping</td></tr>
-      <tr><td data-l="Rule">Copy</td><td data-l="Behaviour">“original paper” (never “PDF”, except “Upload a photo or PDF”), “university” for content, “chapter” not “topic”, “Notify me” as the only notify label, “Next” on every setup step</td></tr>
+      <tr><td data-l="Rule">Copy</td><td data-l="Behaviour">“original paper” (never “PDF”), “university” for content, “chapter” not “topic”, “Notify me” as the only notify label, “Next” on every setup step</td></tr>
       <tr><td data-l="Rule">Type and colour</td><td data-l="Behaviour">Text sizes 24 / 18 / 16 / 14 / 13 / 12 / 11 only, nothing under 11 px. Greys: #5D5D5D secondary, #A3A3A3 placeholder and disabled</td></tr>
       <tr><td data-l="Rule">Tap targets</td><td data-l="Behaviour">Every tappable element has at least a <strong>44 × 44</strong> hit area (“Hit area · 44” frames in Figma)</td></tr>
     </tbody>
@@ -387,11 +368,11 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <!-- 5 -->
 <section class="sec reveal" id="s5">
   <div class="sec-h"><span class="idx">05</span><h2>Entry &amp; academic profile setup</h2></div>
-  <p class="sec-sub">Four steps with a 1/4 → 4/4 progress bar. Back returns one step with choices kept.</p>
+  <p class="sec-sub">Four steps with a 1/4 → 4/4 progress bar. Back returns one step with choices kept. Edge cases are in section 14.</p>
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
-      <tr><td data-l="Screen"><span class="sid">1.0</span></td><td data-l="Sees">NPrep Home with the College PYQs banner and a College PYQs tile</td><td data-l="Interaction">“Explore PYQs” → profile check → 2.0 if saved, else 1.1</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.0</span></td><td data-l="Sees">NPrep Home with the College PYQs banner</td><td data-l="Interaction">“Explore PYQs” → profile check → 2.0 if saved, else 1.1 (or the unfinished step, 1.3b)</td></tr>
       <tr><td data-l="Screen"><span class="sid">1.1</span></td><td data-l="Sees">“Which university are you from?” Search bar and <strong>Based on your location</strong> suggestions</td><td data-l="Interaction">Select a row → check, Next enabled. “Can’t find your university? Tell us” → 1.1b. Next → 1.2</td></tr>
       <tr><td data-l="Screen"><span class="sid">1.1c–e</span></td><td data-l="Sees">Typing filters the same list; matched letters bold blue; result count caption</td><td data-l="Interaction">Starts at the 2nd character, 150 ms debounce, case-insensitive, word starts first, short forms (“rguhs”) match. ✕ clears. Tapping a result fills the field, closes the keyboard, enables Next</td></tr>
       <tr><td data-l="Screen"><span class="sid">1.1a</span></td><td data-l="Sees">No results for the query; Next disabled</td><td data-l="Interaction">“Tell us your university” → 1.1b</td></tr>
@@ -401,9 +382,10 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Screen"><span class="sid">1.2b</span></td><td data-l="Sees">Colleges near you, sorted by distance, filtered by affiliation</td><td data-l="Interaction">Select → Next → 1.3. “Search by name instead” → 1.2</td></tr>
       <tr><td data-l="Screen"><span class="sid">1.2c</span></td><td data-l="Sees">Banner “Location access is off” with Settings; manual search</td><td data-l="Interaction">Search always works; Settings opens the OS app settings</td></tr>
       <tr><td data-l="Screen"><span class="sid">1.2d</span></td><td data-l="Sees">Sheet: college name and city</td><td data-l="Interaction">“Submit &amp; continue” → 1.3; 1.5 shows the college as “Pending review”</td></tr>
-      <tr><td data-l="Screen"><span class="sid">1.3</span></td><td data-l="Sees">Courses for the chosen university, with the university shown and Change</td><td data-l="Interaction">Select → Next → 1.4. No mapping → 1.3a (Notify me, Change university)</td></tr>
-      <tr><td data-l="Screen"><span class="sid">1.4</span></td><td data-l="Sees">Academic year cards (1st–4th) valid for the course</td><td data-l="Interaction">Select → Next → 1.5</td></tr>
-      <tr><td data-l="Screen"><span class="sid">1.5</span></td><td data-l="Sees">Summary of all four choices and “N subjects · papers from 2022–2025”</td><td data-l="Interaction">Tap a row → that step, pre-selected (parent change resets dependents). “Show my PYQs” saves → 2.0, or 2.5 if no content</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.3</span></td><td data-l="Sees">Courses for the chosen university, with the university shown and Change</td><td data-l="Interaction">Select → Next → 1.4a for B.Sc on the semester scheme, else 1.4. No mapping → 1.3a (Notify me, Change university)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.4</span></td><td data-l="Sees">Year cards (1st–4th) for every course on the year scheme</td><td data-l="Interaction">Select → Next → 1.5</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.4a</span> <span class="pill p-new">New</span></td><td data-l="Sees">“Which semester are you in?” Semester cards <strong>Sem 1–8</strong> for B.Sc Nursing on the semester scheme</td><td data-l="Interaction">Select → Next → 1.5. The profile reads “B.Sc Nursing · Sem 3”</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.5</span></td><td data-l="Sees">Summary of all four choices and “N subjects · papers from 2022–2025”</td><td data-l="Interaction">Tap a row → that step, pre-selected; changing the university asks first (1.5a). “Show my PYQs” saves → 2.0, or 2.5 if no content</td></tr>
     </tbody>
   </table>
   <div class="note">
@@ -421,11 +403,11 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <tbody>
       <tr><td data-l="Screen"><span class="sid">2.0</span></td><td data-l="Sees">By Year: one card per exam year with papers (“2025 University exam · 4 subjects · 72 questions”, Latest tag); last row “Can’t find a paper you need?”</td><td data-l="Interaction">Year card → 2.1. Request row → 6.1 with years pre-selected. Profile header → 5.1</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.1</span></td><td data-l="Sees">Subject paper cards: title, semester · marks · questions, view count, share icon; papers without an original say “Original paper not available yet”</td><td data-l="Interaction">Card → 2.2. Card share → 4.2 (one paper). Header share → 4.2a (whole exam year)</td></tr>
-      <tr><td data-l="Screen"><span class="sid">2.2</span></td><td data-l="Sees">Paper summary (questions, max marks, duration), “View original paper”, filter bar, question tiles with repeat counts</td><td data-l="Interaction">View original paper → 4.1, or 4.4 if missing. Header share → 4.2</td></tr>
+      <tr><td data-l="Screen"><span class="sid">2.2</span></td><td data-l="Sees">Paper summary (questions, max marks, duration), “View original paper”, “Report an issue with this paper”, filter bar, question tiles</td><td data-l="Interaction">View original paper → 4.1, or 4.4 if missing. Report link → 7.5. Header share → 4.2</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.2a</span></td><td data-l="Sees">Same list sorted by <strong>Most repeated</strong>; each tile shows how often and in which years it was asked</td><td data-l="Interaction">Reached through Sort → Most repeated</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.3</span></td><td data-l="Sees">By Subject: subjects with question count and years asked; “Original paper only · questions coming soon” where relevant</td><td data-l="Interaction">Subject → 2.4, or 2.6 when it has no questions yet</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.4</span></td><td data-l="Sees">Subject questions across years with the <strong>Chapter weightage</strong> card on top; tiles show year, type, marks, chapter</td><td data-l="Interaction">Chapter weightage → 2.12. View original paper → 4.1 at that paper</td></tr>
-      <tr><td data-l="Screen"><span class="sid">2.5 / 2.5a</span></td><td data-l="Sees">“Papers for your university aren’t added yet” with <strong>Notify me</strong> (main) and Request specific papers</td><td data-l="Interaction">Notify me → 2.5a confirmation. Request → 6.1. With a request open, Home shows its status (6.4)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">2.5 / 2.5a</span></td><td data-l="Sees">“Papers for your university aren’t added yet” with <strong>Notify me</strong> (main) and Request specific papers</td><td data-l="Interaction">Notify me → 2.5a confirmation (2.5b first if notifications are off). Request → 6.1. With a request open, Home shows its status (6.4)</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.6</span></td><td data-l="Sees">Subject with original papers but no extracted questions</td><td data-l="Interaction">Paper row → 4.1. Notify me → confirmation</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.7</span></td><td data-l="Sees">Offline: error in the list area; the “2024” filter tile kept</td><td data-l="Interaction">Retry → reloads with the same filters</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.14</span></td><td data-l="Sees">Skeleton cards while a list loads or filters apply</td><td data-l="Interaction">Content swaps in place; filter bar stays usable</td></tr>
@@ -441,7 +423,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
       <tr><td data-l="Screen"><span class="sid">2.2b</span></td><td data-l="Sees">Filter &amp; sort on <strong>Sort by</strong>: Default order · Most repeated · Marks high → low · Marks low → high</td><td data-l="Interaction">Pick one → “Show 18 questions” applies and closes; the Sort chip shows the choice</td></tr>
-      <tr><td data-l="Screen"><span class="sid">2.8</span></td><td data-l="Sees"><strong>Chapter</strong> tab: chapters of the subject with counts and a search</td><td data-l="Interaction">Multi-select; the button count updates live (“Show 21 questions”)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">2.8</span></td><td data-l="Sees"><strong>Chapter</strong> tab: chapters of the subject with counts and a search; unmapped questions under “Other”</td><td data-l="Interaction">Multi-select; the button count updates live (“Show 21 questions”)</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.8a–c</span></td><td data-l="Sees">Year (only years with papers), Marks (1, 5, 10, 15), Question type (MCQ, short answer, long answer)</td><td data-l="Interaction">Tabs combine; “Show 4 questions” applies all at once; “Clear all” resets every tab and sort</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.9</span></td><td data-l="Sees">Filters applied: active chips, badge “6”, tiles 2025 · 2024 · Cardiovascular · Respiratory · 15 marks · Long answer, “4 questions · newest first”</td><td data-l="Interaction">× on a tile drops that value; “Clear all” drops all; the list refreshes in place</td></tr>
       <tr><td data-l="Screen"><span class="sid">2.9a</span></td><td data-l="Sees">“No questions match these filters”, tiles still visible</td><td data-l="Interaction">Remove a tile, or “Clear all filters” → full list</td></tr>
@@ -482,6 +464,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
         <dt>Sort line</dt><dd>“7 chapters · highest marks first”</dd>
         <dt>Chapter row</dt><dd>Chapter name, usual marks (“~18 marks”), share bar, question mix (“Usually 1 long · 3 MCQ”), “12 questions · 4 repeated”, chevron</dd>
         <dt>Tap a row</dt><dd>Opens 2.13: the subject question list with that chapter already applied as a tile. Back returns here</dd>
+        <dt>One exam year only</dt><dd>The card is hidden on 2.4 (2.4b); usual marks need at least two years</dd>
       </dl>
     </div>
   </div>
@@ -494,7 +477,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
-      <tr><td data-l="Screen"><span class="sid">4.1</span></td><td data-l="Sees">Viewer “Medical Surgical Nursing – II · 2025 paper · RGUHS · Page 1 of 4”, pinch-zoom, share icon, “View questions”</td><td data-l="Interaction">Share → 4.2. View questions → 2.2 for this paper</td></tr>
+      <tr><td data-l="Screen"><span class="sid">4.1</span></td><td data-l="Sees">Viewer “Medical Surgical Nursing – II · 2025 paper · RGUHS · Page 1 of 4”, pinch-zoom, share icon, “Report an issue with this paper”, “View questions”</td><td data-l="Interaction">Share → 4.2. Report → 7.5. View questions → 2.2 for this paper</td></tr>
       <tr><td data-l="Screen"><span class="sid">4.4</span></td><td data-l="Sees">Sheet “Original paper isn’t uploaded yet”</td><td data-l="Interaction">View questions → 2.2. Notify me → confirmation</td></tr>
       <tr><td data-l="Screen"><span class="sid">4.2</span></td><td data-l="Sees">“Share this paper”: message preview with the link, “Share via apps”, “Copy link”</td><td data-l="Interaction">Share via apps → phone share sheet. Copy link → 4.3</td></tr>
       <tr><td data-l="Screen"><span class="sid">4.2a</span></td><td data-l="Sees">“Share 2025 exam papers”: same sheet, message names the year and subject count</td><td data-l="Interaction">Opened from the 2.1 header share icon</td></tr>
@@ -511,30 +494,30 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
-      <tr><td data-l="Screen"><span class="sid">5.1</span></td><td data-l="Sees">Rows for University, College (optional), Course, Academic year; “Changing your university resets the other fields.”</td><td data-l="Interaction">Whole row tappable → picker. “Save changes” disabled until something changes</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.1</span></td><td data-l="Sees">Rows for University, College (optional), Course, Semester or year; “Changing your university resets the other fields.”</td><td data-l="Interaction">Whole row tappable → picker. “Save changes” disabled until something changes</td></tr>
       <tr><td data-l="Screen"><span class="sid">5.2</span></td><td data-l="Sees">Same searchable picker as setup, current value marked</td><td data-l="Interaction">Select → 5.3 if the field has dependents, else back with the change</td></tr>
       <tr><td data-l="Screen"><span class="sid">5.3</span></td><td data-l="Sees">Dialog “Change university?” explaining what resets; saved history stays</td><td data-l="Interaction">“Change &amp; reset” → 5.4. Cancel → nothing changes</td></tr>
-      <tr><td data-l="Screen"><span class="sid">5.4</span></td><td data-l="Sees">Course marked required, Year locked until a course is picked, College optional</td><td data-l="Interaction">Pick course, then year → 5.5</td></tr>
-      <tr><td data-l="Screen"><span class="sid">5.5 → 5.6</span></td><td data-l="Sees">All valid, Save enabled; after save Home reloads with “Profile updated”</td><td data-l="Interaction">Save → 5.6</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.4</span></td><td data-l="Sees">Course marked required, semester or year locked until a course is picked, College optional</td><td data-l="Interaction">Pick course, then semester or year → 5.5</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.5 → 5.6</span></td><td data-l="Sees">All valid, Save enabled; after save Home reloads with “Profile updated”</td><td data-l="Interaction">Save → 5.6. Back with unsaved changes → 5.1a</td></tr>
     </tbody>
   </table>
   <div class="note">
     <div class="lbl">Dependency rules</div>
-    <p><strong>University</strong> → resets College, Course and Academic year · <strong>Course</strong> → resets Academic year and refreshes subjects · <strong>Academic year</strong> → refreshes subjects · <strong>College</strong> → no dependents.</p>
+    <p><strong>University</strong> → resets College, Course and Semester or year · <strong>Course</strong> → resets Semester or year (and switches between them if the scheme differs) and refreshes subjects · <strong>Semester or year</strong> → refreshes subjects · <strong>College</strong> → no dependents.</p>
   </div>
 </section>
 
 <!-- 12 -->
 <section class="sec reveal" id="s12">
   <div class="sec-h"><span class="idx">12</span><h2>Request papers</h2></div>
-  <p class="sec-sub">From “Request specific papers” on 2.5, or “Can’t find a paper you need?” on 2.0 and 2.3. One open request per profile.</p>
+  <p class="sec-sub">From “Request specific papers” on 2.5, or “Can’t find a paper you need?” on 2.0 and 2.3. One open request per profile. Students never upload papers.</p>
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
-      <tr><td data-l="Screen"><span class="sid">6.1</span></td><td data-l="Sees">Profile pre-filled; exam years as chips (2025, 2024, 2023, 2022, Older); Subjects: All or Specific; optional note; optional “Upload a photo or PDF”</td><td data-l="Interaction">Submit request → 6.3, or 6.2 on failure</td></tr>
+      <tr><td data-l="Screen"><span class="sid">6.1</span></td><td data-l="Sees">Profile pre-filled; exam years as chips (2025, 2024, 2023, 2022, Older); Subjects: All or Specific; optional note</td><td data-l="Interaction">Submit request → 6.3, or 6.2 on failure</td></tr>
       <tr><td data-l="Screen"><span class="sid">6.2</span></td><td data-l="Sees">Network error snackbar with Retry; everything typed is kept</td><td data-l="Interaction">Retry resubmits the same data</td></tr>
       <tr><td data-l="Screen"><span class="sid">6.3</span></td><td data-l="Sees">“Request submitted”: request ID, years, subjects, how many students asked for the same, “Most requests are fulfilled within 7–10 days”</td><td data-l="Interaction">Back to PYQ Home → 6.4. Explore NPrep QBank → QBank</td></tr>
-      <tr><td data-l="Screen"><span class="sid">6.4</span></td><td data-l="Sees">Home shows the request card: Request sent → In review → Papers live; notify toggle on by default</td><td data-l="Interaction">Edit request → 6.1 pre-filled</td></tr>
+      <tr><td data-l="Screen"><span class="sid">6.4</span></td><td data-l="Sees">Home shows the request card: Request sent → In review → Papers live; notify toggle on by default</td><td data-l="Interaction">Edit request → 6.1 pre-filled. Not sourced within 30 days → 6.4a</td></tr>
       <tr><td data-l="Screen"><span class="sid">6.5</span></td><td data-l="Sees">Push “Your university papers are live”</td><td data-l="Interaction">Tap → PYQ Home with the new papers</td></tr>
     </tbody>
   </table>
@@ -542,69 +525,121 @@ td:first-child{font-weight:500;color:var(--midnight)}
 
 <!-- 13 -->
 <section class="sec reveal" id="s13">
-  <div class="sec-h"><span class="idx">13</span><h2>Edge cases</h2></div>
-  <p class="sec-sub">Consolidated. Rows marked <span class="pill p-nice">Proposed</span> are not in the designs yet and need sign-off.</p>
+  <div class="sec-h"><span class="idx">13</span><h2>Report an issue <span class="pill p-new">New</span></h2></div>
+  <p class="sec-sub">A student flags a wrong question or paper. Figma section 07.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">7.1</span></td><td data-l="Sees">Sheet “Report this question · What’s wrong with it?”: one reason (required), “Add details (optional)” up to 200 characters, “Submit report”</td><td data-l="Interaction">Opened from the flag on any question tile. Submit → 7.2, or 7.4 on a network error. × closes without sending</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.2</span></td><td data-l="Sees">Snackbar “Report sent · Thanks. We’ll review this question.”; the flag on that question turns red</td><td data-l="Interaction">The question stays visible until the team fixes it. Red flag → 7.3</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.3</span></td><td data-l="Sees">Sheet “You’ve reported this question”: reason, “Sent 2 days ago · In review”, what happens next</td><td data-l="Interaction">“Got it” closes. No second report for the same question</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.4</span></td><td data-l="Sees">The same sheet with “Couldn’t send your report. Check your connection and try again.”</td><td data-l="Interaction">Reason and details are kept; “Try again” resubmits. Same for paper reports</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.5</span></td><td data-l="Sees">Sheet “Report this paper” with paper reasons, optional details and “Submit report”</td><td data-l="Interaction">Opened from “Report an issue with this paper” on 2.2 or the viewer (4.1). Submit → 7.6</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.6</span></td><td data-l="Sees">Snackbar “Thanks. We’ll review this paper.”; the link now reads “Reported · we’re reviewing it” in red</td><td data-l="Interaction">Tapping the link opens the already-reported sheet (as 7.3)</td></tr>
+    </tbody>
+  </table>
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">Question reasons</div>
+      <ul>
+        <li>Question text is wrong or incomplete</li>
+        <li>Wrong marks or question type</li>
+        <li>Wrong year, paper or chapter</li>
+        <li>Image or diagram missing</li>
+        <li>Duplicate question</li>
+        <li>Something else</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">Paper reasons</div>
+      <ul>
+        <li>Wrong paper for this subject or year</li>
+        <li>Pages missing or unreadable</li>
+        <li>Wrong university or course</li>
+        <li>Questions don’t match the original</li>
+        <li>Something else</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <div class="lbl">Rules</div>
+    <ul>
+      <li><strong>One open report</strong> per question or paper per student; a red flag opens the existing report instead of a new form.</li>
+      <li>Reports go to the content team’s review queue. A fix updates the question or paper <strong>for everyone</strong> and clears the red flag.</li>
+      <li>Details are free text and are <strong>never sent to MoEngage</strong>; only the reason and whether details were added.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="sec reveal" id="s14">
+  <div class="sec-h"><span class="idx">14</span><h2>Edge cases</h2></div>
+  <p class="sec-sub">Consolidated. Every row is a decision, and the Screen column points to its Figma screen in the flow.</p>
 
   <h3>Profile setup</h3>
   <table>
-    <thead><tr><th style="width:290px">Case</th><th>Behaviour</th></tr></thead>
+    <thead><tr><th style="width:270px">Case</th><th>Behaviour</th><th style="width:120px">Screen</th></tr></thead>
     <tbody>
-      <tr><td data-l="Case">App closed mid-setup <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Choices are kept on the device; reopening resumes at the last unfinished step</td></tr>
-      <tr><td data-l="Case">University changed after picking a college</td><td data-l="Behaviour">College, course and year are cleared</td></tr>
-      <tr><td data-l="Case">No network on a step’s list</td><td data-l="Behaviour">Inline error with Retry inside the list; earlier choices kept</td></tr>
-      <tr><td data-l="Case">Location permanently denied</td><td data-l="Behaviour">1.2c every time, no repeat prompt</td></tr>
-      <tr><td data-l="Case">GPS off or no fix in 10 s</td><td data-l="Behaviour">Falls back to manual search</td></tr>
-      <tr><td data-l="Case">No affiliated colleges nearby</td><td data-l="Behaviour">“No affiliated colleges near you” with search</td></tr>
-      <tr><td data-l="Case">Same university requested twice</td><td data-l="Behaviour">The sheet shows “Already requested” instead of submitting again</td></tr>
-      <tr><td data-l="Case">Course has no mapping</td><td data-l="Behaviour">1.3a, never a blank list</td></tr>
-      <tr><td data-l="Case">Profile has no content</td><td data-l="Behaviour">Setup completes; Home opens on 2.5</td></tr>
+      <tr><td data-l="Case">Setup left midway</td><td data-l="Behaviour">Choices are kept on the device; reopening returns to the first unfinished step with a welcome-back note</td><td data-l="Screen"><span class="sid">1.3b</span></td></tr>
+      <tr><td data-l="Case">University changed from the summary</td><td data-l="Behaviour">Asks first; college, course and semester or year reset</td><td data-l="Screen"><span class="sid">1.5a</span></td></tr>
+      <tr><td data-l="Case">A setup list fails to load</td><td data-l="Behaviour">Error with Retry in place of the list; earlier choices kept; Next disabled</td><td data-l="Screen"><span class="sid">1.1f</span></td></tr>
+      <tr><td data-l="Case">University not in the list</td><td data-l="Behaviour">No results state with “Tell us your university”</td><td data-l="Screen"><span class="sid">1.1a</span><span class="sid">1.1b</span></td></tr>
+      <tr><td data-l="Case">Same university requested twice</td><td data-l="Behaviour">Shows the earlier request instead of submitting again</td><td data-l="Screen"><span class="sid">1.1g</span></td></tr>
+      <tr><td data-l="Case">Location permanently denied</td><td data-l="Behaviour">Manual search with a Settings link, no repeat prompt</td><td data-l="Screen"><span class="sid">1.2c</span></td></tr>
+      <tr><td data-l="Case">No location fix in 10 s</td><td data-l="Behaviour">Search takes over with a banner and “Try again”</td><td data-l="Screen"><span class="sid">1.2e</span></td></tr>
+      <tr><td data-l="Case">No affiliated colleges nearby</td><td data-l="Behaviour">Empty state with “Search by name” and “Skip for now”</td><td data-l="Screen"><span class="sid">1.2f</span></td></tr>
+      <tr><td data-l="Case">Course has no mapping</td><td data-l="Behaviour">Notify me or change university; never a blank list</td><td data-l="Screen"><span class="sid">1.3a</span></td></tr>
+      <tr><td data-l="Case">Profile has no content</td><td data-l="Behaviour">Setup completes; Home opens on the no-content state</td><td data-l="Screen"><span class="sid">2.5</span></td></tr>
     </tbody>
   </table>
 
   <h3>Home and question lists</h3>
   <table>
-    <thead><tr><th style="width:290px">Case</th><th>Behaviour</th></tr></thead>
+    <thead><tr><th style="width:270px">Case</th><th>Behaviour</th><th style="width:120px">Screen</th></tr></thead>
     <tbody>
-      <tr><td data-l="Case">Some years or subjects have no papers</td><td data-l="Behaviour">They are hidden, not shown empty; a subject with originals but no questions opens 2.6</td></tr>
-      <tr><td data-l="Case">Paper without an original</td><td data-l="Behaviour">Card says so; “View original paper” opens 4.4</td></tr>
-      <tr><td data-l="Case">Profile changed on another device</td><td data-l="Behaviour">Home reloads with the new profile on next open</td></tr>
-      <tr><td data-l="Case">Papers published while on 2.5</td><td data-l="Behaviour">Pull to refresh or the papers-live push switches Home to the normal view</td></tr>
-      <tr><td data-l="Case">Filters match nothing</td><td data-l="Behaviour">2.9a with tiles visible and “Clear all filters”; never an empty list</td></tr>
-      <tr><td data-l="Case">Filtered values vanish after a content update</td><td data-l="Behaviour">Dropped silently; remaining tiles stay; full list if none remain</td></tr>
-      <tr><td data-l="Case">Question without a chapter</td><td data-l="Behaviour">Grouped under “Other” so counts still add up</td></tr>
-      <tr><td data-l="Case">Save while offline <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Bookmark fills at once and syncs later; on failure it reverts with “Couldn’t save. Try again”</td></tr>
-      <tr><td data-l="Case">Saved question removed from the bank</td><td data-l="Behaviour">Revision List item reads “This question is no longer available” with Remove</td></tr>
-      <tr><td data-l="Case">Fewer than 2 exam years for a subject <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Chapter weightage card is hidden on 2.4</td></tr>
+      <tr><td data-l="Case">Subject has originals but no questions</td><td data-l="Behaviour">Original papers to view, plus Notify me. Years and subjects with nothing are hidden</td><td data-l="Screen"><span class="sid">2.6</span></td></tr>
+      <tr><td data-l="Case">Profile changed on another device</td><td data-l="Behaviour">Home reloads for the new profile and says so once</td><td data-l="Screen"><span class="sid">2.15</span></td></tr>
+      <tr><td data-l="Case">Notify me with notifications off</td><td data-l="Behaviour">Explain first, then the system prompt; “Not now” still saves the interest</td><td data-l="Screen"><span class="sid">2.5b</span></td></tr>
+      <tr><td data-l="Case">Papers published while on no content</td><td data-l="Behaviour">The papers-live push, or pull to refresh, switches Home to the normal view</td><td data-l="Screen"><span class="sid">6.5</span><span class="sid">2.0</span></td></tr>
+      <tr><td data-l="Case">Offline while filtering</td><td data-l="Behaviour">Error in the list area only; filters kept; Retry</td><td data-l="Screen"><span class="sid">2.7</span></td></tr>
+      <tr><td data-l="Case">List loading or filters applying</td><td data-l="Behaviour">Skeleton cards; filter bar stays usable</td><td data-l="Screen"><span class="sid">2.14</span></td></tr>
+      <tr><td data-l="Case">Filters match nothing</td><td data-l="Behaviour">Tiles stay visible with “Clear all filters”; never an empty list</td><td data-l="Screen"><span class="sid">2.9a</span></td></tr>
+      <tr><td data-l="Case">Filtered values vanish after a content update</td><td data-l="Behaviour">Dropped silently; remaining tiles stay; full list if none remain</td><td data-l="Screen"><span class="sid">2.9</span></td></tr>
+      <tr><td data-l="Case">Question without a chapter</td><td data-l="Behaviour">Listed under “Other” in the Chapter tab</td><td data-l="Screen"><span class="sid">2.8</span></td></tr>
+      <tr><td data-l="Case">Saved question removed from the bank</td><td data-l="Behaviour">Revision List item says it’s no longer available, with Remove</td><td data-l="Screen"><span class="sid">2.11d</span></td></tr>
+      <tr><td data-l="Case">Subject with one exam year</td><td data-l="Behaviour">Chapter weightage card is hidden</td><td data-l="Screen"><span class="sid">2.4b</span></td></tr>
     </tbody>
   </table>
 
-  <h3>Original paper, share and requests</h3>
+  <h3>Original paper, share, report, requests, edit</h3>
   <table>
-    <thead><tr><th style="width:290px">Case</th><th>Behaviour</th></tr></thead>
+    <thead><tr><th style="width:270px">Case</th><th>Behaviour</th><th style="width:120px">Screen</th></tr></thead>
     <tbody>
-      <tr><td data-l="Case">Viewer slow or fails</td><td data-l="Behaviour">Loads page by page with placeholders; error with Retry keeps the student in the viewer</td></tr>
-      <tr><td data-l="Case">Shared paper removed or link expired</td><td data-l="Behaviour">“This paper isn’t available anymore” with a button to PYQ Home</td></tr>
-      <tr><td data-l="Case">App version without College PYQs</td><td data-l="Behaviour">The link opens the app home with an update prompt</td></tr>
-      <tr><td data-l="Case">Logged-out student via shared link</td><td data-l="Behaviour">Signs up first, then the shared paper; College PYQs setup is asked only when they open PYQ Home</td></tr>
-      <tr><td data-l="Case">Push permission off when opting in</td><td data-l="Behaviour">Explain, then show the system prompt; if refused, the in-app status card is the only signal</td></tr>
-      <tr><td data-l="Case">Request upload fails or is too large <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">The request still submits without it; upload row shows the error and Retry. Limit: JPG, PNG or PDF up to 10 MB, 3 files</td></tr>
-      <tr><td data-l="Case">Papers can’t be sourced <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Status ends “We couldn’t find these papers”; a new request is allowed</td></tr>
-      <tr><td data-l="Case">Profile edited while a request is open</td><td data-l="Behaviour">The card keeps the request’s own profile; a request for the new profile is allowed</td></tr>
-      <tr><td data-l="Case">Leaving Edit profile with unsaved changes</td><td data-l="Behaviour">“Discard changes?” with Discard / Keep editing</td></tr>
+      <tr><td data-l="Case">Paper without an original</td><td data-l="Behaviour">Card says so; “View original paper” opens the unavailable sheet</td><td data-l="Screen"><span class="sid">4.4</span></td></tr>
+      <tr><td data-l="Case">Viewer fails to load</td><td data-l="Behaviour">Header stays; Retry in place of the pages; “View questions” still works</td><td data-l="Screen"><span class="sid">4.1a</span></td></tr>
+      <tr><td data-l="Case">Shared or saved link to a removed paper</td><td data-l="Behaviour">“This paper isn’t available anymore” with “Go to PYQ Home”</td><td data-l="Screen"><span class="sid">4.5</span></td></tr>
+      <tr><td data-l="Case">Shared link on an old app version</td><td data-l="Behaviour">“Update NPrep to open this paper” with Update app / Not now</td><td data-l="Screen"><span class="sid">4.6</span></td></tr>
+      <tr><td data-l="Case">Logged-out student opens a shared link</td><td data-l="Behaviour">Signs up first, then the shared paper; College PYQs setup is asked only when they open PYQ Home</td><td data-l="Screen"><span class="sid">01</span><span class="sid">2.2</span></td></tr>
+      <tr><td data-l="Case">Report can’t be sent</td><td data-l="Behaviour">Sheet stays open with the reason and details kept; “Try again”</td><td data-l="Screen"><span class="sid">7.4</span></td></tr>
+      <tr><td data-l="Case">Question or paper already reported</td><td data-l="Behaviour">Shows the existing report and its status instead of a new form</td><td data-l="Screen"><span class="sid">7.3</span></td></tr>
+      <tr><td data-l="Case">Papers can’t be sourced</td><td data-l="Behaviour">After 30 days the request closes with “We couldn’t find these papers” and “Request again”</td><td data-l="Screen"><span class="sid">6.4a</span></td></tr>
+      <tr><td data-l="Case">Request submission fails</td><td data-l="Behaviour">Snackbar with Retry; everything typed is kept</td><td data-l="Screen"><span class="sid">6.2</span></td></tr>
+      <tr><td data-l="Case">Profile edited while a request is open</td><td data-l="Behaviour">The card keeps the request’s own profile; a request for the new profile is allowed</td><td data-l="Screen"><span class="sid">6.4</span></td></tr>
+      <tr><td data-l="Case">Leaving Edit profile with unsaved changes</td><td data-l="Behaviour">“Discard changes?” with Discard / Keep editing</td><td data-l="Screen"><span class="sid">5.1a</span></td></tr>
     </tbody>
   </table>
 </section>
 
-<!-- 14 -->
-<section class="sec reveal" id="s14">
-  <div class="sec-h"><span class="idx">14</span><h2>MoEngage events</h2></div>
-  <p class="sec-sub">15 major events and 8 user attributes. These names replace the working names in the Figma notes (last column).</p>
+<!-- 15 -->
+<section class="sec reveal" id="s15">
+  <div class="sec-h"><span class="idx">15</span><h2>MoEngage events</h2></div>
+  <p class="sec-sub">16 major events and 9 user attributes. These names replace the working names in the Figma notes (last column).</p>
   <div class="note">
     <div class="lbl">Rules</div>
     <ul>
       <li>Fire once per user action, from the client, <strong>after the action succeeds</strong>.</li>
-      <li><strong>Never send typed free text</strong>: search queries, request notes, names typed in “Tell us”.</li>
-      <li>Send ids together with readable names; lists go as array attributes.</li>
+      <li><strong>Never send typed free text</strong>: search queries, request notes, report details, names typed in “Tell us”.</li>
+      <li>Send ids together with readable names; lists go as array attributes. <span class="ev">academic_period</span> is “Sem 3” or “Year 3”, with <span class="ev">period_type</span> semester or year.</li>
     </ul>
   </div>
   <div class="bar"><button class="btn" id="copyEvents" type="button">Copy events as JSON</button><span id="copyMsg" role="status"></span></div>
@@ -619,7 +654,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <tbody>
       <tr><td data-l="Attribute"><span class="ev">pyq_university</span></td><td data-l="Type">string</td><td data-l="Set when">Profile completed or edited</td><td data-l="Used for">Papers-live and exam-season audiences</td></tr>
       <tr><td data-l="Attribute"><span class="ev">pyq_course</span></td><td data-l="Type">string</td><td data-l="Set when">Profile completed or edited</td><td data-l="Used for">Same as above</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">pyq_academic_year</span></td><td data-l="Type">string</td><td data-l="Set when">Profile completed or edited</td><td data-l="Used for">Same as above</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">pyq_academic_period</span></td><td data-l="Type">string (“Sem 3”, “Year 3”)</td><td data-l="Set when">Profile completed or edited</td><td data-l="Used for">Same as above</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">pyq_period_type</span></td><td data-l="Type">semester | year</td><td data-l="Set when">Profile completed or edited</td><td data-l="Used for">Semester-aware campaigns</td></tr>
       <tr><td data-l="Attribute"><span class="ev">pyq_college_status</span></td><td data-l="Type">selected | requested | skipped</td><td data-l="Set when">Profile completed or edited</td><td data-l="Used for">Reminder to add a college later</td></tr>
       <tr><td data-l="Attribute"><span class="ev">pyq_profile_complete</span></td><td data-l="Type">boolean</td><td data-l="Set when">Entry viewed (false) → profile completed (true)</td><td data-l="Used for">Finish-setup nudge</td></tr>
       <tr><td data-l="Attribute"><span class="ev">pyq_content_available</span></td><td data-l="Type">boolean</td><td data-l="Set when">Each Home load</td><td data-l="Used for">Exclude no-content students from content pushes</td></tr>
@@ -633,7 +669,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <div class="card">
       <div class="k">Push · trigger</div>
       <h4>Papers live</h4>
-      <p>Fired from the content team’s publish for a university + course + year. Audience: <span class="ev">pyq_notify_opt_in = true</span> with matching profile attributes. Opens PYQ Home (6.5). MoEngage tracks push clicks itself; no custom event needed.</p>
+      <p>Fired from the content team’s publish for a university + course + semester or year. Audience: <span class="ev">pyq_notify_opt_in = true</span> with matching profile attributes. Opens PYQ Home (6.5). MoEngage tracks push clicks itself; no custom event needed.</p>
     </div>
     <div class="card">
       <div class="k">Push · nudge</div>
@@ -643,37 +679,21 @@ td:first-child{font-weight:500;color:var(--midnight)}
   </div>
 </section>
 
-<!-- 15 -->
-<section class="sec reveal" id="s15">
-  <div class="sec-h"><span class="idx">15</span><h2>Open questions</h2></div>
-  <table>
-    <thead><tr><th style="width:360px">Question</th><th style="width:150px">Owner</th><th>Current assumption</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Question">Revision reason label: the app shows “Need Revision” on chips and “Needs Revision” in the sheet</td><td data-l="Owner">Product</td><td data-l="Assumption">“Needs revision” in both for College PYQs</td></tr>
-      <tr><td data-l="Question">Final entry placement: Home banner vs Explore listing</td><td data-l="Owner">Product</td><td data-l="Assumption">Both, banner primary</td></tr>
-      <tr><td data-l="Question">Source of the chapter mapping and the “Other” bucket</td><td data-l="Owner">Content</td><td data-l="Assumption">Mapped at extraction; unmapped go to “Other”</td></tr>
-      <tr><td data-l="Question">Year chip inside one paper: greyed or hidden</td><td data-l="Owner">Design</td><td data-l="Assumption">Greyed and fixed to the paper’s year</td></tr>
-      <tr><td data-l="Question">#008DFF text on white is 3.4:1, below WCAG AA for small text</td><td data-l="Owner">Design system</td><td data-l="Assumption">Keep for fills; consider #0072CE for text links</td></tr>
-      <tr><td data-l="Question">Real deep-link format for shared papers and years</td><td data-l="Owner">Engineering</td><td data-l="Assumption">Designs use nprep.in/pyq/… as a placeholder</td></tr>
-      <tr><td data-l="Question">Upload limits and the “couldn’t find papers” status</td><td data-l="Owner">Content ops</td><td data-l="Assumption">Marked Proposed in section 13</td></tr>
-    </tbody>
-  </table>
-</section>
-
 <!-- 16 -->
 <section class="sec reveal" id="s16">
   <div class="sec-h"><span class="idx">16</span><h2>Screen index</h2></div>
-  <p class="sec-sub">All 62 screens and states on the Figma College PYQs page. Section 03 (attempt and readiness) is blurred for the next phase.</p>
+  <p class="sec-sub">All 84 screens and states on the Figma College PYQs page. Section 03 (attempt and readiness) is blurred for the next phase.</p>
   <table>
     <thead><tr><th style="width:230px">Module</th><th>Screens</th></tr></thead>
     <tbody>
-      <tr><td data-l="Module">01 · Entry &amp; setup (16)</td><td data-l="Screens">1.0 Entry · 1.1 Select university · 1.1a Not found · 1.1b Tell us your university · 1.1c Typing · 1.1d Narrowed · 1.1e Result selected · 1.2 Select college · 1.2a Location permission · 1.2b Nearby colleges · 1.2c Location denied · 1.2d Tell us your college · 1.3 Select course · 1.3a Course not available · 1.4 Academic year · 1.5 Confirm</td></tr>
-      <tr><td data-l="Module">02 · Home &amp; lists (24)</td><td data-l="Screens">2.0 By year · 2.1 Subject papers · 2.2 Paper questions · 2.2a Most repeated · 2.2b Sort tab · 2.3 By subject · 2.4 Subject questions · 2.5 No content · 2.5a Notify confirmed · 2.6 No questions yet · 2.7 Offline · 2.8 Chapter tab · 2.8a Year tab · 2.8b Marks tab · 2.8c Type tab · 2.9 Filters applied · 2.9a No matches · 2.10 Long collapsed · 2.10a Long expanded · 2.11 Save question · 2.11a Saved · 2.11b Removed · 2.11c Revision List tab · 2.14 Loading</td></tr>
+      <tr><td data-l="Module">01 · Entry &amp; setup (23)</td><td data-l="Screens">1.0 Entry · 1.1 Select university · 1.1a Not found · 1.1b Tell us your university · 1.1c Typing · 1.1d Narrowed · 1.1e Result selected · 1.1f List couldn’t load · 1.1g Already requested · 1.2 Select college · 1.2a Location permission · 1.2b Nearby colleges · 1.2c Location denied · 1.2d Tell us your college · 1.2e No location fix · 1.2f No colleges nearby · 1.3 Select course · 1.3a Course not available · 1.3b Setup resumed · 1.4 Select year · 1.4a Select semester · 1.5 Confirm · 1.5a Change university</td></tr>
+      <tr><td data-l="Module">02 · Home &amp; lists (28)</td><td data-l="Screens">2.0 By year · 2.1 Subject papers · 2.2 Paper questions · 2.2a Most repeated · 2.2b Sort tab · 2.3 By subject · 2.4 Subject questions · 2.4b One exam year · 2.5 No content · 2.5a Notify confirmed · 2.5b Allow notifications · 2.6 No questions yet · 2.7 Offline · 2.8 Chapter tab · 2.8a Year tab · 2.8b Marks tab · 2.8c Type tab · 2.9 Filters applied · 2.9a No matches · 2.10 Long collapsed · 2.10a Long expanded · 2.11 Save question · 2.11a Saved · 2.11b Removed · 2.11c Revision List tab · 2.11d Saved question removed · 2.14 Loading · 2.15 Profile changed elsewhere</td></tr>
       <tr><td data-l="Module">02b · Scrolling (4)</td><td data-l="Screens">2.2 Paper detail top and scrolled · 2.9 Filters applied top and scrolled</td></tr>
       <tr><td data-l="Module">02c · Chapter weightage (2)</td><td data-l="Screens">2.12 Chapter weightage · 2.13 Questions with chapter applied</td></tr>
-      <tr><td data-l="Module">04 · Original paper &amp; share (5)</td><td data-l="Screens">4.1 Viewer · 4.2 Share sheet · 4.2a Whole exam year · 4.3 Link copied · 4.4 Original unavailable</td></tr>
-      <tr><td data-l="Module">05 · Edit profile (6)</td><td data-l="Screens">5.1 Edit profile · 5.2 Pick new value · 5.3 Confirm reset · 5.4 Dependents reset · 5.5 Ready to save · 5.6 Content refreshed</td></tr>
-      <tr><td data-l="Module">06 · Request papers (5)</td><td data-l="Screens">6.1 Form · 6.2 Failed · 6.3 Submitted · 6.4 In review · 6.5 Papers live push</td></tr>
+      <tr><td data-l="Module">04 · Original paper &amp; share (8)</td><td data-l="Screens">4.1 Viewer · 4.1a Viewer couldn’t load · 4.2 Share sheet · 4.2a Whole exam year · 4.3 Link copied · 4.4 Original unavailable · 4.5 Paper no longer available · 4.6 Update needed</td></tr>
+      <tr><td data-l="Module">05 · Edit profile (7)</td><td data-l="Screens">5.1 Edit profile · 5.1a Discard changes · 5.2 Pick new value · 5.3 Confirm reset · 5.4 Dependents reset · 5.5 Ready to save · 5.6 Content refreshed</td></tr>
+      <tr><td data-l="Module">06 · Request papers (6)</td><td data-l="Screens">6.1 Form · 6.2 Failed · 6.3 Submitted · 6.4 In review · 6.4a Couldn’t find papers · 6.5 Papers live push</td></tr>
+      <tr><td data-l="Module">07 · Report an issue (6)</td><td data-l="Screens">7.1 Report a question · 7.2 Question reported · 7.3 Already reported · 7.4 Couldn’t send · 7.5 Report a paper · 7.6 Paper reported</td></tr>
     </tbody>
   </table>
 </section>
@@ -685,31 +705,29 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <script>
 {
 const EVENTS=[
- ['pyq_entry_viewed','College PYQs opens from any entry point, before the profile check','entry_source: home_banner | explore | push | deeplink | shared_link · has_profile: bool','1.0','college_pyq_viewed'],
- ['pyq_profile_completed','“Show my PYQs” on 1.5 saves the profile','university · course · academic_year · college_status: selected | requested | skipped · college_method: search | location | none · duration_sec','1.5','academic_profile_completed'],
+ ['pyq_entry_viewed','College PYQs opens from any entry point, before the profile check','entry_source: home_banner | push | deeplink | shared_link · has_profile: bool','1.0','college_pyq_viewed'],
+ ['pyq_profile_completed','“Show my PYQs” on 1.5 saves the profile','university · course · academic_period · period_type: semester | year · college_status: selected | requested | skipped · college_method: search | location | none · duration_sec','1.5','academic_profile_completed'],
  ['pyq_profile_item_requested','A university or college request is submitted','item_type: university | college · state · course (if picked)','1.1b, 1.2d','university_requested, college_requested'],
- ['pyq_home_viewed','PYQ Home loads: first open in a session, a tab switch, or after a profile edit','view: by_year | by_subject · content_state: available | no_content | request_in_review · university · course · academic_year','2.0, 2.3, 2.5, 6.4','pyq_no_content_viewed, pyq_view_switched'],
+ ['pyq_home_viewed','PYQ Home loads: first open in a session, a tab switch, or after a profile edit','view: by_year | by_subject · content_state: available | no_content | request_in_review · university · course · academic_period','2.0, 2.3, 2.5, 6.4','pyq_no_content_viewed, pyq_view_switched'],
  ['pyq_paper_opened','A paper’s question list opens','paper_id · subject · exam_year · source: year_view | shared_link | revision_list','2.1 → 2.2','—'],
  ['pyq_subject_opened','A subject’s question list opens','subject_id · subject · source: by_subject | chapter_weightage','2.3 → 2.4, 2.13','subject_selected'],
  ['pyq_chapter_weightage_viewed','Chapter weightage opens','subject_id · chapters_count','2.12','—'],
  ['pyq_filter_applied','The list changes through filters or sort: “Show N questions”, a tile removed, “Clear all”, or a chapter opened from 2.12','list_type: paper | subject · years[] · chapters[] · marks[] · question_types[] · sort: default | most_repeated | marks_desc | marks_asc · result_count · trigger: sheet | tile_removed | clear_all | chapter_weightage','2.2b, 2.8–2.9a, 2.13','pyq_filter_applied, pyq_sort_applied'],
  ['pyq_question_saved','“Save question” confirms a reason; fires again on Undo','question_id · paper_id · reason: important | needs_revision · list_type · source: card | undo','2.11 → 2.11a','pyq_question_saved'],
+ ['pyq_issue_reported','A question or paper report is sent (not when it fails, not when viewing an existing report)','target: question | paper · reason · has_details: bool · question_id or paper_id · list_type: paper | subject (questions only)','7.1 → 7.2, 7.5 → 7.6','—'],
  ['pyq_original_paper_viewed','“View original paper” is tapped (viewer or unavailable sheet)','paper_id · exam_year · source: paper | subject_question | no_questions_state · available: bool','4.1, 4.4','original_paper_viewed'],
  ['pyq_share_completed','The link is handed to another app or copied. The phone doesn’t report whether the message was sent','scope: paper | exam_year · source: card | header | viewer · channel: apps | copy_link · paper_id or exam_year','4.2, 4.2a, 4.3','pyq_share_tapped, pyq_share_completed'],
  ['pyq_shared_link_opened','A shared link is opened, including after install through the deferred deep link','paper_id or exam_year · app_installed: bool · is_new_user: bool · link_id','Friend → 2.2','pyq_shared_link_opened'],
- ['pyq_notify_opted_in','Any “Notify me” is tapped, or the 6.4 toggle is turned on','context: no_content | course_unavailable | subject_no_questions | original_unavailable | request_status · university · course · academic_year · subject_id (if any)','1.3a, 2.5, 2.6, 4.4, 6.4','content_notify_opted_in'],
- ['pyq_papers_requested','A paper request is saved (not when it fails)','request_id · exam_years[] · subjects: all | specific · subject_ids[] · has_upload · has_note · university · course · academic_year','6.1 → 6.3','content_requested'],
+ ['pyq_notify_opted_in','Any “Notify me” is tapped, or the 6.4 toggle is turned on','context: no_content | course_unavailable | subject_no_questions | original_unavailable | request_status · university · course · academic_period · subject_id (if any) · push_enabled: bool','1.3a, 2.5, 2.5b, 2.6, 4.4, 6.4','content_notify_opted_in'],
+ ['pyq_papers_requested','A paper request is saved (not when it fails)','request_id · exam_years[] · subjects: all | specific · subject_ids[] · has_note · university · course · academic_period','6.1 → 6.3','content_requested'],
  ['pyq_profile_edited','“Save changes” on 5.5','changed_fields[] · reset_triggered: bool · content_state_after: available | no_content','5.5 → 5.6','academic_profile_edited']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.querySelector('#evTable tbody').innerHTML=EVENTS.map(e=>`<tr><td data-l="Event"><span class="ev">${esc(e[0])}</span></td><td data-l="Fires when">${esc(e[1])}</td><td data-l="Attributes">${esc(e[2])}</td><td data-l="Screens">${esc(e[3])}</td><td data-l="Replaces">${esc(e[4])}</td></tr>`).join('');
-
 const btn=document.getElementById('copyEvents');const msg=document.getElementById('copyMsg');
 btn.addEventListener('click',async()=>{const json=JSON.stringify(EVENTS.map(e=>({event:e[0],fires_when:e[1],attributes:e[2],screens:e[3],replaces:e[4]})),null,2);
- try{await navigator.clipboard.writeText(json);msg.textContent='Copied 15 events.';}catch(err){msg.textContent='Copy is blocked here; select the table instead.';}});
-
+ try{await navigator.clipboard.writeText(json);msg.textContent='Copied '+EVENTS.length+' events.';}catch(err){msg.textContent='Copy is blocked here; select the table instead.';}});
 document.querySelectorAll('.reveal').forEach((el,i)=>{setTimeout(()=>el.classList.add('in'),40+i*25);});
-
 const links=[...document.querySelectorAll('.nav a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const nav=document.getElementById('nav');
