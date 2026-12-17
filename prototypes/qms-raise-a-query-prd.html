@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raise a Query (QMS) · Videos &amp; Profile PRD</title>
+<meta name="claude:search" content="Product requirements document for Raise a Query, the student-facing side of NPrep's query management system, in the NPrep PRD template style: raising a query from the video player and the Profile page, the dynamic category and sub-reason taxonomy, My Queries tracking and doubt details, the video entry point and its first-10-videos label, the Profile My Queries card, Home update cards, landscape to portrait, edge cases and MoEngage events with a copy-as-JSON button.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},1500);</script>
+<style>
+/* VOICE work: an internal NPrep PRD for dev, QA and analytics
+   IDEA the NPrep PRD template (College PYQs) with the Raise a Query flows poured in
+   PICTURE the flow map from the three entry points to a resolved doubt
+   COLOUR midnight #131B63, sky #15CAE8, ice #E5F0F8 on white; red only for blocked and error paths
+   TYPE Poppins throughout, light 300 body as in the template
+   LAYOUT gradient hero, sticky jump nav, 1080px column of numbered sections, stacked rows on phones */
+:root{
+  color-scheme:light;
+  --midnight:#131B63; --sky:#15CAE8; --ice:#E5F0F8; --gray:#CCCCCC;
+  --ink:#131B63; --muted:#6B7394; --line:#E3E8F5; --bg:#FFFFFF; --soft:#FAFBFF;
+  --ok:#16A34A; --warn:#D97706; --stop:#DC2626;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:#fff}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.hero{background:linear-gradient(135deg,#131B63 0%,#1B2580 55%,#15CAE8 160%);color:#fff;padding:60px 32px 48px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;width:440px;height:440px;border-radius:50%;background:rgba(21,202,232,.16);top:-200px;right:-130px;filter:blur(6px)}
+.hero-in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#8FE4F5;margin-bottom:12px}
+.hero h1{font-size:42px;font-weight:700;line-height:1.14;margin-bottom:13px}
+.hero p{font-size:15px;font-weight:300;max-width:700px;color:#D5E2F5}
+.hero p a{color:#8FE4F5;font-weight:500}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hm{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:100px;font-size:12px;font-weight:500;backdrop-filter:blur(10px)}
+.navbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:0 auto;display:flex;gap:0;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex-shrink:0;padding:15px 13px 12px;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:all .25s var(--ease);white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--midnight);outline:none}
+.nav a.on{color:var(--midnight);font-weight:600;border-bottom-color:var(--sky)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 32px 100px}
+.sec{padding-top:44px;margin-bottom:16px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;padding-bottom:12px;border-bottom:2px solid var(--ice)}
+.sec-h h2{font-size:23px;font-weight:600}
+.sec-h .idx{font-size:12px;font-weight:700;color:var(--sky);flex-shrink:0}
+.sec-sub{font-size:13px;color:var(--muted);margin:-2px 0 22px;font-weight:300}
+h3{font-size:15px;font-weight:600;margin:30px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:'';width:4px;height:15px;background:var(--sky);border-radius:2px;flex-shrink:0}
+h4{font-size:13px;font-weight:600;margin:20px 0 8px;color:var(--midnight)}
+p{font-size:13.5px;font-weight:300;margin-bottom:12px;color:#333A5C}
+ul,ol{margin:0 0 14px 20px}
+li{font-size:13.5px;font-weight:300;margin-bottom:6px;color:#333A5C}
+li strong,p strong,td strong,dd strong{font-weight:600;color:var(--midnight)}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(19,27,99,.06),0 6px 20px rgba(19,27,99,.05)}
+thead th{background:var(--midnight);color:#fff;text-align:left;padding:11px 14px;font-weight:600;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase}
+td{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:300;color:#333A5C;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s var(--ease)}
+tbody tr:hover{background:#F7FAFF}
+td:first-child{font-weight:500;color:var(--midnight)}
+tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size:12.5px}
+.sid{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:6px;background:var(--midnight);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+.ev{font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--midnight);background:var(--ice);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:5px;background:var(--ice);color:var(--midnight);font-size:11px;font-weight:700}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;transition:all .28s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(19,27,99,.1);border-color:#D3DDF3}
+.card h4{margin-top:0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card .k{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.note{background:var(--ice);border-left:4px solid var(--midnight);border-radius:0 10px 10px 0;padding:16px 20px;margin:18px 0}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note .lbl{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--midnight);margin-bottom:6px}
+.note.good{background:#F0FDF4;border-left-color:var(--ok)}
+.note.good .lbl{color:var(--ok)}
+.note.warn{background:#FFF7ED;border-left-color:var(--warn)}
+.note.warn .lbl{color:#C2410C}
+.pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+.p-nice{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.p-next{background:var(--ice);color:var(--midnight);border:1px solid #CFE0F2}
+.p-ok{background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:100px;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-sent{background:#F1F2F4;color:#5D5D5D}.c-team{background:#FFF4E5;color:#B45F06}.c-exp{background:#E8EAF6;color:#131B63}.c-sol{background:#E8F8EE;color:#15803D}.c-ext{background:#FEECEC;color:#B91C1C}.c-call{background:#ECF5FF;color:#006ED2}
+.screen{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px;transition:box-shadow .28s var(--ease)}
+.screen:hover{box-shadow:0 10px 34px rgba(19,27,99,.09)}
+.screen-h{background:var(--soft);padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.screen-h .no{min-width:26px;height:26px;padding:0 7px;border-radius:7px;background:var(--midnight);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.screen-h .ti{font-size:14px;font-weight:600;flex:1}
+.screen-b{padding:20px}
+.screen-b > :last-child{margin-bottom:0}
+.kv{display:grid;grid-template-columns:158px 1fr;gap:9px 18px;font-size:13px}
+.kv dt{font-weight:600;color:var(--midnight);font-size:12.5px}
+.kv dd{font-weight:300;color:#333A5C}
+.steps{counter-reset:s;list-style:none;margin:0 0 14px}
+.steps li{counter-increment:s;position:relative;padding-left:36px;margin-bottom:14px;font-size:13.5px;font-weight:300;color:#333A5C}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ice);color:var(--midnight);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.eng{counter-reset:e;list-style:none;margin:16px 0}
+.eng li{counter-increment:e;position:relative;padding:16px 18px 16px 56px;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;font-size:13.5px;font-weight:300;color:#333A5C;transition:all .25s var(--ease)}
+.eng li:hover{border-color:var(--sky);transform:translateX(4px)}
+.eng li::before{content:counter(e);position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--midnight),#2A3690);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.map{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;box-shadow:0 1px 3px rgba(19,27,99,.06),0 6px 20px rgba(19,27,99,.05)}
+.map svg{display:block;width:100%;min-width:960px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin:12px 0 4px}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.timeline{list-style:none;margin:10px 0 18px;border-left:3px solid var(--ice);padding-left:0}
+.timeline li{position:relative;padding:0 0 14px 22px;margin:0}
+.timeline li::before{content:'';position:absolute;left:-8px;top:5px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--sky)}
+.timeline .t{font-size:11.5px;font-weight:700;color:var(--midnight);letter-spacing:.3px}
+.btn{font:600 13px 'Poppins',system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:100px;border:0;background:var(--midnight);color:#fff;cursor:pointer;transition:all .25s var(--ease)}
+.btn:hover{background:#1B2580}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}
+.bar span{font-size:12.5px;color:var(--muted)}
+.reveal{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.js .reveal{opacity:0;transform:translateY(18px)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card,.eng li{transition:none}}
+.foot{border-top:1px solid var(--line);padding:26px 32px;text-align:center;font-size:12px;color:var(--muted);font-weight:300}
+@media(max-width:720px){
+  .hero{padding:42px 20px 36px} .hero h1{font-size:29px}
+  .wrap{padding:14px 18px 70px}
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv dd{margin-bottom:10px}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:3px 0}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">NPrep · Product requirements</div>
+    <h1>Raise a Query · Videos &amp; Profile</h1>
+    <p>Students raise a query from the exact moment in a video, or from the Profile page for anything else: payments, plans, the app, tests. Every query is pre-sorted by the student’s own taps (category → sub-reason → details), tracked in My Queries and answered on a resolution timeline. This is the student side of the <a href="https://app.notion.com/p/NPrep-QMS-Detailed-PRD-Query-Management-Resolution-System-3a037116e9408110b80dd6ac57bd29f4">QMS PRD</a>, extended from QBank questions to videos and Profile. Screens match the <a href="https://www.figma.com/design/ZIu4lcltEZGeDIjJb2ttaC/App-Main-File?node-id=11237-1474">Figma 10-QMS page</a>.</p>
+    <div class="hero-meta">
+      <span class="hm">Android + iOS</span>
+      <span class="hm">Video player · Profile · Home</span>
+      <span class="hm">Category → Sub-reason → Details</span>
+      <span class="hm">Options built per video &amp; per user</span>
+      <span class="hm">My Queries + resolution timeline</span>
+      <span class="hm">16 MoEngage events</span>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar">
+  <div class="nav" id="nav">
+    <a href="#s1">Scope</a>
+    <a href="#s2">Decisions</a>
+    <a href="#s3">Flow overview</a>
+    <a href="#s4">Shared UI rules</a>
+    <a href="#s5">Video entry point</a>
+    <a href="#s6">Raise from a video</a>
+    <a href="#s7">Video options</a>
+    <a href="#s8">Landscape</a>
+    <a href="#s9">My Queries</a>
+    <a href="#s10">Profile card</a>
+    <a href="#s11">Raise from Profile</a>
+    <a href="#s12">Profile options</a>
+    <a href="#s13">Updates on Home</a>
+    <a href="#s14">Edge cases</a>
+    <a href="#s15">MoEngage events</a>
+    <a href="#s16">Open questions</a>
+    <a href="#s17">Screen index</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section class="sec reveal" id="s1">
+  <div class="sec-h"><span class="idx">01</span><h2>Scope</h2></div>
+  <p class="sec-sub">What this PRD covers. Screen labels (1.–7., A1, B2, D3 …) are the labels in Figma.</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="k">Surface 1</div>
+      <h4>Raise a query on a video</h4>
+      <p>A quiet “?” in the player controls. The sheet attaches the video and timestamp, then asks category → sub-reason → details. Options change with the video.</p>
+    </div>
+    <div class="card">
+      <div class="k">Surface 2</div>
+      <h4>Raise a query from Profile</h4>
+      <p>For anything not tied to a video: payments, plans, the app, tests, mentorship, feature ideas. Smart suggestions jump to the likely issue.</p>
+    </div>
+    <div class="card">
+      <div class="k">Surface 3</div>
+      <h4>Track and hear back</h4>
+      <p>My Queries list, doubt details with a resolution timeline, rating and escalation, a Profile card for active queries and Home cards for updates.</p>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th style="width:230px">Dimension</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Dimension">Platforms</td><td data-l="Decision"><strong>Android and iOS</strong> (NPrep app), portrait and landscape video</td></tr>
+      <tr><td data-l="Dimension">Entry points</td><td data-l="Decision">“?” in the video controls · My Queries card and quick action on Profile · Home update card · push notifications</td></tr>
+      <tr><td data-l="Dimension">One object</td><td data-l="Decision">A <strong>query</strong> raised against one thing: a video moment, a payment, a test, a session or the app. Each becomes a ticket in <strong>NPrep Samadhan</strong> with the same category and sub-reason</td></tr>
+      <tr><td data-l="Dimension">Already specified elsewhere</td><td data-l="Decision">QBank question queries, rating, auto-close, escalation and call scheduling, notification copy: see the <strong>QMS PRD</strong>. This PRD reuses them and only notes what’s different</td></tr>
+      <tr><td data-l="Dimension">Out of scope <span class="pill p-next">Next phase</span></td><td data-l="Decision">Agent side (Samadhan console), in-chat replies, attaching screen recordings longer than 30 s, queries on live classes</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 2 -->
+<section class="sec reveal" id="s2">
+  <div class="sec-h"><span class="idx">02</span><h2>Decisions this PRD assumes</h2></div>
+  <p class="sec-sub">From the QMS PRD and the review rounds on the Figma file. Change one and the flows change with it.</p>
+  <table>
+    <thead><tr><th style="width:120px">Ref</th><th style="width:330px">Decision</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Ref">PRD §4.2</td><td data-l="Decision">Same intake wizard as QBank: <strong>category → sub-reason → details → success</strong></td><td data-l="Effect">One taxonomy on both sides; Samadhan tickets arrive pre-triaged</td></tr>
+      <tr><td data-l="Ref">PRD §4.1</td><td data-l="Decision"><strong>One open query per video</strong> (per payment, test or session on Profile)</td><td data-l="Effect">A second attempt shows “You already have an open query here” with a one-time note</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">Options are <strong>built per video and per user</strong></td><td data-l="Effect">Language/subtitles and notes/timestamps only on videos that have them; tests and mentorship only for users who have them</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">The video entry is a <strong>“?” icon between the language pill and settings</strong>, not a highlighted card</td><td data-l="Effect">It shows and hides with the other controls; a label introduces it on the first 10 videos</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision"><strong>One coach mark at a time</strong></td><td data-l="Effect">If another tip (e.g. language) is due, the query label is skipped on that video</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">Named <strong>“My Queries”</strong> (as in the live Profile), not “My Doubts”</td><td data-l="Effect">All copy, the list title and the success screen say My Queries</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">Profile shows <strong>either</strong> the My Queries quick action <strong>or</strong> the My Queries card</td><td data-l="Effect">Card only while a query is active or has an update; otherwise the quick action. Never both</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">The Profile card is <strong>subtle</strong></td><td data-l="Effect">White card, hairline border, text-style “Raise a query”. The page’s primary CTA stays Explore NPrep GOLD</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision"><strong>No Account &amp; login</strong> category on Profile</td><td data-l="Effect">Login issues go through Support or “Tell us in your own words”</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">Raising a query in landscape <strong>turns the screen to portrait</strong>, smoothly</td><td data-l="Effect">Pause → fade → short pill → shared-element rotation → sheet (section 08)</td></tr>
+      <tr><td data-l="Ref">Review</td><td data-l="Decision">The Home update card <strong>takes the banner slot</strong>, one at a time</td><td data-l="Effect">Only for answers, rating reminders and booked calls; in-progress changes only push</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 3 -->
+<section class="sec reveal" id="s3">
+  <div class="sec-h"><span class="idx">03</span><h2>Flow overview</h2></div>
+  <p class="sec-sub">Three ways in, one intake, one place to track. Every tap on an update lands on that exact doubt.</p>
+  <figure>
+  <div class="map">
+  <svg viewBox="0 0 1190 400" role="img" aria-label="Flow map: The video player question icon, in portrait, opens the Raise a Query sheet; in landscape it first turns to portrait. The Profile page also opens the sheet, optionally through a smart suggestion that jumps to details. From the sheet a student may hit Open query exists, or use Own words. Submitting leads to Query raised, then My Queries, then Doubt details, then Rate or escalate. Home cards and push notifications go straight to Doubt details.">
+   <defs>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131B63"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0FA9C4"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B7394"/></marker>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131B63"/><stop offset="1" stop-color="#2A3690"/></linearGradient>
+   </defs>
+   <g font-family="Poppins, system-ui, sans-serif" font-size="13" fill="#131B63">
+    <g stroke="#E3E8F5" stroke-width="1.5" fill="#FFFFFF">
+     <rect x="20" y="40" width="170" height="64" rx="12" fill="url(#hg)" stroke="none"/>
+     <rect x="20" y="150" width="170" height="64" rx="12" fill="url(#hg)" stroke="none"/>
+     <rect x="20" y="300" width="170" height="64" rx="12" fill="url(#hg)" stroke="none"/>
+     <rect x="250" y="40" width="170" height="56" rx="12"/>
+     <rect x="250" y="240" width="170" height="56" rx="12"/>
+     <rect x="480" y="150" width="180" height="64" rx="12" fill="#E5F0F8" stroke="#15CAE8"/>
+     <rect x="480" y="40" width="180" height="56" rx="12" stroke="#FCA5A5"/>
+     <rect x="710" y="270" width="150" height="56" rx="12"/>
+     <rect x="710" y="150" width="150" height="64" rx="12"/>
+     <rect x="880" y="150" width="130" height="64" rx="12"/>
+     <rect x="1030" y="150" width="130" height="64" rx="12"/>
+     <rect x="1030" y="270" width="130" height="56" rx="12"/>
+    </g>
+    <g text-anchor="middle">
+     <text x="105" y="68" fill="#fff" font-weight="600">Video player “?”</text>
+     <text x="105" y="87" fill="#8FE4F5" font-size="12">A1–A3 · 1.</text>
+     <text x="105" y="178" fill="#fff" font-weight="600">Profile</text>
+     <text x="105" y="197" fill="#8FE4F5" font-size="12">card or quick action · B</text>
+     <text x="105" y="328" fill="#fff" font-weight="600">Home card · push</text>
+     <text x="105" y="347" fill="#8FE4F5" font-size="12">C1–C4</text>
+     <g font-weight="600">
+      <text x="335" y="64">Landscape → portrait</text>
+      <text x="335" y="264">Smart suggestion</text>
+      <text x="570" y="178">Raise a Query</text>
+      <text x="570" y="64">Open query exists</text>
+      <text x="785" y="294">Own words</text>
+      <text x="785" y="178">Query raised</text>
+      <text x="945" y="178">My Queries</text>
+      <text x="1095" y="178">Doubt details</text>
+      <text x="1095" y="294">Rate · escalate</text>
+     </g>
+     <g font-size="12" fill="#6B7394">
+      <text x="335" y="82">L1 → L4</text>
+      <text x="335" y="282">D1 top section</text>
+      <text x="570" y="197">category → reason → details</text>
+      <text x="570" y="82">Edge · one-time note</text>
+      <text x="785" y="312">Edge · ≥ 20 chars</text>
+      <text x="785" y="197">5. · D4</text>
+      <text x="945" y="197">6. · B4</text>
+      <text x="1095" y="197">7.</text>
+      <text x="1095" y="312">QMS PRD §7–8</text>
+     </g>
+    </g>
+    <g fill="none" stroke-width="2.5">
+     <path d="M190 80H215Q225 80 225 90V172Q225 182 235 182H478" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M190 182H478" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M190 62H248" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M335 96V120Q335 130 345 130H560Q570 130 570 140V148" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M105 214V258Q105 268 115 268H248" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M420 268H520Q530 268 530 258V216" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M600 148V98" stroke="#DC2626" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+     <path d="M640 214V288Q640 298 650 298H708" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M785 270V216" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M660 182H708" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M860 182H878" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M1010 182H1028" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M1095 214V268" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M190 356H1150Q1176 356 1176 330V200Q1176 190 1166 190H1162" stroke="#6B7394" stroke-dasharray="4 5" marker-end="url(#ag)"/>
+    </g>
+    <g font-size="12" fill="#6B7394">
+     <text x="219" y="56" text-anchor="middle">landscape</text>
+     <text x="300" y="176" text-anchor="middle">portrait / Raise a query</text>
+     <text x="472" y="262" text-anchor="middle">shortcut → details</text>
+     <text x="612" y="122" fill="#DC2626">open query on this</text>
+     <text x="652" y="236">“Tell us in your own words”</text>
+     <text x="620" y="350" text-anchor="middle">tap any update → that doubt</text>
+    </g>
+   </g>
+  </svg>
+  </div>
+  <div class="legend"><span><i style="border-color:#131B63"></i>Main path</span><span><i style="border-color:#0FA9C4;border-top-style:dashed"></i>Alternate path or choice</span><span><i style="border-color:#DC2626;border-top-style:dashed"></i>Blocked path</span><span><i style="border-color:#6B7394;border-top-style:dotted"></i>Deep link from an update</span></div>
+  </figure>
+  <h3>Main path · video</h3>
+  <ol class="steps">
+    <li>While watching, the student taps <strong>“?”</strong> in the video controls (1. / A1). The video pauses and the timestamp is captured. In landscape the screen first turns to portrait (L1 → L3).</li>
+    <li>The <strong>Raise a Query</strong> sheet opens with the video name and timestamp attached (2.). The student picks a category; only categories that apply to this video show.</li>
+    <li>They pick the closest <strong>sub-reason</strong> (3.), the first one is pre-selected, then add details and evidence (4.). The text-box prompt changes with the sub-reason; everything there is optional.</li>
+    <li><strong>Query raised</strong> (5.) shows the query ID and where to track it. Continue watching resumes the video.</li>
+    <li>Updates arrive as a push, a Home card and on the Profile card. Each tap opens <strong>Doubt details</strong> (7.), where the student rates the answer or asks to talk it through.</li>
+  </ol>
+  <h3>Main path · Profile</h3>
+  <ol class="steps">
+    <li>On Profile the student taps <strong>My Queries</strong> (quick action, no active query) or <strong>Raise a query</strong> on the My Queries card (active query).</li>
+    <li><strong>What do you need help with?</strong> (D1) lists the categories for this user, with a smart suggestion on top when something recent went wrong. The suggestion skips straight to details.</li>
+    <li>Sub-reason (D2) → details with category-specific fields such as recent payments (D3) → <strong>Query raised</strong> (D4), with the expected reply time for that category.</li>
+    <li>“A video or question” hands off to the recent-items picker (D5) and then to the video flow or the QBank flow.</li>
+  </ol>
+</section>
+
+<!-- 4 -->
+<section class="sec reveal" id="s4">
+  <div class="sec-h"><span class="idx">04</span><h2>Shared UI rules</h2></div>
+  <p class="sec-sub">Built once as shared components (they exist on the Figma page) so both surfaces behave the same.</p>
+
+  <h3>Raise a Query sheet anatomy</h3>
+  <ol class="eng">
+    <li><strong>Grabber</strong>, then a header: back arrow (from step 2 on), “Raise a Query”, close <strong>×</strong></li>
+    <li><strong>Progress bar</strong> under the header: ⅓ on category, ⅔ on sub-reason, full on details and success</li>
+    <li><strong>Context</strong> at the top of step 1: the auto-attached video card (thumbnail, name, blue timestamp tag), or the smart suggestion on Profile</li>
+    <li><strong>Question + helper</strong> (“What’s the issue?” / “Select the option that best describes your problem”); on step 2 a grey tag names the chosen category</li>
+    <li><strong>Options</strong>: category rows (title, subtitle, chevron) on step 1; single-select sub-reason rows on step 2</li>
+    <li><strong>Footer</strong>: “Still can’t find it? Tell us in your own words” on step 1; Continue on step 2; Submit query + Skip and submit on step 3</li>
+  </ol>
+
+  <h3>Status chips</h3>
+  <table>
+    <thead><tr><th style="width:170px">Chip</th><th>Meaning</th><th style="width:120px">Stage</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Chip"><span class="chip c-sent">Sent</span></td><td data-l="Meaning">Just submitted, not opened yet</td><td data-l="Stage">0</td></tr>
+      <tr><td data-l="Chip"><span class="chip c-team">Team on it</span></td><td data-l="Meaning">A team member started triage</td><td data-l="Stage">1</td></tr>
+      <tr><td data-l="Chip"><span class="chip c-exp">Expert on it</span></td><td data-l="Meaning">A named faculty member or expert picked it up</td><td data-l="Stage">2</td></tr>
+      <tr><td data-l="Chip"><span class="chip c-sol">Solved</span></td><td data-l="Meaning">Answer delivered (rated or not). Never reverts</td><td data-l="Stage">3</td></tr>
+      <tr><td data-l="Chip"><span class="chip c-ext">Extra mile</span></td><td data-l="Meaning">Rated negatively; re-opened for follow-up</td><td data-l="Stage">4</td></tr>
+      <tr><td data-l="Chip"><span class="chip c-call">Called</span></td><td data-l="Meaning">A call is booked or done</td><td data-l="Stage">5</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Evidence variants (step 3)</h3>
+  <table>
+    <thead><tr><th style="width:90px">Key</th><th style="width:260px">Fields</th><th>Submit enabled when</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Key"><span class="key">A</span></td><td data-l="Fields">Text · reference or source · photo · voice note</td><td data-l="Submit">Any one is filled</td></tr>
+      <tr><td data-l="Key"><span class="key">B</span></td><td data-l="Fields">Text · voice note</td><td data-l="Submit">Either is filled</td></tr>
+      <tr><td data-l="Key"><span class="key">C</span></td><td data-l="Fields">Text only</td><td data-l="Submit">Text is filled</td></tr>
+      <tr><td data-l="Key"><span class="key">P</span></td><td data-l="Fields">Pick the payment (auto-fetched) · UTR / transaction ID · payment screenshot · note</td><td data-l="Submit">A payment is picked (first one pre-selected)</td></tr>
+      <tr><td data-l="Key"><span class="key">D</span></td><td data-l="Fields">Text · screenshot or screen recording (≤ 30 s); app version, device, OS, network attached</td><td data-l="Submit">Text or a file is added</td></tr>
+    </tbody>
+  </table>
+  <p>“<strong>Skip and submit</strong>” always works and discards the screen’s inputs. Photo ≤ 1 MB, voice note ≤ 30 s, and both show the content-policy confirmation first (QMS PRD §4.6).</p>
+
+  <h3>Rules</h3>
+  <table>
+    <thead><tr><th style="width:230px">Rule</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Rule">Auto-attached context</td><td data-l="Behaviour">Every query carries user ID, plan, app version and device. Video queries add video ID, name, faculty, subject and timestamp. The student never types these</td></tr>
+      <tr><td data-l="Rule">Sheets</td><td data-l="Behaviour">Swipe down, scrim tap, × and Android back close without submitting. Back arrow returns one step with choices kept</td></tr>
+      <tr><td data-l="Rule">Default sub-reason</td><td data-l="Behaviour">The first sub-reason is pre-selected, so Continue is always enabled</td></tr>
+      <tr><td data-l="Rule">Copy</td><td data-l="Behaviour">“query” (not ticket or doubt) in actions, “My Queries” for the list, “Raise a query” for the action. Hinglish only in push copy (QMS PRD §9)</td></tr>
+      <tr><td data-l="Rule">Colour</td><td data-l="Behaviour">#008DFF for actions, green only for success and Solved, amber for in-progress and warnings, red only for errors and Extra mile</td></tr>
+      <tr><td data-l="Rule">Tap targets</td><td data-l="Behaviour">At least 44 × 44, including the 24 px “?” in the video controls</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section class="sec reveal" id="s5">
+  <div class="sec-h"><span class="idx">05</span><h2>Video entry point</h2></div>
+  <p class="sec-sub">A small “?” sits in the video controls between the language pill and settings. It introduces itself on the first 10 videos, then stays quiet.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">A1</span></td><td data-l="Sees">Player controls: English pill · white outline “?” · settings. Shows and hides with the other controls</td><td data-l="Interaction">Tap “?” → video pauses, timestamp captured → Raise a Query (2.)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">A2</span></td><td data-l="Sees">1 s after playback starts, the “?” expands to the left into a dark pill: “You can raise a query from here!”, over the language pill</td><td data-l="Interaction">Holds 3 s. Tapping the label opens Raise a Query straight away. Controls stay visible until it collapses</td></tr>
+      <tr><td data-l="Screen"><span class="sid">A3</span></td><td data-l="Sees">The pill smart-animates back to “?” (300 ms, ease in-out) with one soft pulse ring</td><td data-l="Interaction">Language pill fades back in</td></tr>
+      <tr><td data-l="Screen"><span class="sid">A4</span></td><td data-l="Sees">Another tip is due on this video (e.g. “Lectures are now available in multiple languages”)</td><td data-l="Interaction">Only that tip shows. The query label is skipped and this video doesn’t count towards the 10</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <div class="lbl">Label rules</div>
+    <ul>
+      <li>Shown on the <strong>first 10 videos</strong> where it actually played. Stops early once the student has raised any query.</li>
+      <li><strong>Priority:</strong> feature coach marks (e.g. language) first, then the query label. The skipped one tries again on the next video.</li>
+      <li>Never in fullscreen or landscape, while an ad, sheet or dialog is open, or on offline downloads.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="sec reveal" id="s6">
+  <div class="sec-h"><span class="idx">06</span><h2>Raise a query from a video</h2></div>
+  <p class="sec-sub">The sheet opens over the paused, dimmed player. The worked example is a wrong fact at 12:45 of Introduction to Psychology.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">1.</span></td><td data-l="Sees">Video player, paused at 12:45, “?” in the controls</td><td data-l="Interaction">“?” → 2.</td></tr>
+      <tr><td data-l="Screen"><span class="sid">2.</span></td><td data-l="Sees">“What’s the issue?” with the video card (thumbnail, name, <strong>At 12:45</strong> tag) and the categories for this video</td><td data-l="Interaction">Category → 3. “Tell us in your own words” → Own words. If this video already has an open query → Open query exists</td></tr>
+      <tr><td data-l="Screen"><span class="sid">3.</span></td><td data-l="Sees">Category tag, “What exactly feels wrong?”, sub-reason rows, the first selected</td><td data-l="Interaction">Continue → 4. Back → 2. with the category kept</td></tr>
+      <tr><td data-l="Screen"><span class="sid">4.</span></td><td data-l="Sees">“Why do you feel this is wrong? (optional)”, text box with the sub-reason’s prompt, reference field, Photo / Voice note, “Attached: Introduction to Psychology · At 12:45”</td><td data-l="Interaction">Submit query (enabled when the variant’s rule is met) → 5. Skip and submit → 5. without inputs</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.</span></td><td data-l="Sees">Green check, “We’ve got this”, dashed card with <strong>#NP-31058</strong>, summary, “Track it anytime from Profile › My Queries”</td><td data-l="Interaction">Continue watching → closes the sheet and resumes the video</td></tr>
+      <tr><td data-l="Screen"><span class="sid">Edge</span></td><td data-l="Sees">Open query exists: “You already have an open query here”, the existing ticket with its live status, an optional note box, “You can add this once — make it count.”</td><td data-l="Interaction">Send → appends to the ticket, then read-only. Back to video</td></tr>
+      <tr><td data-l="Screen"><span class="sid">Edge</span></td><td data-l="Sees">Own words: free text with a live character count, or a voice note</td><td data-l="Interaction">Submit needs ≥ 20 characters or a ≥ 10 s voice note. Stored as <strong>Others</strong></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="sec reveal" id="s7">
+  <div class="sec-h"><span class="idx">07</span><h2>Video query options (built per video)</h2></div>
+  <p class="sec-sub">Step 2 asks the category’s question; each sub-reason sets the step-3 prompt (used as the placeholder) and the evidence variant.</p>
+  <table>
+    <thead><tr><th style="width:290px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:90px">Evidence</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">I have a doubt · “What are you unsure about?” · <span class="pill p-ok">Always</span></td></tr>
+      <tr><td data-l="Sub-reason">I didn’t understand this concept</td><td data-l="Prompt">Which part should we explain more simply?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">I need an example or clinical correlation</td><td data-l="Prompt">What would help — an example, a case, or a diagram?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">The teacher skipped or rushed this part</td><td data-l="Prompt">What did you expect to be covered here?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">How is this asked in exams?</td><td data-l="Prompt">Which exam or question type are you thinking of?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr class="grp"><td colspan="3">Problem with what’s taught · “What exactly feels wrong?” · <span class="pill p-ok">Always</span></td></tr>
+      <tr><td data-l="Sub-reason">A fact or value stated is wrong (default)</td><td data-l="Prompt">What do you think is correct, and why?</td><td data-l="Evidence"><span class="key">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Slide or board doesn’t match what’s said</td><td data-l="Prompt">What does the slide show vs what is said?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">My book / teacher says something different</td><td data-l="Prompt">Which book or source are you referring to?</td><td data-l="Evidence"><span class="key">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Outdated guideline or information</td><td data-l="Prompt">Which newer guideline or source do you mean?</td><td data-l="Evidence"><span class="key">A</span></td></tr>
+      <tr class="grp"><td colspan="3">Can’t watch or hear properly · “What’s going wrong?” · <span class="pill p-ok">Always</span></td></tr>
+      <tr><td data-l="Sub-reason">Video doesn’t play or keeps buffering</td><td data-l="Prompt">What happens — black screen, spinner, or an error?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Audio is missing, low or out of sync</td><td data-l="Prompt">From when does the audio go wrong?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Video quality is blurry</td><td data-l="Prompt">Which part is hard to read — slides, board, or diagram?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Video stops before the end</td><td data-l="Prompt">At what point does it stop?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Downloaded video won’t play</td><td data-l="Prompt">Did it play before, or never after downloading?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr class="grp"><td colspan="3">Problem with this video · “What’s the problem with this video?” · <span class="pill p-ok">Always</span></td></tr>
+      <tr><td data-l="Sub-reason">This is not in my syllabus</td><td data-l="Prompt">What exam are you preparing for?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Listed under the wrong subject or chapter</td><td data-l="Prompt">Where should this video be listed?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Title doesn’t match the content</td><td data-l="Prompt">What does the video actually cover?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Same as another video</td><td data-l="Prompt">Which video is it repeating?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr class="grp"><td colspan="3">Problem with language or subtitles · “What’s wrong with the language?” · <span class="pill p-nice">Only if the video has other languages or subtitles</span></td></tr>
+      <tr><td data-l="Sub-reason">Dubbed audio doesn’t match the original</td><td data-l="Prompt">What does the dubbed audio say instead?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Translation is wrong or unclear</td><td data-l="Prompt">Which word or line is wrong?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Subtitles are out of sync or missing</td><td data-l="Prompt">From which time do they go wrong?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Video plays in the wrong language</td><td data-l="Prompt">Which language did you pick, and what played?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr class="grp"><td colspan="3">Problem with notes or timestamps · “What’s wrong with the notes?” · <span class="pill p-nice">Only if the video has notes or timestamps</span></td></tr>
+      <tr><td data-l="Sub-reason">A timestamp jumps to the wrong part</td><td data-l="Prompt">Which timestamp is wrong?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Notes are missing or won’t open</td><td data-l="Prompt">Which notes are missing?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Notes don’t match the video</td><td data-l="Prompt">What’s different?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 8 -->
+<section class="sec reveal" id="s8">
+  <div class="sec-h"><span class="idx">08</span><h2>Landscape → portrait</h2></div>
+  <p class="sec-sub">The sheet needs portrait. The switch should feel like one motion, not a jump.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">L1</span></td><td data-l="Sees">Landscape player; “?” sits with the language pill and settings</td><td data-l="Interaction">Tap “?” → L2</td></tr>
+      <tr><td data-l="Screen"><span class="sid">L2</span></td><td data-l="Sees">Controls fade, paused frame stays, pill “Turning to portrait to raise your query · Paused at 12:45”</td><td data-l="Interaction">Rotates automatically → L3</td></tr>
+      <tr><td data-l="Screen"><span class="sid">L3</span></td><td data-l="Sees">Portrait player with the Raise a Query sheet rising (2.)</td><td data-l="Interaction">Same as section 06</td></tr>
+      <tr><td data-l="Screen"><span class="sid">L4</span></td><td data-l="Sees">After submit or close: portrait, paused, “Back to full screen” chip on the video for 5 s</td><td data-l="Interaction">Chip or turning the phone → landscape at the same timestamp, playing</td></tr>
+    </tbody>
+  </table>
+  <ul class="timeline">
+    <li><div class="t">0 ms</div><p>Tap “?”. The video pauses and the timestamp is captured at once.</p></li>
+    <li><div class="t">0–150 ms</div><p>Controls fade out. Keep the same player surface: no reload, no black flash.</p></li>
+    <li><div class="t">150–450 ms</div><p>The pill shows. Skip it if the student is already turning the phone.</p></li>
+    <li><div class="t">450–800 ms</div><p>Force portrait. The video scales and rotates into its slot at the top of the page (shared-element transition, ease in-out) while the page fades in underneath.</p></li>
+    <li><div class="t">800–1050 ms</div><p>The sheet slides up at step 1 with the timestamp attached. Orientation stays locked to portrait while it is open.</p></li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="sec reveal" id="s9">
+  <div class="sec-h"><span class="idx">09</span><h2>My Queries &amp; doubt details</h2></div>
+  <p class="sec-sub">Same list and timeline as the QMS PRD (§5–7), with video context added. Newest first, no emoji.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">6.</span></td><td data-l="Sees">“My Queries” with Raised / In review / Solved tabs (counts double as filters). Cards: sub-reason as title, category · subject, video + timestamp, “#NP-31058 · Just now”, status chip</td><td data-l="Interaction">Card → 7. Tab → filters the list</td></tr>
+      <tr><td data-l="Screen"><span class="sid">B4</span></td><td data-l="Sees">Zero state: 0 / 0 / 0, “No queries yet”, one sentence, <strong>Raise a query</strong></td><td data-l="Interaction">Raise a query → D1</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.</span></td><td data-l="Sees">Header with ID, “Raised 1d ago” and status; category box; “Cleared!” banner; <strong>Video context</strong> with “Play from 12:45”; timeline (We heard you → Our team is working on it → {Expert} took it personally → Your question deserved a proper answer) with the resolution card</td><td data-l="Interaction">Play from 12:45 → the video at that moment. “Watch the corrected part” → the corrected timestamp. Read more → full resolution</td></tr>
+      <tr><td data-l="Screen"><span class="sid">7.</span></td><td data-l="Sees">“Did we answer your question?” with Yes, this helped! / Want to talk it through, and “No response in 40h · this will close automatically”</td><td data-l="Interaction">Rating, satisfaction check, Extra mile, auto-close after 48 h and call scheduling: QMS PRD §7–8</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10 -->
+<section class="sec reveal" id="s10">
+  <div class="sec-h"><span class="idx">10</span><h2>Profile: My Queries card</h2></div>
+  <p class="sec-sub">The live Profile page: header, profile card, Share App · My Queries · Support, NPrep PASS usage, Explore NPrep GOLD. The card appears only when there is something to show.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">B1</span></td><td data-l="Sees">No active query: <strong>no card</strong>; quick actions Share App · My Queries · Support</td><td data-l="Interaction">My Queries → 6. (or B4 if none yet)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">B2</span></td><td data-l="Sees">Active query: quick actions become Share App · Support; the card sits between them and NPrep PASS. It shows the most recently updated open ticket: ID, status chip, sub-reason, video, 4-step progress, “2 in progress”, “View all ›”, text-style “+ Raise a query”</td><td data-l="Interaction">Ticket → 7. View all → 6. Raise a query → D1</td></tr>
+      <tr><td data-l="Screen"><span class="sid">B3</span></td><td data-l="Sees">Update: the ticket turns green with “View answer →”, red dot on the card icon, “1 new update”</td><td data-l="Interaction">View answer → 7. The highlight clears once the doubt is opened</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <div class="lbl">Card rules</div>
+    <ul>
+      <li><strong>Subtle by design:</strong> white card, hairline border, no tinted background, no filled button. Explore NPrep GOLD stays the page’s only primary CTA.</li>
+      <li>An <strong>update always beats an active ticket</strong>. Solved or auto-closed with nothing else open → the card goes and My Queries returns to the quick actions.</li>
+      <li>Server-driven from the My Queries list; no extra API.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="sec reveal" id="s11">
+  <div class="sec-h"><span class="idx">11</span><h2>Raise a query from Profile</h2></div>
+  <p class="sec-sub">Nothing is attached by default, so the first screen works out what the query is about. Worked example: a failed payment.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">D1</span></td><td data-l="Sees">Optional smart suggestion (“Your payment of ₹4,999 on 15 Dec didn’t go through. Is your query about this payment? Yes, this one →”), then “What do you need help with?” with this user’s categories and the own-words link</td><td data-l="Interaction">Suggestion → D3 with that payment picked. Category → D2. “A video or question” → D5</td></tr>
+      <tr><td data-l="Screen"><span class="sid">D2</span></td><td data-l="Sees">Category tag, “What went wrong with the payment?”, sub-reasons, first selected</td><td data-l="Interaction">Continue → D3</td></tr>
+      <tr><td data-l="Screen"><span class="sid">D3</span></td><td data-l="Sees">“Which payment is this about?”: recent payments with amount, plan, date, method, order ID and Failed / Successful; UTR / transaction ID (optional); Add payment screenshot; note</td><td data-l="Interaction">Submit query → D4</td></tr>
+      <tr><td data-l="Screen"><span class="sid">D4</span></td><td data-l="Sees">“We’ve got this”, “Payment issues are usually sorted within 48 hours. If money was deducted, it’s safe.”, query ID card, tracking line</td><td data-l="Interaction">Back to Profile → B2 with the new ticket on the card</td></tr>
+      <tr><td data-l="Screen"><span class="sid">D5</span></td><td data-l="Sees">“What’s this query about?”: recent videos (with where they stopped), recent QBank questions, “Something else”</td><td data-l="Interaction">Video → 2. with that timestamp. Question → QBank flow (QMS PRD). Something else → own words</td></tr>
+    </tbody>
+  </table>
+  <h3>Smart suggestion logic</h3>
+  <table>
+    <thead><tr><th style="width:170px">Suggestion</th><th>Shows when</th><th style="width:80px">Priority</th><th>Shortcut lands on</th><th>Goes away when</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Suggestion">Failed payment</td><td data-l="Shows when">A payment failed or is pending in the last 7 days</td><td data-l="Priority">1</td><td data-l="Lands on">D3, that payment picked (Payment &amp; refunds › Money deducted)</td><td data-l="Goes away">Payment succeeds or is refunded</td></tr>
+      <tr><td data-l="Suggestion">Test not submitted</td><td data-l="Shows when">A test auto-submit failed in the last 48 hours</td><td data-l="Priority">2</td><td data-l="Lands on">Tests &amp; results › My test didn’t submit, test picked</td><td data-l="Goes away">The result arrives</td></tr>
+      <tr><td data-l="Suggestion">App crashed</td><td data-l="Shows when">A crash was recorded in the last 24 hours</td><td data-l="Priority">3</td><td data-l="Lands on">App not working › App crashes, crash log attached</td><td data-l="Goes away">24 hours pass</td></tr>
+      <tr><td data-l="Suggestion">Plan ending soon</td><td data-l="Shows when">A paid plan ends in 7 days or less</td><td data-l="Priority">4</td><td data-l="Lands on">Plans &amp; subscription › Extend or renew</td><td data-l="Goes away">The plan is renewed</td></tr>
+      <tr><td data-l="Suggestion">Recently watched video</td><td data-l="Shows when">Watched in the last 24 hours and nothing above applies</td><td data-l="Priority">5</td><td data-l="Lands on">Video flow step 2, stopped-at timestamp</td><td data-l="Goes away">No watch history in 24 hours</td></tr>
+      <tr><td data-l="Suggestion">Open query exists</td><td data-l="Shows when">The matched item already has an open query</td><td data-l="Priority">Replaces its match</td><td data-l="Lands on">That ticket in My Queries (no duplicate)</td><td data-l="Goes away">That query is solved or closed</td></tr>
+    </tbody>
+  </table>
+  <p>At most one suggestion shows. “×” hides it for that item for 7 days. If nothing applies there is no banner. Back from a shortcut’s step 3 returns to D1 with the full list.</p>
+</section>
+
+<!-- 12 -->
+<section class="sec reveal" id="s12">
+  <div class="sec-h"><span class="idx">12</span><h2>Profile query options (built per user)</h2></div>
+  <p class="sec-sub">Categories with something recent float to the top. Rows marked “paid” or “free” only show to those users.</p>
+  <table>
+    <thead><tr><th style="width:290px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:90px">Evidence</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="3">Payment &amp; refunds · “What went wrong with the payment?” · <span class="pill p-ok">Always</span> · attached: last 5 payments, current plan</td></tr>
+      <tr><td data-l="Sub-reason">Money was deducted but I didn’t get access (default)</td><td data-l="Prompt">Which payment is this about?</td><td data-l="Evidence"><span class="key">P</span></td></tr>
+      <tr><td data-l="Sub-reason">I was charged more than once</td><td data-l="Prompt">Which payments look duplicated?</td><td data-l="Evidence"><span class="key">P</span></td></tr>
+      <tr><td data-l="Sub-reason">I want a refund</td><td data-l="Prompt">Why would you like a refund?</td><td data-l="Evidence"><span class="key">P</span></td></tr>
+      <tr><td data-l="Sub-reason">Coupon or discount didn’t apply</td><td data-l="Prompt">Which coupon code did you use?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">I need an invoice or receipt</td><td data-l="Prompt">Which payment do you need it for?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">UPI, card or EMI didn’t work</td><td data-l="Prompt">Which method did you try, and what happened?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr class="grp"><td colspan="3">Plans &amp; subscription · “What’s the issue with your plan?” · <span class="pill p-ok">Always</span> · attached: plan, start and expiry, courses</td></tr>
+      <tr><td data-l="Sub-reason">I can’t see content I paid for · paid</td><td data-l="Prompt">Which course or content is missing?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">My validity or expiry date looks wrong · paid</td><td data-l="Prompt">What date were you expecting?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">I want to extend or renew my plan · paid</td><td data-l="Prompt">How long would you like to extend?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">I want to upgrade or change my plan</td><td data-l="Prompt">Which plan are you interested in?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">My free limit is over / pricing question · free</td><td data-l="Prompt">What would you like to know?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr class="grp"><td colspan="3">App not working · “What’s going wrong in the app?” · <span class="pill p-ok">Always</span> · attached: app version, device, OS, network, last screen</td></tr>
+      <tr><td data-l="Sub-reason">App crashes or freezes</td><td data-l="Prompt">What were you doing when it happened?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">App is slow or pages don’t load</td><td data-l="Prompt">Which screen is slow?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">Videos or PDFs don’t load anywhere</td><td data-l="Prompt">Is it every video or PDF, or only some?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">Downloads aren’t working</td><td data-l="Prompt">What happens when you tap download?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">I’m not getting notifications</td><td data-l="Prompt">Which notifications are you missing?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Something looks broken on screen</td><td data-l="Prompt">Which screen, and what looks wrong?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr class="grp"><td colspan="3">A video or question · <span class="pill p-ok">Always</span> · no sub-reasons: hands off to D5</td></tr>
+      <tr><td data-l="Picks">A recent video (shows where they stopped)</td><td data-l="Goes to">Video flow step 2, with that timestamp attached</td><td data-l="Evidence">—</td></tr>
+      <tr><td data-l="Picks">A recent QBank question</td><td data-l="Goes to">QBank query flow from the QMS PRD</td><td data-l="Evidence">—</td></tr>
+      <tr><td data-l="Picks">Not in the recent list</td><td data-l="Goes to">Search by name, or paste the link from Share</td><td data-l="Evidence">—</td></tr>
+      <tr class="grp"><td colspan="3">Tests &amp; results · “What’s wrong with your test?” · <span class="pill p-nice">Only if the user attempted a test</span> · attached: recent tests</td></tr>
+      <tr><td data-l="Sub-reason">My test didn’t submit</td><td data-l="Prompt">Which test, and what happened?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">My score or rank looks wrong</td><td data-l="Prompt">What score were you expecting?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">The timer ran out unfairly</td><td data-l="Prompt">What happened with the timer?</td><td data-l="Evidence"><span class="key">D</span></td></tr>
+      <tr><td data-l="Sub-reason">I can’t find my analysis or solutions</td><td data-l="Prompt">Which test is it?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr class="grp"><td colspan="3">Mentorship &amp; counselling · “What’s the issue with your session?” · <span class="pill p-nice">Only with mentorship or a booked session</span></td></tr>
+      <tr><td data-l="Sub-reason">My session didn’t happen</td><td data-l="Prompt">Which session, and what time?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">I want to reschedule</td><td data-l="Prompt">What time works for you?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr><td data-l="Sub-reason">My mentor hasn’t replied</td><td data-l="Prompt">When did you last message them?</td><td data-l="Evidence"><span class="key">C</span></td></tr>
+      <tr class="grp"><td colspan="3">Suggest a feature · “What would you like to see?” · <span class="pill p-ok">Always</span> · never locks, no reply time promised</td></tr>
+      <tr><td data-l="Sub-reason">Add a new feature</td><td data-l="Prompt">What should it do?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Improve something that already exists</td><td data-l="Prompt">What would you change?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Add content on a topic</td><td data-l="Prompt">Which subject or topic?</td><td data-l="Evidence"><span class="key">B</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note warn">
+    <div class="lbl">Reply times on the success screen</div>
+    <p>Payments within <strong>48 hours</strong> · app, plan and test issues within <strong>24 hours</strong> · video doubts within <strong>24 hours</strong> · feature suggestions get a thank-you and no time. Proposed; confirm with support.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="sec reveal" id="s13">
+  <div class="sec-h"><span class="idx">13</span><h2>Telling students about updates on Home</h2></div>
+  <p class="sec-sub">A push, a Home card in the banner slot and a dot on the profile avatar. Every tap goes straight to that doubt.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">C1</span></td><td data-l="Sees">Push “Doubt? Kaunsa doubt?” · “Himmat Sir ne solve kar diya. Dekho abhi — samajh aa jaayega.”</td><td data-l="Interaction">Tap → 7. for that ticket</td></tr>
+      <tr><td data-l="Screen"><span class="sid">C2</span></td><td data-l="Sees">Home card (green) “Your doubt has an answer · Anatomy of the Heart · Himmat Sir replied · View answer →”; red dot on the profile avatar</td><td data-l="Interaction">Card → 7. × hides this update only</td></tr>
+      <tr><td data-l="Screen"><span class="sid">C3</span></td><td data-l="Sees">Home card (amber) “Did we clear your doubt? Rate it — this closes automatically in 6h · Rate now →”</td><td data-l="Interaction">Card → 7. at the rating prompt</td></tr>
+      <tr><td data-l="Screen"><span class="sid">C4</span></td><td data-l="Sees">Home card (blue) “Your call is booked for 5:30 PM · Priya S. from Content QA will call you today”</td><td data-l="Interaction">Card → 7. with the call details</td></tr>
+    </tbody>
+  </table>
+  <h3>Which update shows where</h3>
+  <table>
+    <thead><tr><th style="width:200px">Status change</th><th>Push (QMS PRD copy)</th><th>Home card</th><th style="width:100px">Avatar dot</th><th>My Queries card</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Change">Sent</td><td data-l="Push">#1 Aye aye captain!</td><td data-l="Home">—</td><td data-l="Dot">—</td><td data-l="Card">Active · Sent</td></tr>
+      <tr><td data-l="Change">Team on it</td><td data-l="Push">#2 Arre, uthaa liya humne</td><td data-l="Home">—</td><td data-l="Dot">—</td><td data-l="Card">Active · Team on it</td></tr>
+      <tr><td data-l="Change">Expert on it</td><td data-l="Push">#3 {Agent} aa gaye rescue pe</td><td data-l="Home">—</td><td data-l="Dot">—</td><td data-l="Card">Active · Expert on it</td></tr>
+      <tr><td data-l="Change">Solved</td><td data-l="Push">#4 Doubt? Kaunsa doubt?</td><td data-l="Home">Answered</td><td data-l="Dot">Yes</td><td data-l="Card">Update · View answer</td></tr>
+      <tr><td data-l="Change">Unrated, 6 h before auto-close</td><td data-l="Push">#7 Bhai 6 ghante bacha hai</td><td data-l="Home">Rate before close</td><td data-l="Dot">Yes</td><td data-l="Card">Update · Rate now</td></tr>
+      <tr><td data-l="Change">Call scheduled</td><td data-l="Push">#12 Call aane waali hai (30 min before)</td><td data-l="Home">Call scheduled</td><td data-l="Dot">Yes</td><td data-l="Card">Active · Called</td></tr>
+      <tr><td data-l="Change">Rated or auto-closed</td><td data-l="Push">—</td><td data-l="Home">Removed</td><td data-l="Dot">Cleared</td><td data-l="Card">Card hidden · My Queries back in quick actions</td></tr>
+    </tbody>
+  </table>
+  <p>One Home card at a time; the newest update wins and the rest stay in My Queries. The card also goes once the doubt is opened. The avatar dot clears when every update has been seen.</p>
+</section>
+
+<!-- 14 -->
+<section class="sec reveal" id="s14">
+  <div class="sec-h"><span class="idx">14</span><h2>Edge cases</h2></div>
+  <p class="sec-sub">Consolidated. Rows marked <span class="pill p-nice">Proposed</span> are not in the designs yet and need sign-off.</p>
+  <h3>Raising a query</h3>
+  <table>
+    <thead><tr><th style="width:290px">Case</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Case">Second query on the same video</td><td data-l="Behaviour">“You already have an open query here” with the live ticket and a one-time note; no duplicate is created</td></tr>
+      <tr><td data-l="Case">Video has no other languages, subtitles or notes</td><td data-l="Behaviour">Those categories don’t appear; the rest keep their order</td></tr>
+      <tr><td data-l="Case">Sheet closed mid-way <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Nothing is saved; reopening on the same video within 10 minutes restores the last step and inputs</td></tr>
+      <tr><td data-l="Case">Submit fails (offline)</td><td data-l="Behaviour">Snackbar “Couldn’t send. Check your connection” with Retry; inputs kept. Video stays paused</td></tr>
+      <tr><td data-l="Case">Photo over 1 MB / voice over 30 s</td><td data-l="Behaviour">Inline error, picker resets / recording auto-stops with a countdown from 10 s (QMS PRD §4.6)</td></tr>
+      <tr><td data-l="Case">Downloaded video played offline</td><td data-l="Behaviour">“?” still opens the sheet; the query is queued and sent when online, with a “Will send when you’re online” line on the success screen <span class="pill p-nice">Proposed</span></td></tr>
+      <tr><td data-l="Case">Tablet or rotation lock on</td><td data-l="Behaviour">Portrait is forced by the app while the sheet is open regardless of the system lock; tablets in landscape show the sheet as a side panel <span class="pill p-nice">Proposed</span></td></tr>
+      <tr><td data-l="Case">No recent payments, tests or videos</td><td data-l="Behaviour">D3 / D5 lists are replaced by a plain text field (“Tell us the date and amount” / search)</td></tr>
+      <tr><td data-l="Case">Free user on Plans &amp; subscription</td><td data-l="Behaviour">Only “upgrade or change” and “free limit or pricing” show</td></tr>
+    </tbody>
+  </table>
+  <h3>Tracking and updates</h3>
+  <table>
+    <thead><tr><th style="width:290px">Case</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Case">Several queries update at once</td><td data-l="Behaviour">Home shows the newest; the Profile card shows the newest update; My Queries shows all</td></tr>
+      <tr><td data-l="Case">Video removed or replaced after the query</td><td data-l="Behaviour">Video context reads “This video was updated”; Play from opens the new version at the closest point</td></tr>
+      <tr><td data-l="Case">Push opened while logged out</td><td data-l="Behaviour">Login first, then the doubt opens</td></tr>
+      <tr><td data-l="Case">Unrated for 48 h</td><td data-l="Behaviour">Auto-closed (QMS PRD §7.5); the per-video lock releases; the card and Home card go</td></tr>
+      <tr><td data-l="Case">Home card dismissed, then a new update on the same doubt</td><td data-l="Behaviour">The new update shows again; dismissal is per update, not per doubt</td></tr>
+      <tr><td data-l="Case">Query raised on another device</td><td data-l="Behaviour">My Queries and the Profile card refresh on next open</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 15 -->
+<section class="sec reveal" id="s15">
+  <div class="sec-h"><span class="idx">15</span><h2>MoEngage events</h2></div>
+  <p class="sec-sub">16 major events and 7 user attributes. Push delivery and clicks for QMS notifications are tracked by MoEngage itself.</p>
+  <div class="note">
+    <div class="lbl">Rules</div>
+    <ul>
+      <li>Fire once per user action, from the client, <strong>after the action succeeds</strong>.</li>
+      <li><strong>Never send typed free text</strong>: query text, references, notes, UTR numbers. Send booleans (has_text) instead.</li>
+      <li>Send ids together with readable names; lists go as array attributes. <span class="ev">surface</span> is always <span class="ev">video</span> or <span class="ev">profile</span>.</li>
+    </ul>
+  </div>
+  <div class="bar"><button class="btn" id="copyEvents" type="button">Copy events as JSON</button><span id="copyMsg" role="status"></span></div>
+  <table id="evTable">
+    <thead><tr><th style="width:230px">Event</th><th>Fires when</th><th style="width:330px">Attributes</th><th style="width:120px">Screens</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <h3>User attributes</h3>
+  <table>
+    <thead><tr><th style="width:230px">Attribute</th><th style="width:150px">Type</th><th>Set when</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Attribute"><span class="ev">qms_open_queries</span></td><td data-l="Type">number</td><td data-l="Set when">Query submitted, solved or closed</td><td data-l="Used for">Profile card state; exclude from “raise a query” nudges</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">qms_has_unseen_update</span></td><td data-l="Type">boolean</td><td data-l="Set when">Solved / rate reminder / call booked; cleared when opened</td><td data-l="Used for">Avatar dot, Home card</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">qms_total_queries</span></td><td data-l="Type">number</td><td data-l="Set when">Each submit</td><td data-l="Used for">Power-user and churn-risk cohorts</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">qms_last_query_at</span></td><td data-l="Type">datetime</td><td data-l="Set when">Each submit</td><td data-l="Used for">Follow-up surveys</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">qms_last_query_surface</span></td><td data-l="Type">video | profile</td><td data-l="Set when">Each submit</td><td data-l="Used for">Segmenting content vs support issues</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">qms_entry_label_count</span></td><td data-l="Type">number (0–10)</td><td data-l="Set when">Each time the “?” label plays</td><td data-l="Used for">Stopping the label at 10</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">qms_last_satisfaction</span></td><td data-l="Type">5 | 3 | 1</td><td data-l="Set when">Satisfaction check answered</td><td data-l="Used for">Win-back after “Not really”</td></tr>
+    </tbody>
+  </table>
+  <h3>Suggested campaigns</h3>
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">Push · nudge</div>
+      <h4>Stuck on a video?</h4>
+      <p>Audience: <span class="ev">qms_total_queries = 0</span>, watched 5+ videos this week, rewound the same 2 minutes 3+ times. One push: “Kuch samajh nahi aaya? Video mein ‘?’ tap karo, hum samjhayenge.” Opens the last video at that point.</p>
+    </div>
+    <div class="card">
+      <div class="k">In-app · follow-up</div>
+      <h4>After “Not really”</h4>
+      <p>Audience: <span class="ev">qms_last_satisfaction = 1</span> in the last 24 hours and no escalation. Home card offering a call (QMS PRD §8).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="sec reveal" id="s16">
+  <div class="sec-h"><span class="idx">16</span><h2>Open questions</h2></div>
+  <table>
+    <thead><tr><th style="width:360px">Question</th><th style="width:150px">Owner</th><th>Current assumption</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Question">Name: “My Queries” (live app) vs “My Doubts” (QMS PRD)</td><td data-l="Owner">Product</td><td data-l="Assumption">My Queries everywhere</td></tr>
+      <tr><td data-l="Question">Lock scope on videos: per video or per moment (e.g. a 5-minute window)</td><td data-l="Owner">Product</td><td data-l="Assumption">Per video</td></tr>
+      <tr><td data-l="Question">Home update card vs marketing banners in the same slot</td><td data-l="Owner">Product / Growth</td><td data-l="Assumption">Update card wins while it is unseen</td></tr>
+      <tr><td data-l="Question">Label count: count only videos where it played, or every video opened</td><td data-l="Owner">Product</td><td data-l="Assumption">Only where it played</td></tr>
+      <tr><td data-l="Question">Reply times per category (48 h payments, 24 h others)</td><td data-l="Owner">Support ops</td><td data-l="Assumption">As in section 12</td></tr>
+      <tr><td data-l="Question">Where login issues go now that Account &amp; login is removed</td><td data-l="Owner">Support</td><td data-l="Assumption">Support quick action and own words</td></tr>
+      <tr><td data-l="Question">Data sources for smart suggestions (crash logs, test submit failures)</td><td data-l="Owner">Engineering</td><td data-l="Assumption">Crashlytics + test service flags, exposed in one endpoint</td></tr>
+      <tr><td data-l="Question">Prototype timings (label 1 s / 3 s, rotation 450–800 ms)</td><td data-l="Owner">Design</td><td data-l="Assumption">To be tuned on device</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 17 -->
+<section class="sec reveal" id="s17">
+  <div class="sec-h"><span class="idx">17</span><h2>Screen index</h2></div>
+  <p class="sec-sub">All screens and states on the Figma 10-QMS page, in two sections: QMS Entry Points and Queries on Videos.</p>
+  <table>
+    <thead><tr><th style="width:230px">Module</th><th>Screens</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Module">A · Video entry point (4)</td><td data-l="Screens">A1 Video starts · A2 Label expands · A3 Back to “?” · A4 One tip at a time</td></tr>
+      <tr><td data-l="Module">Video flow (7)</td><td data-l="Screens">1. Raise a Query · 2. What’s the issue? · 3. Sub-reason · 4. Details &amp; evidence · 5. Query raised · 6. My Queries · 7. Doubt details</td></tr>
+      <tr><td data-l="Module">Video edges (2)</td><td data-l="Screens">Edge · Open query · Edge · Own words</td></tr>
+      <tr><td data-l="Module">Landscape (4)</td><td data-l="Screens">L1 Watching in landscape · L2 Tap “?” · L3 Portrait + sheet · L4 Done</td></tr>
+      <tr><td data-l="Module">B · Profile (4)</td><td data-l="Screens">B1 No active query · B2 Active ticket · B3 New update · B4 My Queries · nothing yet</td></tr>
+      <tr><td data-l="Module">C · Home updates (4)</td><td data-l="Screens">C1 Push notification · C2 Answer ready · C3 Rate before close · C4 Call booked</td></tr>
+      <tr><td data-l="Module">D · Raise from Profile (5)</td><td data-l="Screens">D1 What do you need help with? · D2 Sub-reason · D3 Details (payment) · D4 Query raised · D5 A video or question</td></tr>
+      <tr><td data-l="Module">Components (9)</td><td data-l="Screens">Query Entry Button · Status Chip · Category Row · Sub-reason Row · Doubt Card · Profile Queries Card · Home Update Card · Smart Suggestion · plus the two options boards</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+
+<div class="foot">Raise a Query · Videos &amp; Profile · PRD · Internal document</div>
+
+<script>
+{
+const EVENTS=[
+ ['qms_entry_label_shown','The “?” label expands on one of the first 10 videos','video_id · label_count (1–10)','A2'],
+ ['qms_raise_query_opened','The Raise a Query sheet opens','surface: video | profile · entry_source: player_icon | player_label | profile_card | my_queries_empty | profile_quick_action · video_id · timestamp_sec · orientation_switched: bool','1., A2, L2, B2, B4'],
+ ['qms_smart_suggestion_shown','A smart suggestion shows on D1','type: failed_payment | test_not_submitted | app_crashed | plan_ending | recent_video | open_query','D1'],
+ ['qms_smart_suggestion_action','The suggestion shortcut is tapped or dismissed','type · action: tapped | dismissed','D1'],
+ ['qms_category_selected','A category is tapped on step 1','surface · category · position · categories_shown[]','2., D1'],
+ ['qms_subreason_selected','Continue on step 2','surface · category · sub_reason · is_default: bool','3., D2'],
+ ['qms_query_submitted','A query is created: Submit query, Skip and submit, or own words','query_id · surface · category (others for own words) · sub_reason · evidence_variant: A | B | C | P | D · has_text · has_reference · has_photo · has_voice · has_txn_id · skipped_details · via_smart_suggestion · video_id · timestamp_sec · payment_id','4. → 5., D3 → D4, own words'],
+ ['qms_query_abandoned','The sheet closes before submitting (×, swipe, back)','surface · last_step: category | sub_reason | details | own_words · category · sub_reason','2.–4., D1–D3'],
+ ['qms_open_query_blocked','“You already have an open query here” shows','surface · existing_query_id · existing_status','Edge · Open query'],
+ ['qms_context_added','The one-time note is sent on a locked query','query_id','Edge · Open query'],
+ ['qms_my_queries_viewed','The My Queries list opens','source: quick_action | card_view_all | success | push | home_card · raised · in_review · solved','6., B4'],
+ ['qms_query_detail_viewed','A doubt’s details open','query_id · status · source: list | profile_card | home_card | push','7.'],
+ ['qms_home_update_card','The Home update card is shown, tapped or dismissed','variant: answered | rate_before_close | call_scheduled · action: shown | tapped | dismissed · query_id','C2–C4'],
+ ['qms_play_from_timestamp','“Play from 12:45” or “Watch the corrected part” is tapped','query_id · video_id · timestamp_sec · source: video_context | resolution','7.'],
+ ['qms_resolution_rated','A rating is given on a solved doubt','query_id · response: helped | talk_it_through · satisfaction: 5 | 3 | 1','7.'],
+ ['qms_escalation_requested','“Want to talk it through” or a “Still have a doubt?” call request','query_id · path: talk_it_through | still_have_doubt · wants_call: bool','7.']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelector('#evTable tbody').innerHTML=EVENTS.map(e=>`<tr><td data-l="Event"><span class="ev">${esc(e[0])}</span></td><td data-l="Fires when">${esc(e[1])}</td><td data-l="Attributes">${esc(e[2])}</td><td data-l="Screens">${esc(e[3])}</td></tr>`).join('');
+const btn=document.getElementById('copyEvents');const msg=document.getElementById('copyMsg');
+btn.addEventListener('click',async()=>{const json=JSON.stringify(EVENTS.map(e=>({event:e[0],fires_when:e[1],attributes:e[2],screens:e[3]})),null,2);
+ try{await navigator.clipboard.writeText(json);msg.textContent='Copied 16 events.';}catch(err){msg.textContent='Copy is blocked here; select the table instead.';}});
+document.querySelectorAll('.reveal').forEach((el,i)=>{setTimeout(()=>el.classList.add('in'),40+i*25);});
+const links=[...document.querySelectorAll('.nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const nav=document.getElementById('nav');
+function spy(){
+  let idx=0;
+  secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=110)idx=i;});
+  links.forEach((a,i)=>a.classList.toggle('on',i===idx));
+  const active=links[idx];
+  if(active){const l=active.offsetLeft,r=l+active.offsetWidth;
+    if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth){nav.scrollTo({left:l-nav.clientWidth/2+active.offsetWidth/2,behavior:'smooth'});}}
+}
+window.addEventListener('scroll',spy,{passive:true});
+spy();
+}
+</script>
+</body>
+</html>
