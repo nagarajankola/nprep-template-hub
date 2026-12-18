@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raise a Query (QMS) · Videos &amp; Profile PRD</title>
-<meta name="claude:search" content="Product requirements document for Raise a Query, the student-facing side of NPrep's query management system, in the NPrep PRD template style: raising a query from the video player and the Profile page, the dynamic category and sub-reason taxonomy, My Queries tracking and doubt details, the video entry point and its first-10-videos label, the Profile My Queries card, Home update cards, landscape to portrait, edge cases and MoEngage events with a copy-as-JSON button.">
+<meta name="claude:search" content="Product requirements document for Raise a Query, the student-facing side of NPrep's query management system, in the NPrep PRD template style: raising a query from the video player and the Profile page, the dynamic category and sub-reason taxonomy, My Queries tracking and doubt details, the video entry point and its first-10-videos label, the Profile My Queries card, Home update cards, landscape to portrait and edge cases.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},1500);</script>
 <style>
@@ -145,7 +145,6 @@ tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size
       <span class="hm">Category → Sub-reason → Details</span>
       <span class="hm">Options built per video &amp; per user</span>
       <span class="hm">My Queries + resolution timeline</span>
-      <span class="hm">16 MoEngage events</span>
     </div>
   </div>
 </header>
@@ -166,9 +165,7 @@ tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size
     <a href="#s12">Profile options</a>
     <a href="#s13">Updates on Home</a>
     <a href="#s14">Edge cases</a>
-    <a href="#s15">MoEngage events</a>
-    <a href="#s16">Open questions</a>
-    <a href="#s17">Screen index</a>
+    <a href="#s15">Screen index</a>
   </div>
 </nav>
 
@@ -674,70 +671,7 @@ tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size
 
 <!-- 15 -->
 <section class="sec reveal" id="s15">
-  <div class="sec-h"><span class="idx">15</span><h2>MoEngage events</h2></div>
-  <p class="sec-sub">16 major events and 7 user attributes. Push delivery and clicks for QMS notifications are tracked by MoEngage itself.</p>
-  <div class="note">
-    <div class="lbl">Rules</div>
-    <ul>
-      <li>Fire once per user action, from the client, <strong>after the action succeeds</strong>.</li>
-      <li><strong>Never send typed free text</strong>: query text, references, notes, UTR numbers. Send booleans (has_text) instead.</li>
-      <li>Send ids together with readable names; lists go as array attributes. <span class="ev">surface</span> is always <span class="ev">video</span> or <span class="ev">profile</span>.</li>
-    </ul>
-  </div>
-  <div class="bar"><button class="btn" id="copyEvents" type="button">Copy events as JSON</button><span id="copyMsg" role="status"></span></div>
-  <table id="evTable">
-    <thead><tr><th style="width:230px">Event</th><th>Fires when</th><th style="width:330px">Attributes</th><th style="width:120px">Screens</th></tr></thead>
-    <tbody></tbody>
-  </table>
-  <h3>User attributes</h3>
-  <table>
-    <thead><tr><th style="width:230px">Attribute</th><th style="width:150px">Type</th><th>Set when</th><th>Used for</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Attribute"><span class="ev">qms_open_queries</span></td><td data-l="Type">number</td><td data-l="Set when">Query submitted, solved or closed</td><td data-l="Used for">Profile card state; exclude from “raise a query” nudges</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">qms_has_unseen_update</span></td><td data-l="Type">boolean</td><td data-l="Set when">Solved / rate reminder / call booked; cleared when opened</td><td data-l="Used for">Avatar dot, Home card</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">qms_total_queries</span></td><td data-l="Type">number</td><td data-l="Set when">Each submit</td><td data-l="Used for">Power-user and churn-risk cohorts</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">qms_last_query_at</span></td><td data-l="Type">datetime</td><td data-l="Set when">Each submit</td><td data-l="Used for">Follow-up surveys</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">qms_last_query_surface</span></td><td data-l="Type">video | profile</td><td data-l="Set when">Each submit</td><td data-l="Used for">Segmenting content vs support issues</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">qms_entry_label_count</span></td><td data-l="Type">number (0–10)</td><td data-l="Set when">Each time the “?” label plays</td><td data-l="Used for">Stopping the label at 10</td></tr>
-      <tr><td data-l="Attribute"><span class="ev">qms_last_satisfaction</span></td><td data-l="Type">5 | 3 | 1</td><td data-l="Set when">Satisfaction check answered</td><td data-l="Used for">Win-back after “Not really”</td></tr>
-    </tbody>
-  </table>
-  <h3>Suggested campaigns</h3>
-  <div class="grid g2">
-    <div class="card">
-      <div class="k">Push · nudge</div>
-      <h4>Stuck on a video?</h4>
-      <p>Audience: <span class="ev">qms_total_queries = 0</span>, watched 5+ videos this week, rewound the same 2 minutes 3+ times. One push: “Kuch samajh nahi aaya? Video mein ‘?’ tap karo, hum samjhayenge.” Opens the last video at that point.</p>
-    </div>
-    <div class="card">
-      <div class="k">In-app · follow-up</div>
-      <h4>After “Not really”</h4>
-      <p>Audience: <span class="ev">qms_last_satisfaction = 1</span> in the last 24 hours and no escalation. Home card offering a call (QMS PRD §8).</p>
-    </div>
-  </div>
-</section>
-
-<!-- 16 -->
-<section class="sec reveal" id="s16">
-  <div class="sec-h"><span class="idx">16</span><h2>Open questions</h2></div>
-  <table>
-    <thead><tr><th style="width:360px">Question</th><th style="width:150px">Owner</th><th>Current assumption</th></tr></thead>
-    <tbody>
-      <tr><td data-l="Question">Name: “My Queries” (live app) vs “My Doubts” (QMS PRD)</td><td data-l="Owner">Product</td><td data-l="Assumption">My Queries everywhere</td></tr>
-      <tr><td data-l="Question">Lock scope on videos: per video or per moment (e.g. a 5-minute window)</td><td data-l="Owner">Product</td><td data-l="Assumption">Per video</td></tr>
-      <tr><td data-l="Question">Home update card vs marketing banners in the same slot</td><td data-l="Owner">Product / Growth</td><td data-l="Assumption">Update card wins while it is unseen</td></tr>
-      <tr><td data-l="Question">Label count: count only videos where it played, or every video opened</td><td data-l="Owner">Product</td><td data-l="Assumption">Only where it played</td></tr>
-      <tr><td data-l="Question">Reply times per category (48 h payments, 24 h others)</td><td data-l="Owner">Support ops</td><td data-l="Assumption">As in section 12</td></tr>
-      <tr><td data-l="Question">Where login issues go now that Account &amp; login is removed</td><td data-l="Owner">Support</td><td data-l="Assumption">Support quick action and own words</td></tr>
-      <tr><td data-l="Question">Data sources for smart suggestions (crash logs, test submit failures)</td><td data-l="Owner">Engineering</td><td data-l="Assumption">Crashlytics + test service flags, exposed in one endpoint</td></tr>
-      <tr><td data-l="Question">Prototype timings (label 1 s / 3 s, rotation 450–800 ms)</td><td data-l="Owner">Design</td><td data-l="Assumption">To be tuned on device</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- 17 -->
-<section class="sec reveal" id="s17">
-  <div class="sec-h"><span class="idx">17</span><h2>Screen index</h2></div>
+  <div class="sec-h"><span class="idx">15</span><h2>Screen index</h2></div>
   <p class="sec-sub">All screens and states on the Figma 10-QMS page, in two sections: QMS Entry Points and Queries on Videos.</p>
   <table>
     <thead><tr><th style="width:230px">Module</th><th>Screens</th></tr></thead>
@@ -760,29 +694,6 @@ tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size
 
 <script>
 {
-const EVENTS=[
- ['qms_entry_label_shown','The “?” label expands on one of the first 10 videos','video_id · label_count (1–10)','A2'],
- ['qms_raise_query_opened','The Raise a Query sheet opens','surface: video | profile · entry_source: player_icon | player_label | profile_card | my_queries_empty | profile_quick_action · video_id · timestamp_sec · orientation_switched: bool','1., A2, L2, B2, B4'],
- ['qms_smart_suggestion_shown','A smart suggestion shows on D1','type: failed_payment | test_not_submitted | app_crashed | plan_ending | recent_video | open_query','D1'],
- ['qms_smart_suggestion_action','The suggestion shortcut is tapped or dismissed','type · action: tapped | dismissed','D1'],
- ['qms_category_selected','A category is tapped on step 1','surface · category · position · categories_shown[]','2., D1'],
- ['qms_subreason_selected','Continue on step 2','surface · category · sub_reason · is_default: bool','3., D2'],
- ['qms_query_submitted','A query is created: Submit query, Skip and submit, or own words','query_id · surface · category (others for own words) · sub_reason · evidence_variant: A | B | C | P | D · has_text · has_reference · has_photo · has_voice · has_txn_id · skipped_details · via_smart_suggestion · video_id · timestamp_sec · payment_id','4. → 5., D3 → D4, own words'],
- ['qms_query_abandoned','The sheet closes before submitting (×, swipe, back)','surface · last_step: category | sub_reason | details | own_words · category · sub_reason','2.–4., D1–D3'],
- ['qms_open_query_blocked','“You already have an open query here” shows','surface · existing_query_id · existing_status','Edge · Open query'],
- ['qms_context_added','The one-time note is sent on a locked query','query_id','Edge · Open query'],
- ['qms_my_queries_viewed','The My Queries list opens','source: quick_action | card_view_all | success | push | home_card · raised · in_review · solved','6., B4'],
- ['qms_query_detail_viewed','A doubt’s details open','query_id · status · source: list | profile_card | home_card | push','7.'],
- ['qms_home_update_card','The Home update card is shown, tapped or dismissed','variant: answered | rate_before_close | call_scheduled · action: shown | tapped | dismissed · query_id','C2–C4'],
- ['qms_play_from_timestamp','“Play from 12:45” or “Watch the corrected part” is tapped','query_id · video_id · timestamp_sec · source: video_context | resolution','7.'],
- ['qms_resolution_rated','A rating is given on a solved doubt','query_id · response: helped | talk_it_through · satisfaction: 5 | 3 | 1','7.'],
- ['qms_escalation_requested','“Want to talk it through” or a “Still have a doubt?” call request','query_id · path: talk_it_through | still_have_doubt · wants_call: bool','7.']
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelector('#evTable tbody').innerHTML=EVENTS.map(e=>`<tr><td data-l="Event"><span class="ev">${esc(e[0])}</span></td><td data-l="Fires when">${esc(e[1])}</td><td data-l="Attributes">${esc(e[2])}</td><td data-l="Screens">${esc(e[3])}</td></tr>`).join('');
-const btn=document.getElementById('copyEvents');const msg=document.getElementById('copyMsg');
-btn.addEventListener('click',async()=>{const json=JSON.stringify(EVENTS.map(e=>({event:e[0],fires_when:e[1],attributes:e[2],screens:e[3]})),null,2);
- try{await navigator.clipboard.writeText(json);msg.textContent='Copied 16 events.';}catch(err){msg.textContent='Copy is blocked here; select the table instead.';}});
 document.querySelectorAll('.reveal').forEach((el,i)=>{setTimeout(()=>el.classList.add('in'),40+i*25);});
 const links=[...document.querySelectorAll('.nav a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
