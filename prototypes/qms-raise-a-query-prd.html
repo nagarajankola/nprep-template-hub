@@ -545,14 +545,23 @@ tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size
     <thead><tr><th style="width:170px">Suggestion</th><th>Shows when</th><th style="width:80px">Priority</th><th>Shortcut lands on</th><th>Goes away when</th></tr></thead>
     <tbody>
       <tr><td data-l="Suggestion">Failed payment</td><td data-l="Shows when">A payment failed or is pending in the last 7 days</td><td data-l="Priority">1</td><td data-l="Lands on">D3, that payment picked (Payment &amp; refunds › Money deducted)</td><td data-l="Goes away">Payment succeeds or is refunded</td></tr>
-      <tr><td data-l="Suggestion">Test not submitted</td><td data-l="Shows when">A test auto-submit failed in the last 48 hours</td><td data-l="Priority">2</td><td data-l="Lands on">Tests &amp; results › My test didn’t submit, test picked</td><td data-l="Goes away">The result arrives</td></tr>
-      <tr><td data-l="Suggestion">App crashed</td><td data-l="Shows when">A crash was recorded in the last 24 hours</td><td data-l="Priority">3</td><td data-l="Lands on">App not working › App crashes, crash log attached</td><td data-l="Goes away">24 hours pass</td></tr>
-      <tr><td data-l="Suggestion">Plan ending soon</td><td data-l="Shows when">A paid plan ends in 7 days or less</td><td data-l="Priority">4</td><td data-l="Lands on">Plans &amp; subscription › Extend or renew</td><td data-l="Goes away">The plan is renewed</td></tr>
-      <tr><td data-l="Suggestion">Recently watched video</td><td data-l="Shows when">Watched in the last 24 hours and nothing above applies</td><td data-l="Priority">5</td><td data-l="Lands on">Video flow step 2, stopped-at timestamp</td><td data-l="Goes away">No watch history in 24 hours</td></tr>
+      <tr><td data-l="Suggestion">Plan ending soon</td><td data-l="Shows when">A paid plan ends in 7 days or less</td><td data-l="Priority">2</td><td data-l="Lands on">Plans &amp; subscription › Extend or renew</td><td data-l="Goes away">The plan is renewed</td></tr>
+      <tr><td data-l="Suggestion">Recently watched video</td><td data-l="Shows when">Watched in the last 24 hours and nothing above applies</td><td data-l="Priority">3</td><td data-l="Lands on">Video options (2.) over Profile, with the stopped-at time and “Change time” · flow below</td><td data-l="Goes away">No watch history in 24 hours</td></tr>
       <tr><td data-l="Suggestion">Open query exists</td><td data-l="Shows when">The matched item already has an open query</td><td data-l="Priority">Replaces its match</td><td data-l="Lands on">That ticket in My Queries (no duplicate)</td><td data-l="Goes away">That query is solved or closed</td></tr>
     </tbody>
   </table>
   <p>At most one suggestion shows. “×” hides it for that item for 7 days. If nothing applies there is no banner. Back from a shortcut’s step 3 returns to D1 with the full list.</p>
+  <h3>Flow · “Recently watched video” suggestion</h3>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">R1</span></td><td data-l="Sees">D1 with the blue suggestion “You were watching Introduction to Psychology (stopped at 12:45). Doubt in this video? Ask about this video →”</td><td data-l="Interaction">Ask about this video → R2. × hides it for this video for 7 days</td></tr>
+      <tr><td data-l="Screen"><span class="sid">R2</span></td><td data-l="Sees">The video’s options (same as 2.), opened over Profile: video card with <strong>“Stopped at 12:45”</strong> and a <strong>Change time</strong> link; back arrow to D1</td><td data-l="Interaction">Category → R3. Change time → a time picker within the video’s length; the tag updates</td></tr>
+      <tr><td data-l="Screen"><span class="sid">R3</span></td><td data-l="Sees">Sub-reasons for the category, the first selected</td><td data-l="Interaction">Continue → R4</td></tr>
+      <tr><td data-l="Screen"><span class="sid">R4</span></td><td data-l="Sees">Details and evidence with the sub-reason’s prompt; “Attached: Introduction to Psychology · At 12:45”</td><td data-l="Interaction">Submit query or Skip and submit → R5</td></tr>
+      <tr><td data-l="Screen"><span class="sid">R5</span></td><td data-l="Sees">“We’ve got this”, query ID, tracking line</td><td data-l="Interaction"><strong>Back to Profile</strong> → B2 with the new ticket on the card (not “Continue watching”, since no video is open)</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <!-- 12 -->
@@ -683,6 +692,7 @@ tr.grp td{background:var(--soft);font-weight:600;color:var(--midnight);font-size
       <tr><td data-l="Module">B · Profile (4)</td><td data-l="Screens">B1 No active query · B2 Active ticket · B3 New update · B4 My Queries · nothing yet</td></tr>
       <tr><td data-l="Module">C · Home updates (4)</td><td data-l="Screens">C1 Push notification · C2 Answer ready · C3 Rate before close · C4 Call booked</td></tr>
       <tr><td data-l="Module">D · Raise from Profile (5)</td><td data-l="Screens">D1 What do you need help with? · D2 Sub-reason · D3 Details (payment) · D4 Query raised · D5 A video or question</td></tr>
+      <tr><td data-l="Module">R · Recently watched video (5)</td><td data-l="Screens">R1 Suggestion on D1 · R2 Video options · R3 Sub-reason · R4 Details · R5 Query raised</td></tr>
       <tr><td data-l="Module">Components (9)</td><td data-l="Screens">Query Entry Button · Status Chip · Category Row · Sub-reason Row · Doubt Card · Profile Queries Card · Home Update Card · Smart Suggestion · plus the two options boards</td></tr>
     </tbody>
   </table>
