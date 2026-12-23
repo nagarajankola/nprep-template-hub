@@ -156,9 +156,10 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <a href="#s11">Edit profile</a>
     <a href="#s12">Request papers</a>
     <a href="#s13">Report an issue</a>
-    <a href="#s14">Edge cases</a>
-    <a href="#s15">MoEngage events</a>
-    <a href="#s16">Screen index</a>
+    <a href="#s14">Queries</a>
+    <a href="#s15">Edge cases</a>
+    <a href="#s16">MoEngage events</a>
+    <a href="#s17">Screen index</a>
   </div>
 </nav>
 
@@ -182,7 +183,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <div class="card">
       <div class="k">Surface 3</div>
       <h4>Share, edit, request, report</h4>
-      <p>Original paper viewer, share as a link, edit profile with dependent resets, Notify me, paper requests, and reporting a wrong question or paper.</p>
+      <p>Original paper viewer, share as a link, edit profile with dependent resets, Notify me, paper requests, reporting a wrong question or paper, and raising a query.</p>
     </div>
   </div>
   <table>
@@ -194,6 +195,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Dimension">Question lists</td><td data-l="Decision"><strong>View only</strong> in this release; tapping a question body does nothing</td></tr>
       <tr><td data-l="Dimension">Downloads and uploads</td><td data-l="Decision"><strong>None.</strong> Original papers open in an in-app viewer and are shared as links; students never upload papers</td></tr>
       <tr><td data-l="Dimension">Reporting</td><td data-l="Decision">Any question or paper can be <strong>flagged</strong> with a reason; reports go to the content team’s review queue</td></tr>
+      <tr><td data-l="Dimension">Queries</td><td data-l="Decision">Students can <strong>raise a query</strong> on a question, a paper or their PYQ profile through the QMS Raise a Query wizard, with College PYQ categories (section 14)</td></tr>
       <tr><td data-l="Dimension">Out of scope <span class="pill p-next">Next phase</span></td><td data-l="Decision">Attempting questions, auto-evaluation and readiness (Figma section 03, blurred); timed tests; “Got it wrong” and “Guess” save reasons</td></tr>
     </tbody>
   </table>
@@ -219,6 +221,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Ref">Colour</td><td data-l="Decision">Brand blue <strong>#008DFF</strong> stays for fills; the design-system owner may move text links to #0072CE for contrast</td><td data-l="Effect">No change needed in this release</td></tr>
       <tr><td data-l="Ref">Deep links</td><td data-l="Decision">The <strong>tech team decides</strong> the link format for shared papers and years</td><td data-l="Effect">Designs show nprep.in/pyq/… only as a placeholder</td></tr>
       <tr><td data-l="Ref">Uploads</td><td data-l="Decision"><strong>No upload option</strong> anywhere for students</td><td data-l="Effect">The request form has no upload field</td></tr>
+      <tr><td data-l="Ref">Queries</td><td data-l="Decision">College PYQs reuse the <strong>QMS Raise a Query</strong> wizard with five categories of their own</td><td data-l="Effect">Doubts go to subject faculty; content problems share the content team’s queue with flags. Missing papers aren’t a query category: Request papers (section 12) covers them</td></tr>
     </tbody>
   </table>
 </section>
@@ -229,7 +232,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <p class="sec-sub">One profile drives everything the student sees. Every route ends somewhere useful, never on a blank screen.</p>
   <figure>
   <div class="map">
-  <svg viewBox="0 0 1180 470" role="img" aria-label="Flow map: the Home banner checks for a saved profile. Without one the student goes through Setup to PYQ Home; with one, straight to Home. Home leads to question lists, which branch to Filter and sort, Save question, Original paper, Share link and Report an issue. Home with no content leads to No content and Request papers, which returns to Home when papers go live. Edit profile and Home connect both ways. Shared links and Chapter weightage lead into question lists.">
+  <svg viewBox="0 0 1180 560" role="img" aria-label="Flow map: the Home banner checks for a saved profile. Without one the student goes through Setup to PYQ Home; with one, straight to Home. Home leads to question lists, which branch to Filter and sort, Save question, Original paper, Share link, Report an issue and Raise a query. Home with no content leads to No content and Request papers, which returns to Home when papers go live. Edit profile and Home connect both ways. Shared links and Chapter weightage lead into question lists.">
    <defs>
     <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131B63"/></marker>
     <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0FA9C4"/></marker>
@@ -248,6 +251,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <rect x="1010" y="220" width="150" height="56" rx="12"/>
      <rect x="1010" y="310" width="150" height="56" rx="12"/>
      <rect x="1010" y="400" width="150" height="56" rx="12"/>
+     <rect x="1010" y="490" width="150" height="56" rx="12"/>
      <rect x="790" y="300" width="170" height="56" rx="12"/>
      <rect x="370" y="330" width="160" height="56" rx="12"/>
      <rect x="580" y="330" width="160" height="56" rx="12"/>
@@ -267,6 +271,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <text x="1085" y="244" text-anchor="middle">Original paper</text>
      <text x="1085" y="334" text-anchor="middle">Share link</text>
      <text x="1085" y="424" text-anchor="middle">Report an issue</text>
+     <text x="1085" y="514" text-anchor="middle">Raise a query</text>
      <text x="875" y="324" text-anchor="middle">Chapter weightage</text>
      <text x="450" y="354" text-anchor="middle">No content</text>
      <text x="660" y="354" text-anchor="middle">Request papers</text>
@@ -282,6 +287,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <text x="1085" y="262">4.1 · 4.4</text>
      <text x="1085" y="352">4.2 · 4.2a · 4.3</text>
      <text x="1085" y="442">7.1 → 7.6</text>
+     <text x="1085" y="532">08 · QMS steps</text>
      <text x="875" y="342">2.12 → 2.13</text>
      <text x="450" y="372">2.5 · Notify me</text>
      <text x="660" y="372">6.1 → 6.5</text>
@@ -299,6 +305,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <path d="M960 210H995Q1000 210 1000 220V246Q1000 248 1008 248" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M960 218Q985 218 985 236V328Q985 338 995 338H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M960 226Q972 226 972 240V418Q972 428 982 428H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M972 428V508Q972 518 982 518H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M875 298V236" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M875 96V168" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
      <path d="M620 234V280Q620 290 610 290H460Q450 290 450 300V328" stroke="#DC2626" stroke-dasharray="8 6" marker-end="url(#ar)"/>
@@ -323,7 +330,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <li>Student taps <strong>Explore PYQs</strong> on the Home banner (1.0). If a profile is saved they land on <strong>PYQ Home</strong> (2.0); otherwise setup starts at 1.1.</li>
     <li>Setup: <strong>University → College (optional) → Course → Semester or year → Confirm</strong> (1.1 → 1.5). B.Sc on the semester scheme picks a semester (1.4a); everyone else picks a year (1.4). “Show my PYQs” saves the profile.</li>
     <li>PYQ Home lists the exam years that have papers. A year opens its subject papers (2.1); a paper opens its question list (2.2). The By Subject tab (2.3) opens a subject’s questions across years (2.4).</li>
-    <li>From any question list the student filters and sorts, expands long questions, saves or reports questions, views the original paper or shares the paper.</li>
+    <li>From any question list the student filters and sorts, expands long questions, saves or reports questions, raises a query, views the original paper or shares the paper.</li>
     <li>If nothing is mapped for the profile, Home shows <strong>No content</strong> (2.5) with Notify me and Request papers; the request status replaces it until papers go live.</li>
   </ol>
 </section>
@@ -368,7 +375,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <!-- 5 -->
 <section class="sec reveal" id="s5">
   <div class="sec-h"><span class="idx">05</span><h2>Entry &amp; academic profile setup</h2></div>
-  <p class="sec-sub">Four steps with a 1/4 → 4/4 progress bar. Back returns one step with choices kept. Edge cases are in section 14.</p>
+  <p class="sec-sub">Four steps with a 1/4 → 4/4 progress bar. Back returns one step with choices kept. Edge cases are in section 15.</p>
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
@@ -588,13 +595,113 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <li><strong>One open report</strong> per question or paper per student; a red flag opens the existing report instead of a new form.</li>
       <li>Reports go to the content team’s review queue. A fix updates the question or paper <strong>for everyone</strong> and clears the red flag.</li>
       <li>Details are free text and are <strong>never sent to MoEngage</strong>; only the reason and whether details were added.</li>
+      <li>The flag stays the <strong>one-tap shortcut</strong> for wrong content. Its reasons line up with “Problem with this question” and “Problem with this paper” in Raise a query (section 14), and both reach the same content queue.</li>
     </ul>
   </div>
 </section>
 
 <!-- 14 -->
 <section class="sec reveal" id="s14">
-  <div class="sec-h"><span class="idx">14</span><h2>Edge cases</h2></div>
+  <div class="sec-h"><span class="idx">14</span><h2>Queries on College PYQs <span class="pill p-new">New</span></h2></div>
+  <p class="sec-sub">A student raises a query on a question, a paper or their PYQ profile: category → sub-reason → details. It reuses the QMS Raise a Query wizard, and only the categories that apply where it’s raised are shown. Figma section 08.</p>
+  <table>
+    <thead><tr><th style="width:260px">Category</th><th style="width:250px">Shown when</th><th>Step 2 asks</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Category">I have a doubt</td><td data-l="Shown when">On a question</td><td data-l="Step 2 asks">“What do you need help with?”</td></tr>
+      <tr><td data-l="Category">Problem with this question</td><td data-l="Shown when">On a question</td><td data-l="Step 2 asks">“What’s wrong with this question?”</td></tr>
+      <tr><td data-l="Category">Problem with this paper</td><td data-l="Shown when">On a paper</td><td data-l="Step 2 asks">“What’s wrong with this paper?”</td></tr>
+      <tr><td data-l="Category">Can’t view the original paper</td><td data-l="Shown when">On a paper that has an original</td><td data-l="Step 2 asks">“What’s going wrong with the original?”</td></tr>
+      <tr><td data-l="Category">Problem with my PYQ profile</td><td data-l="Shown when">On PYQ Home or Edit profile</td><td data-l="Step 2 asks">“What looks wrong?”</td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <div class="lbl">Attached and evidence</div>
+    <ul>
+      <li><strong>Attached automatically:</strong> university, course, semester or year, exam year, paper and question number.</li>
+      <li>Each sub-reason sets the step-3 placeholder and the evidence fields: <span class="sid">A</span> full evidence (text, reference, photo, voice) · <span class="sid">B</span> comment and voice note · <span class="sid">C</span> comment only. The first sub-reason, or the one marked default, is pre-selected.</li>
+    </ul>
+  </div>
+  <h3>I have a doubt</h3>
+  <table>
+    <thead><tr><th style="width:360px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:110px">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Sub-reason">I don’t understand what the question is asking</td><td data-l="Prompt">“Which part of the question is unclear?”</td><td data-l="Evidence"><span class="sid">B</span></td></tr>
+      <tr><td data-l="Sub-reason">How should I structure my answer?</td><td data-l="Prompt">“Which part are you unsure about: the points, a diagram or the length?”</td><td data-l="Evidence"><span class="sid">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Which chapter or topic is this from?</td><td data-l="Prompt">“Which chapter did you expect it under?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Where can I study this in NPrep?</td><td data-l="Prompt">“What would help most: a video, notes or QBank questions?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+    </tbody>
+  </table>
+  <h3>Problem with this question</h3>
+  <table>
+    <thead><tr><th style="width:360px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:110px">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Sub-reason">Question text is wrong or incomplete (default)</td><td data-l="Prompt">“What does the original paper say?”</td><td data-l="Evidence"><span class="sid">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Wrong marks or question type</td><td data-l="Prompt">“What marks or type does the paper show?”</td><td data-l="Evidence"><span class="sid">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Wrong year, paper or chapter</td><td data-l="Prompt">“Where should this question be listed?”</td><td data-l="Evidence"><span class="sid">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Image or diagram missing</td><td data-l="Prompt">“What does the image show in the original?”</td><td data-l="Evidence"><span class="sid">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Duplicate question</td><td data-l="Prompt">“Which question is it repeating?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">The repeat count looks wrong (only on repeated questions)</td><td data-l="Prompt">“Which years do you remember it being asked?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+    </tbody>
+  </table>
+  <h3>Problem with this paper</h3>
+  <table>
+    <thead><tr><th style="width:360px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:110px">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Sub-reason">Wrong paper for this subject or year (default)</td><td data-l="Prompt">“Which subject and year is it really?”</td><td data-l="Evidence"><span class="sid">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Questions don’t match the original</td><td data-l="Prompt">“Which question numbers don’t match?”</td><td data-l="Evidence"><span class="sid">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Some questions are missing</td><td data-l="Prompt">“Which question numbers are missing?”</td><td data-l="Evidence"><span class="sid">A</span></td></tr>
+      <tr><td data-l="Sub-reason">Wrong university or course</td><td data-l="Prompt">“Which university or course is it from?”</td><td data-l="Evidence"><span class="sid">B</span></td></tr>
+      <tr><td data-l="Sub-reason">Marks, duration or question count is wrong</td><td data-l="Prompt">“Which detail is wrong, and what should it be?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+    </tbody>
+  </table>
+  <h3>Can’t view the original paper</h3>
+  <table>
+    <thead><tr><th style="width:360px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:110px">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Sub-reason">It doesn’t open or keeps loading</td><td data-l="Prompt">“What do you see: a blank screen, a spinner or an error?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Pages are blurry or hard to read</td><td data-l="Prompt">“Which page is hard to read?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">Pages are missing or out of order</td><td data-l="Prompt">“Which page numbers are missing?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">It’s the wrong original for this paper</td><td data-l="Prompt">“What does the original show instead?”</td><td data-l="Evidence"><span class="sid">B</span></td></tr>
+    </tbody>
+  </table>
+  <h3>Problem with my PYQ profile</h3>
+  <table>
+    <thead><tr><th style="width:360px">Sub-reason</th><th>Follow-up prompt (placeholder)</th><th style="width:110px">Evidence</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Sub-reason">I see papers for the wrong university or course</td><td data-l="Prompt">“Which university and course are you in?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">My course follows semesters but shows years, or the reverse</td><td data-l="Prompt">“Does your course follow semesters or years?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">My college is under the wrong university</td><td data-l="Prompt">“Which university is your college affiliated to?”</td><td data-l="Evidence"><span class="sid">C</span></td></tr>
+      <tr><td data-l="Sub-reason">My subjects don’t match my semester or year</td><td data-l="Prompt">“Which subjects are you studying this term?”</td><td data-l="Evidence"><span class="sid">B</span></td></tr>
+    </tbody>
+  </table>
+  <div class="grid g2">
+    <div class="note">
+      <div class="lbl">Rules carried over from QMS</div>
+      <ul>
+        <li><strong>One open query</strong> per question or paper. Raising another shows “You already have an open query here”, with a one-time note to add more context.</li>
+        <li>“Still can’t find it? Tell us in your own words” needs at least 20 characters or a 10-second voice note, and is stored as Others.</li>
+        <li>Photo up to 1 MB, voice note up to 30 seconds; “Skip and submit” always works.</li>
+        <li>Statuses: Sent → Team on it → Expert on it → Solved. Unrated queries auto-close after 48 hours.</li>
+      </ul>
+    </div>
+    <div class="note">
+      <div class="lbl">How it fits College PYQs</div>
+      <ul>
+        <li>Doubts go to the <strong>subject faculty</strong>; question, paper and original-paper problems go to the <strong>content team</strong>. A fix updates the item for everyone and marks every open query and flag on it as Solved.</li>
+        <li>Profile › My Queries › “A video or question” also lists recently viewed College PYQs and opens this flow with that question attached.</li>
+        <li>Expected reply on the success screen: within 24 hours for doubts and content problems (proposed, as in the QMS PRD).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <div class="lbl">Still to design</div>
+    <p>The entry points on the question tile, the paper and PYQ Home, and the College PYQ versions of the step screens. They follow the QMS video flow.</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="sec reveal" id="s15">
+  <div class="sec-h"><span class="idx">15</span><h2>Edge cases</h2></div>
   <p class="sec-sub">Consolidated. Every row is a decision, and the Screen column points to its Figma screen in the flow.</p>
 
   <h3>Profile setup</h3>
@@ -633,7 +740,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     </tbody>
   </table>
 
-  <h3>Original paper, share, report, requests, edit</h3>
+  <h3>Original paper, share, report, queries, requests, edit</h3>
   <table>
     <thead><tr><th style="width:270px">Case</th><th>Behaviour</th><th style="width:120px">Screen</th></tr></thead>
     <tbody>
@@ -644,6 +751,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Case">Logged-out student opens a shared link</td><td data-l="Behaviour">Signs up first, then the shared paper; College PYQs setup is asked only when they open PYQ Home</td><td data-l="Screen"><span class="sid">01</span><span class="sid">2.2</span></td></tr>
       <tr><td data-l="Case">Report can’t be sent</td><td data-l="Behaviour">Sheet stays open with the reason and details kept; “Try again”</td><td data-l="Screen"><span class="sid">7.4</span></td></tr>
       <tr><td data-l="Case">Question or paper already reported</td><td data-l="Behaviour">Shows the existing report and its status instead of a new form</td><td data-l="Screen"><span class="sid">7.3</span></td></tr>
+      <tr><td data-l="Case">Query already open on this question or paper</td><td data-l="Behaviour">“You already have an open query here” with a one-time note to add more context; no second query</td><td data-l="Screen"><span class="sid">08</span></td></tr>
+      <tr><td data-l="Case">Paper has no original</td><td data-l="Behaviour">“Can’t view the original paper” isn’t offered when raising a query on it</td><td data-l="Screen"><span class="sid">08</span><span class="sid">4.4</span></td></tr>
       <tr><td data-l="Case">Papers can’t be sourced</td><td data-l="Behaviour">After 30 days the request closes with “We couldn’t find these papers” and “Request again”</td><td data-l="Screen"><span class="sid">6.4a</span></td></tr>
       <tr><td data-l="Case">Request submission fails</td><td data-l="Behaviour">Snackbar with Retry; everything typed is kept</td><td data-l="Screen"><span class="sid">6.2</span></td></tr>
       <tr><td data-l="Case">Profile edited while a request is open</td><td data-l="Behaviour">The card keeps the request’s own profile; a request for the new profile is allowed</td><td data-l="Screen"><span class="sid">6.4</span></td></tr>
@@ -652,15 +761,15 @@ td:first-child{font-weight:500;color:var(--midnight)}
   </table>
 </section>
 
-<!-- 15 -->
-<section class="sec reveal" id="s15">
-  <div class="sec-h"><span class="idx">15</span><h2>MoEngage events</h2></div>
-  <p class="sec-sub">16 major events and 9 user attributes. These names replace the working names in the Figma notes (last column).</p>
+<!-- 16 -->
+<section class="sec reveal" id="s16">
+  <div class="sec-h"><span class="idx">16</span><h2>MoEngage events</h2></div>
+  <p class="sec-sub">17 major events and 9 user attributes. These names replace the working names in the Figma notes (last column).</p>
   <div class="note">
     <div class="lbl">Rules</div>
     <ul>
       <li>Fire once per user action, from the client, <strong>after the action succeeds</strong>.</li>
-      <li><strong>Never send typed free text</strong>: search queries, request notes, report details, names typed in “Tell us”.</li>
+      <li><strong>Never send typed free text</strong>: search queries, request notes, report details, query details, names typed in “Tell us”.</li>
       <li>Send ids together with readable names; lists go as array attributes. <span class="ev">academic_period</span> is “Sem 3” or “Year 3”, with <span class="ev">period_type</span> semester or year.</li>
     </ul>
   </div>
@@ -701,10 +810,10 @@ td:first-child{font-weight:500;color:var(--midnight)}
   </div>
 </section>
 
-<!-- 16 -->
-<section class="sec reveal" id="s16">
-  <div class="sec-h"><span class="idx">16</span><h2>Screen index</h2></div>
-  <p class="sec-sub">All 91 screens and states on the Figma College PYQs page. Section 03 (attempt and readiness) is blurred for the next phase.</p>
+<!-- 17 -->
+<section class="sec reveal" id="s17">
+  <div class="sec-h"><span class="idx">17</span><h2>Screen index</h2></div>
+  <p class="sec-sub">All 91 screens and states on the Figma College PYQs page. Section 03 (attempt and readiness) is blurred for the next phase; section 08 is a spec, not screens.</p>
   <table>
     <thead><tr><th style="width:230px">Module</th><th>Screens</th></tr></thead>
     <tbody>
@@ -716,6 +825,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Module">05 · Edit profile (7)</td><td data-l="Screens">5.1 Edit profile · 5.1a Discard changes · 5.2 Pick new value · 5.3 Confirm reset · 5.4 Dependents reset · 5.5 Ready to save · 5.6 Content refreshed</td></tr>
       <tr><td data-l="Module">06 · Request papers (6)</td><td data-l="Screens">6.1 Form · 6.2 Failed · 6.3 Submitted · 6.4 In review · 6.4a Couldn’t find papers · 6.5 Papers live push</td></tr>
       <tr><td data-l="Module">07 · Report an issue (6)</td><td data-l="Screens">7.1 Report a question · 7.2 Question reported · 7.3 Already reported · 7.4 Couldn’t send · 7.5 Report a paper · 7.6 Paper reported</td></tr>
+      <tr><td data-l="Module">08 · Queries on College PYQs (spec)</td><td data-l="Screens">Spec · College PYQ query taxonomy: 5 categories, 23 sub-reasons. Step screens reuse the QMS Raise a Query flow</td></tr>
     </tbody>
   </table>
 </section>
@@ -737,6 +847,7 @@ const EVENTS=[
  ['pyq_filter_applied','The list changes through filters or sort: “Show N questions”, a tile removed, “Clear all”, or a chapter opened from 2.12. Also on the Revision List’s College PYQs tab','list_type: paper | subject | revision_list · subjects[] (revision_list) · years[] · chapters[] · marks[] · question_types[] · sort: default | most_repeated | marks_desc | marks_asc | recently_saved | oldest_saved | exam_year_desc · result_count · trigger: sheet | tile_removed | clear_all | chapter_weightage','2.2b, 2.8–2.9a, 2.13, 2.11e–2.11k','pyq_filter_applied, pyq_sort_applied'],
  ['pyq_question_saved','“Save question” confirms a reason; fires again on Undo','question_id · paper_id · reason: important | needs_revision · list_type · source: card | undo','2.11 → 2.11a','pyq_question_saved'],
  ['pyq_issue_reported','A question or paper report is sent (not when it fails, not when viewing an existing report)','target: question | paper · reason · has_details: bool · question_id or paper_id · list_type: paper | subject (questions only)','7.1 → 7.2, 7.5 → 7.6','—'],
+ ['pyq_query_raised','A query is submitted from College PYQs (not when it fails)','target: question | paper | profile · category · sub_reason (or others for own words) · evidence[]: reference | photo | voice · question_id or paper_id · query_id','08 (QMS steps)','—'],
  ['pyq_original_paper_viewed','“View original paper” is tapped (viewer or unavailable sheet)','paper_id · exam_year · source: paper | subject_question | no_questions_state · available: bool','4.1, 4.4','original_paper_viewed'],
  ['pyq_share_completed','The link is handed to another app or copied. The phone doesn’t report whether the message was sent','scope: paper | exam_year · source: card | header | viewer · channel: apps | copy_link · paper_id or exam_year','4.2, 4.2a, 4.3','pyq_share_tapped, pyq_share_completed'],
  ['pyq_shared_link_opened','A shared link is opened, including after install through the deferred deep link','paper_id or exam_year · app_installed: bool · is_new_user: bool · link_id','Friend → 2.2','pyq_shared_link_opened'],
