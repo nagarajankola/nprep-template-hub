@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recent updates PRD</title>
+<meta name="claude:search" content="Product requirements document for the Recent updates feature of a nursing exam-prep app, in the NPrep PRD template style: navy-to-cyan header, sticky jump navigation and numbered sections. It covers the Home entry card, a one-time swipe guide, swipe-card decks for today and the last 15 days, a details sheet, end screens, a day-wise list, edge cases and the MoEngage events to track, with a copy-as-JSON button.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')})},1500);</script>
+<style>
+/* VOICE work: an internal NPrep PRD for dev, QA and analytics
+   IDEA the NPrep PRD template (College PYQs) with the Recent updates content poured in
+   PICTURE the flow map from the Home card to Back to studying, in the template midnight and sky
+   COLOUR midnight #131B63, sky #15CAE8, ice #E5F0F8 on white; red only for error paths
+   TYPE Poppins throughout, light 300 body as in the template
+   LAYOUT gradient hero, sticky jump nav, 1080px column of numbered sections, stacked rows on phones */
+:root{
+  color-scheme:light;
+  --midnight:#131B63; --sky:#15CAE8; --ice:#E5F0F8; --gray:#CCCCCC;
+  --ink:#131B63; --muted:#6B7394; --line:#E3E8F5; --bg:#FFFFFF; --soft:#FAFBFF;
+  --ok:#16A34A; --warn:#D97706; --stop:#DC2626;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:#fff}
+body{font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.hero{background:linear-gradient(135deg,#131B63 0%,#1B2580 55%,#15CAE8 160%);color:#fff;padding:60px 32px 48px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;width:440px;height:440px;border-radius:50%;background:rgba(21,202,232,.16);top:-200px;right:-130px;filter:blur(6px)}
+.hero-in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:#8FE4F5;margin-bottom:12px}
+.hero h1{font-size:42px;font-weight:700;line-height:1.14;margin-bottom:13px}
+.hero p{font-size:15px;font-weight:300;max-width:680px;color:#D5E2F5}
+.hero p a{color:#8FE4F5;font-weight:500}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.hm{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:100px;font-size:12px;font-weight:500;backdrop-filter:blur(10px)}
+.navbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1080px;margin:0 auto;display:flex;gap:0;overflow-x:auto;padding:0 20px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex-shrink:0;padding:15px 13px 12px;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;transition:all .25s var(--ease);white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{color:var(--midnight);outline:none}
+.nav a.on{color:var(--midnight);font-weight:600;border-bottom-color:var(--sky)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 32px 100px}
+.sec{padding-top:44px;margin-bottom:16px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:8px;padding-bottom:12px;border-bottom:2px solid var(--ice)}
+.sec-h h2{font-size:23px;font-weight:600}
+.sec-h .idx{font-size:12px;font-weight:700;color:var(--sky);flex-shrink:0}
+.sec-sub{font-size:13px;color:var(--muted);margin:-2px 0 22px;font-weight:300}
+h3{font-size:15px;font-weight:600;margin:30px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:'';width:4px;height:15px;background:var(--sky);border-radius:2px;flex-shrink:0}
+h4{font-size:13px;font-weight:600;margin:20px 0 8px;color:var(--midnight)}
+p{font-size:13.5px;font-weight:300;margin-bottom:12px;color:#333A5C}
+ul,ol{margin:0 0 14px 20px}
+li{font-size:13.5px;font-weight:300;margin-bottom:6px;color:#333A5C}
+li strong,p strong,td strong,dd strong{font-weight:600;color:var(--midnight)}
+a.x{color:var(--sky);font-weight:600;text-decoration:none}
+table{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(19,27,99,.06),0 6px 20px rgba(19,27,99,.05)}
+thead th{background:var(--midnight);color:#fff;text-align:left;padding:11px 14px;font-weight:600;font-size:11.5px;letter-spacing:.4px;text-transform:uppercase}
+td{padding:11px 14px;border-bottom:1px solid var(--line);font-weight:300;color:#333A5C;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s var(--ease)}
+tbody tr:hover{background:#F7FAFF}
+td:first-child{font-weight:500;color:var(--midnight)}
+.sid{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:6px;background:var(--midnight);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;margin:0 4px 4px 0}
+.ev{font:500 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--midnight);background:var(--ice);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;transition:all .28s var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(19,27,99,.1);border-color:#D3DDF3}
+.card h4{margin-top:0}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0}
+.card .k{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.note{background:var(--ice);border-left:4px solid var(--midnight);border-radius:0 10px 10px 0;padding:16px 20px;margin:18px 0}
+.note p:last-child,.note ul:last-child{margin-bottom:0}
+.note .lbl{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--midnight);margin-bottom:6px}
+.note.good{background:#F0FDF4;border-left-color:var(--ok)}
+.note.good .lbl{color:var(--ok)}
+.pill{display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:100px;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;vertical-align:1px}
+.p-nice{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
+.p-next{background:var(--ice);color:var(--midnight);border:1px solid #CFE0F2}
+.p-new{background:#F0FDF4;color:var(--ok);border:1px solid #BBF7D0}
+.screen{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px;transition:box-shadow .28s var(--ease)}
+.screen:hover{box-shadow:0 10px 34px rgba(19,27,99,.09)}
+.screen-h{background:var(--soft);padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.screen-h .no{min-width:26px;height:26px;padding:0 7px;border-radius:7px;background:var(--midnight);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.screen-h .ti{font-size:14px;font-weight:600;flex:1}
+.screen-b{padding:20px}
+.screen-b > :last-child{margin-bottom:0}
+.kv{display:grid;grid-template-columns:158px 1fr;gap:9px 18px;font-size:13px}
+.kv dt{font-weight:600;color:var(--midnight);font-size:12.5px}
+.kv dd{font-weight:300;color:#333A5C}
+.steps{counter-reset:s;list-style:none;margin:0 0 14px}
+.steps li{counter-increment:s;position:relative;padding-left:36px;margin-bottom:14px;font-size:13.5px;font-weight:300;color:#333A5C}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--ice);color:var(--midnight);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.eng{counter-reset:e;list-style:none;margin:16px 0}
+.eng li{counter-increment:e;position:relative;padding:16px 18px 16px 56px;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:10px;font-size:13.5px;font-weight:300;color:#333A5C;transition:all .25s var(--ease)}
+.eng li:hover{border-color:var(--sky);transform:translateX(4px)}
+.eng li::before{content:counter(e);position:absolute;left:16px;top:16px;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--midnight),#2A3690);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.map{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;box-shadow:0 1px 3px rgba(19,27,99,.06),0 6px 20px rgba(19,27,99,.05)}
+.map svg{display:block;width:100%;min-width:960px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12px;color:var(--muted);margin:12px 0 4px}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.btn{font:600 13px 'Poppins',system-ui,sans-serif;min-height:44px;padding:10px 18px;border-radius:100px;border:0;background:var(--midnight);color:#fff;cursor:pointer;transition:all .25s var(--ease)}
+.btn:hover{background:#1B2580}
+.btn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 4px}
+.bar span{font-size:12.5px;color:var(--muted)}
+.reveal{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+.js .reveal{opacity:0;transform:translateY(18px)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card,.eng li{transition:none}}
+.foot{border-top:1px solid var(--line);padding:26px 32px;text-align:center;font-size:12px;color:var(--muted);font-weight:300}
+@media(max-width:720px){
+  .hero{padding:42px 20px 36px} .hero h1{font-size:29px}
+  .wrap{padding:14px 18px 70px}
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv dd{margin-bottom:10px}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:3px 0}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">NPrep · Product requirements</div>
+    <h1>Recent updates</h1>
+    <p>Each day’s verified health and nursing news becomes a deck of swipe cards. Students open it from the Home page, swipe through today’s updates, swipe up for key points and the official source, and can revise anything from the last 15 days in a second deck or a day-wise list. Screens follow the <a href="https://claude.ai/artifact/A76rPCXEMMyqBnTEWYrRY2">Recent updates prototype</a>, styled to the <a href="https://www.figma.com/design/ZIu4lcltEZGeDIjJb2ttaC/App-Main-File?node-id=3958-2308">App Main File</a>.</p>
+    <div class="hero-meta">
+      <span class="hm">Android + iOS</span>
+      <span class="hm">Entry: Home card</span>
+      <span class="hm">Swipe cards · last 15 days</span>
+      <span class="hm">One-time swipe guide</span>
+      <span class="hm">Day-wise list</span>
+      <span class="hm">Share as link</span>
+      <span class="hm">14 MoEngage events</span>
+    </div>
+  </div>
+</header>
+
+<nav class="navbar">
+  <div class="nav" id="nav">
+    <a href="#s1">Scope</a>
+    <a href="#s2">Decisions</a>
+    <a href="#s3">Flow overview</a>
+    <a href="#s4">Shared UI rules</a>
+    <a href="#s5">Content model</a>
+    <a href="#s6">Home entry</a>
+    <a href="#s7">Swipe guide</a>
+    <a href="#s8">Update deck</a>
+    <a href="#s9">End screens</a>
+    <a href="#s10">Day-wise list</a>
+    <a href="#s11">Edge cases</a>
+    <a href="#s12">MoEngage events</a>
+    <a href="#s13">Open questions</a>
+    <a href="#s14">Screen index</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- 1 -->
+<section class="sec reveal" id="s1">
+  <div class="sec-h"><span class="idx">01</span><h2>Scope</h2></div>
+  <p class="sec-sub">What this PRD covers. Screen numbers (1.0, 3.2 …) match the screen index in section 14.</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="k">Surface 1</div>
+      <h4>Home entry</h4>
+      <p>A Recent updates card on Home with today’s new count and the first unread headline. It opens the right place: today’s deck, the older deck, or the list.</p>
+    </div>
+    <div class="card">
+      <div class="k">Surface 2</div>
+      <h4>Swipe decks</h4>
+      <p>One card per update, swiped left and right, with a one-time swipe guide, a counter and progress bar, a details sheet on swipe up, and share.</p>
+    </div>
+    <div class="card">
+      <div class="k">Surface 3</div>
+      <h4>End screens and list</h4>
+      <p>All caught up screens with View older updates, See all updates by day and Back to studying, plus a day-wise list of the last 15 days.</p>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th style="width:230px">Dimension</th><th>Decision</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Dimension">Platforms</td><td data-l="Decision"><strong>Android and iOS</strong> (NPrep app)</td></tr>
+      <tr><td data-l="Dimension">Entry points</td><td data-l="Decision"><strong>Home card</strong> (primary), push at the daily publish, shared links</td></tr>
+      <tr><td data-l="Dimension">Window</td><td data-l="Decision">Updates from the <strong>last 15 days</strong>: today’s deck, then an older deck, newest first</td></tr>
+      <tr><td data-l="Dimension">Content</td><td data-l="Decision">Every update is <strong>verified on an official source</strong> (PIB, MoHFW, WHO …) and cites it</td></tr>
+      <tr><td data-l="Dimension">Primary CTA</td><td data-l="Decision"><strong>Back to studying</strong>, filled <strong>#008DFF</strong></td></tr>
+      <tr><td data-l="Dimension">Out of scope <span class="pill p-next">Next phase</span></td><td data-l="Decision">Quizzes on updates, saving updates to the Revision List, updates older than 15 days inside this feature, comments or reactions</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 2 -->
+<section class="sec reveal" id="s2">
+  <div class="sec-h"><span class="idx">02</span><h2>Decisions this PRD assumes</h2></div>
+  <p class="sec-sub">From the review rounds on the prototype. Change one and the flows change with it.</p>
+  <table>
+    <thead><tr><th style="width:150px">Ref</th><th style="width:330px">Decision</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Ref">D1</td><td data-l="Decision"><strong>Swipe only</strong>; no Next / Previous buttons on the card</td><td data-l="Effect">The one-time swipe guide (2.1) teaches the gestures; accessibility actions cover screen readers</td></tr>
+      <tr><td data-l="Ref">D2</td><td data-l="Decision">Details open with a <strong>swipe up</strong> into a bottom sheet; no flip card</td><td data-l="Effect">The card front stays short: headline, what’s new, exam point</td></tr>
+      <tr><td data-l="Ref">D3</td><td data-l="Decision"><strong>No subject tags</strong> on the card</td><td data-l="Effect">Subjects stay in the content model for search and analytics only</td></tr>
+      <tr><td data-l="Ref">D4</td><td data-l="Decision">The swipe guide shows <strong>once per student</strong></td><td data-l="Effect">Saved to the account (<span class="ev">ru_coachmark_seen</span>), so a new phone does not show it again</td></tr>
+      <tr><td data-l="Ref">D5</td><td data-l="Decision"><strong>15-day window</strong></td><td data-l="Effect">Updates older than 15 days leave the decks and the list</td></tr>
+      <tr><td data-l="Ref">D6</td><td data-l="Decision">The end screen offers <strong>View older updates</strong>, <strong>See all updates by day</strong> and <strong>Back to studying</strong></td><td data-l="Effect">Back to studying is the only filled button (#008DFF); the other two are outlined</td></tr>
+      <tr><td data-l="Ref">D7</td><td data-l="Decision">When <strong>everything is read</strong>, the Home card opens the day-wise list</td><td data-l="Effect">No empty deck is ever shown</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 3 -->
+<section class="sec reveal" id="s3">
+  <div class="sec-h"><span class="idx">03</span><h2>Flow overview</h2></div>
+  <p class="sec-sub">Every route ends at Back to studying or the day-wise list; no screen is a dead end.</p>
+  <figure>
+  <div class="map">
+  <svg viewBox="0 0 1180 410" role="img" aria-label="Flow map: The Home card checks for a first visit. On a first visit the swipe guide shows, then today's deck; otherwise today's deck opens directly. Today's deck branches to the details sheet and share link, and its last card leads to All caught up. All caught up leads to the older deck, Back to studying or the day-wise list. The older deck's last card leads to Back to studying. Tapping an update in the day-wise list opens it as a card. When everything is read, the Home card opens the day-wise list.">
+   <defs>
+    <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#131B63"/></marker>
+    <marker id="as" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0FA9C4"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6B7394"/></marker>
+    <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131B63"/><stop offset="1" stop-color="#2A3690"/></linearGradient>
+   </defs>
+   <g font-family="Poppins, system-ui, sans-serif" font-size="13" fill="#131B63">
+    <g stroke="#E3E8F5" stroke-width="1.5" fill="#FFFFFF">
+     <rect x="20" y="170" width="140" height="64" rx="12" fill="url(#hg)" stroke="none"/>
+     <rect x="370" y="170" width="160" height="64" rx="12"/>
+     <rect x="580" y="170" width="160" height="64" rx="12"/>
+     <rect x="790" y="170" width="170" height="64" rx="12" fill="#E5F0F8" stroke="#15CAE8"/>
+     <rect x="1010" y="40" width="150" height="56" rx="12"/>
+     <rect x="1010" y="174" width="150" height="56" rx="12" fill="#008DFF" stroke="none"/>
+     <rect x="1010" y="300" width="150" height="56" rx="12"/>
+     <rect x="620" y="40" width="160" height="56" rx="12"/>
+     <rect x="370" y="300" width="160" height="56" rx="12"/>
+    </g>
+    <polygon points="245,202 285,172 325,202 285,232" fill="#FFF7ED" stroke="#D97706" stroke-width="1.5"/>
+    <text x="90" y="197" text-anchor="middle" fill="#fff" font-weight="600">Home card</text>
+    <text x="90" y="216" text-anchor="middle" fill="#8FE4F5" font-size="12">1.0 · new count</text>
+    <text x="285" y="199" text-anchor="middle" font-size="11" fill="#C2410C" font-weight="600">First</text>
+    <text x="285" y="212" text-anchor="middle" font-size="11" fill="#C2410C" font-weight="600">visit?</text>
+    <g font-weight="600">
+     <text x="450" y="197" text-anchor="middle">Swipe guide</text>
+     <text x="660" y="197" text-anchor="middle">Today’s deck</text>
+     <text x="875" y="197" text-anchor="middle">All caught up</text>
+     <text x="1085" y="64" text-anchor="middle">Older deck</text>
+     <text x="1085" y="198" text-anchor="middle" fill="#FFFFFF">Back to studying</text>
+     <text x="1085" y="324" text-anchor="middle">Day-wise list</text>
+     <text x="700" y="64" text-anchor="middle">Share link</text>
+     <text x="450" y="324" text-anchor="middle">Details sheet</text>
+    </g>
+    <g font-size="12" fill="#6B7394" text-anchor="middle">
+     <text x="450" y="216">2.1 · first visit only</text>
+     <text x="660" y="216">3.1 · counter + progress</text>
+     <text x="875" y="216">4.1</text>
+     <text x="1085" y="82">3.4 → 4.2</text>
+     <text x="1085" y="216" fill="#DDF0FF">primary · #008DFF</text>
+     <text x="1085" y="342">5.1 · last 15 days</text>
+     <text x="700" y="82">3.3</text>
+     <text x="450" y="342">3.2 · points, source</text>
+    </g>
+    <g fill="none" stroke-width="2.5">
+     <path d="M160 202H243" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M327 202H368" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M530 202H578" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M285 172V130Q285 120 295 120H650Q660 120 660 130V168" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M720 170V98" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M600 234V270H450V298" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M740 202H788" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M960 190Q985 190 985 170V78Q985 68 995 68H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M960 202H1008" stroke="#131B63" marker-end="url(#am)"/>
+     <path d="M960 214Q985 214 985 234V318Q985 328 995 328H1008" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M1085 96V172" stroke="#6B7394" stroke-dasharray="4 5" marker-end="url(#ag)"/>
+     <path d="M1010 344H680V236" stroke="#0FA9C4" stroke-dasharray="8 6" marker-end="url(#as)"/>
+     <path d="M90 234V392H1085V358" stroke="#6B7394" stroke-dasharray="4 5" marker-end="url(#ag)"/>
+    </g>
+    <g font-size="12" fill="#6B7394">
+     <text x="347" y="194" text-anchor="middle">Yes</text>
+     <text x="554" y="194" text-anchor="middle">Got it</text>
+     <text x="472" y="112" text-anchor="middle">No, guide already seen</text>
+     <text x="728" y="140">share icon</text>
+     <text x="458" y="262">swipe up</text>
+     <text x="764" y="162" text-anchor="middle">last card</text>
+     <text x="1077" y="140" text-anchor="end">after last card</text>
+     <text x="850" y="336" text-anchor="middle">tap an update</text>
+     <text x="560" y="384" text-anchor="middle">everything from 15 days read</text>
+    </g>
+   </g>
+  </svg>
+  </div>
+  <div class="legend"><span><i style="border-color:#131B63"></i>Main path</span><span><i style="border-color:#0FA9C4;border-top-style:dashed"></i>Alternate path or choice</span><span><i style="border-color:#6B7394;border-top-style:dotted"></i>System transition</span></div>
+  </figure>
+  <h3>Main path</h3>
+  <ol class="steps">
+    <li>Student taps the <strong>Recent updates</strong> card on Home (1.0). It opens at the first unread update of today.</li>
+    <li>On the first visit only, the <strong>swipe guide</strong> (2.1) covers the deck. “Got it” dismisses it for good.</li>
+    <li>The student swipes through <strong>today’s deck</strong> (3.1): left for next, right for previous, up for the <strong>details sheet</strong> (3.2). The share icon sends a link (3.3).</li>
+    <li>After the last card, <strong>All caught up</strong> (4.1) offers View older updates, See all updates by day and Back to studying.</li>
+    <li>The <strong>older deck</strong> (3.4) holds the updates from the previous 15 days, newest first. Its end screen (4.2) offers See all updates by day and Back to studying.</li>
+    <li>The <strong>day-wise list</strong> (5.1) shows every update from the last 15 days with Read or New. Tapping one opens it as a card.</li>
+  </ol>
+</section>
+
+<!-- 4 -->
+<section class="sec reveal" id="s4">
+  <div class="sec-h"><span class="idx">04</span><h2>Shared UI rules</h2></div>
+  <p class="sec-sub">Built once and used by both decks, so today’s and older updates behave the same.</p>
+
+  <h3>Deck header anatomy</h3>
+  <ol class="eng">
+    <li><strong>Back</strong> arrow, returns to where the student came from (Home in most cases). 44 × 44 tap area</li>
+    <li><strong>Title</strong> “Recent updates” with a subtitle: “Today · Wed, 23 Dec 2026” or “Older updates · last 15 days”</li>
+    <li><strong>Counter</strong> “2 of 5”, then the <strong>share</strong> icon</li>
+    <li><strong>Progress bar</strong>: one segment per card, filled #01A2FF up to the current card, #D6DEF3 after it</li>
+  </ol>
+
+  <h3>Update card anatomy</h3>
+  <ol class="eng">
+    <li><strong>Meta line</strong>: green verified badge · source organisation · date (“Verified · MoHFW (PIB) · 22 Dec 2026”)</li>
+    <li><strong>Headline</strong>, 20 px semibold, up to 3 lines</li>
+    <li><strong>What’s new</strong>, 15 px, key figures in semibold, up to 6 lines</li>
+    <li><strong>Exam point</strong> panel (#F1F2FF, bulb icon), pinned near the bottom of the card</li>
+    <li><strong>Swipe up for details</strong> hint at the foot; tapping it also opens the sheet</li>
+    <li>While dragging, a <strong>Next</strong> or <strong>Previous</strong> label fades in at the top corner of the card</li>
+  </ol>
+
+  <h3>Details sheet anatomy</h3>
+  <ol class="eng">
+    <li><strong>Handle</strong>, title “Details”, the update’s headline under it, and <strong>×</strong></li>
+    <li><strong>Key points</strong>: blue-dot bullets, 14 px</li>
+    <li>Divider, then <strong>Cite as</strong> (full citation) and <strong>Open source on PIB</strong> (or the source’s name)</li>
+  </ol>
+
+  <h3>Rules</h3>
+  <table>
+    <thead><tr><th style="width:230px">Rule</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Rule">Gestures</td><td data-l="Behaviour">Direction locks after <strong>8 px</strong> of movement. Horizontal past <strong>90 px</strong> = next or previous; vertical up past <strong>60 px</strong> = details sheet; anything shorter springs back</td></tr>
+      <tr><td data-l="Rule">First card</td><td data-l="Behaviour">Swiping right on the first card springs back; no Previous label</td></tr>
+      <tr><td data-l="Rule">Card motion</td><td data-l="Behaviour">The card follows the finger with a slight tilt, then flies out in <strong>240 ms</strong>; the next card sits behind it as a stack. Reduce Motion: no fly-out, the next card simply appears</td></tr>
+      <tr><td data-l="Rule">Sheet</td><td data-l="Behaviour">Closes with swipe down past 90 px, scrim tap, × or Android back. While it is open, the card does not swipe</td></tr>
+      <tr><td data-l="Rule">Read state</td><td data-l="Behaviour">An update counts as read once its card has been on screen. Synced to the account</td></tr>
+      <tr><td data-l="Rule">Buttons</td><td data-l="Behaviour">Back to studying is the only filled button (#008DFF, white text, 52 px, fully rounded). Secondary buttons are white with a #008DFF outline at 35% and #008DFF text</td></tr>
+      <tr><td data-l="Rule">Type and colour</td><td data-l="Behaviour">Poppins. Ink #0F172A, secondary text at 60%, navy #131B63 for labels, background #F1F2FF with the #E3F0FF header fade. Nothing under 11 px</td></tr>
+      <tr><td data-l="Rule">Tap targets</td><td data-l="Behaviour">Every tappable element has at least a <strong>44 × 44</strong> hit area</td></tr>
+      <tr><td data-l="Rule">Accessibility</td><td data-l="Behaviour">Screen readers get <strong>Next update</strong>, <strong>Previous update</strong> and <strong>Show details</strong> as custom actions (TalkBack actions, VoiceOver rotor), so no gesture is required</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section class="sec reveal" id="s5">
+  <div class="sec-h"><span class="idx">05</span><h2>Content model</h2></div>
+  <p class="sec-sub">One record per update, written and verified by the content team. Lengths keep the card readable without scrolling.</p>
+  <table>
+    <thead><tr><th style="width:200px">Field</th><th style="width:160px">Type</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Field">update_id</td><td data-l="Type">string</td><td data-l="Rule">Stable; used in events and share links</td></tr>
+      <tr><td data-l="Field">publish_date</td><td data-l="Type">date</td><td data-l="Rule">Decides today vs older and the 15-day window</td></tr>
+      <tr><td data-l="Field">title</td><td data-l="Type">string</td><td data-l="Rule">Up to <strong>90 characters</strong></td></tr>
+      <tr><td data-l="Field">whats_new</td><td data-l="Type">rich text</td><td data-l="Rule">Up to <strong>220 characters</strong>; only bold is allowed, for key figures</td></tr>
+      <tr><td data-l="Field">key_points</td><td data-l="Type">list of rich text</td><td data-l="Rule">2–4 points, up to 220 characters each</td></tr>
+      <tr><td data-l="Field">exam_point</td><td data-l="Type">string</td><td data-l="Rule">Up to <strong>110 characters</strong>; one fact a student can recall</td></tr>
+      <tr><td data-l="Field">source_org · source_url</td><td data-l="Type">string · URL</td><td data-l="Rule">Required. An update without an official source is not published</td></tr>
+      <tr><td data-l="Field">cite_as</td><td data-l="Type">string</td><td data-l="Rule">Full citation as shown in the sheet</td></tr>
+      <tr><td data-l="Field">subjects</td><td data-l="Type">list</td><td data-l="Rule">Internal only (Pediatrics, MSN, CHN …); not shown on the card</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section class="sec reveal" id="s6">
+  <div class="sec-h"><span class="idx">06</span><h2>Home entry</h2></div>
+  <p class="sec-sub">The Recent updates card on NPrep Home changes with what the student has left to read.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">1.0</span></td><td data-l="Sees">Card: icon, “Recent updates”, “Verified health news for your exam”, blue badge “5 new”, panel “Today · 5 new” with the first unread headline, filled button <strong>Start reading</strong></td><td data-l="Interaction">Tap anywhere on the card → today’s deck at the first unread update (3.1), with the swipe guide on a first visit (2.1)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.0a</span></td><td data-l="Sees">Today read, older unread: no badge, “Today’s updates read”, “3 older updates from the last 15 days are waiting”, button <strong>Read older updates</strong></td><td data-l="Interaction">Tap → older deck at its first unread update (3.4)</td></tr>
+      <tr><td data-l="Screen"><span class="sid">1.0b</span></td><td data-l="Sees">Everything read: “You’re all caught up”, “Every update from the last 15 days is read”, outlined button <strong>See all updates</strong></td><td data-l="Interaction">Tap → day-wise list (5.1)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 7 -->
+<section class="sec reveal" id="s7">
+  <div class="sec-h"><span class="idx">07</span><h2>Swipe guide (first visit only)</h2></div>
+  <p class="sec-sub">A see-through layer over the first card, shown once per student.</p>
+  <div class="screen">
+    <div class="screen-h"><span class="no">2.1</span><span class="ti">Swipe guide</span></div>
+    <div class="screen-b">
+      <dl class="kv">
+        <dt>Layer</dt><dd>#0F172A at 82% over the deck, so the first card shows through</dd>
+        <dt>Title</dt><dd>“Read today’s updates in a swipe”</dd>
+        <dt>Three rows</dt><dd>Left arrow · “Swipe left · to go to the next update”; right arrow · “Swipe right · to go back to the previous one”; up arrow · “Swipe up · for key points and the official source”</dd>
+        <dt>Button</dt><dd><strong>Got it</strong>, filled #008DFF, with “Shown only the first time” under it</dd>
+        <dt>Dismiss</dt><dd>Got it, or any swipe on the layer, sets <span class="ev">ru_coachmark_seen = true</span>. It never shows again on any device</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="sec reveal" id="s8">
+  <div class="sec-h"><span class="idx">08</span><h2>Update deck</h2></div>
+  <p class="sec-sub">Today’s deck and the older deck are the same component with a different subtitle and set of cards.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">3.1</span></td><td data-l="Sees">Header with counter “1 of 5”, share icon and progress bar; the update card (section 04) with a second card stacked behind it</td><td data-l="Interaction">Swipe left → next card; swipe right → previous; swipe up or tap the hint → 3.2; share → 3.3; last card swiped left → 4.1</td></tr>
+      <tr><td data-l="Screen"><span class="sid">3.1a</span></td><td data-l="Sees">Card mid-drag: tilted, with a navy <strong>Next</strong> or sky <strong>Previous</strong> label fading in</td><td data-l="Interaction">Release past 90 px → card flies out; short of it → springs back</td></tr>
+      <tr><td data-l="Screen"><span class="sid">3.2</span></td><td data-l="Sees">Details sheet over a 50% scrim: Details, the headline, Key points, Cite as, Open source</td><td data-l="Interaction">Open source → the source page in the in-app browser. Swipe down, scrim, × or back → closes, same card</td></tr>
+      <tr><td data-l="Screen"><span class="sid">3.3</span></td><td data-l="Sees">The phone’s share sheet with “{headline} · Read it on NPrep” and the update link</td><td data-l="Interaction">Link opens the same card in NPrep; not installed → store → the card opens after sign-up</td></tr>
+      <tr><td data-l="Screen"><span class="sid">3.4</span></td><td data-l="Sees">Older deck: subtitle “Older updates · last 15 days”, counter restarts at “1 of N”</td><td data-l="Interaction">Same gestures as 3.1; last card → 4.2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 9 -->
+<section class="sec reveal" id="s9">
+  <div class="sec-h"><span class="idx">09</span><h2>End screens</h2></div>
+  <p class="sec-sub">Shown after the last card of each deck. The header keeps the full counter and progress bar; the share icon hides.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">4.1</span></td><td data-l="Sees">Blue check, “You’re all caught up”, “You’ve read all 5 of today’s updates. Updates from the last 15 days are still here to revise.” Buttons: <strong>View older updates</strong> (outlined), <strong>See all updates by day</strong> (outlined), <strong>Back to studying</strong> (filled #008DFF)</td><td data-l="Interaction">View older → 3.4. See all by day → 5.1. Back to studying → the study plan</td></tr>
+      <tr><td data-l="Screen"><span class="sid">4.2</span></td><td data-l="Sees">“That’s everything from the last 15 days”, “See them by day any time, or get back to studying.” Buttons: <strong>See all updates by day</strong>, <strong>Back to studying</strong></td><td data-l="Interaction">See all by day → 5.1. Back to studying → the study plan</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10 -->
+<section class="sec reveal" id="s10">
+  <div class="sec-h"><span class="idx">10</span><h2>Day-wise list</h2></div>
+  <p class="sec-sub">Every update from the last 15 days, grouped by day, newest day first.</p>
+  <table>
+    <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Screen"><span class="sid">5.1</span></td><td data-l="Sees">Header “All updates · Last 15 days · tap one to open it”. Day headings (“Today · Wed, 23 Dec 2026”, “Yesterday”, “21 Dec” …). Rows: headline (2 lines) and exam point (1 line), with green <strong>Read</strong> or blue <strong>New</strong>. Footer note “Updates older than 15 days leave this list.” Pinned <strong>Back to studying</strong></td><td data-l="Interaction">Row → that update as a card in its deck (today’s or older), counter at its position. Back → Home</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 11 -->
+<section class="sec reveal" id="s11">
+  <div class="sec-h"><span class="idx">11</span><h2>Edge cases</h2></div>
+  <p class="sec-sub">Rows marked <span class="pill p-nice">Proposed</span> are not in the prototype yet and need sign-off.</p>
+  <table>
+    <thead><tr><th style="width:290px">Case</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Case">No update published today <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Home card shows “No new updates today” with Read older updates (or See all updates if those are read)</td></tr>
+      <tr><td data-l="Case">No updates in the last 15 days <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">The Home card is hidden</td></tr>
+      <tr><td data-l="Case">New update published while the deck is open</td><td data-l="Behaviour">Not inserted mid-deck; it appears on the next open and on the Home card</td></tr>
+      <tr><td data-l="Case">Day changes while the deck is open</td><td data-l="Behaviour">The open deck stays as it is until the student leaves</td></tr>
+      <tr><td data-l="Case">Student leaves mid-deck</td><td data-l="Behaviour">Next open resumes at the first unread update</td></tr>
+      <tr><td data-l="Case">Offline</td><td data-l="Behaviour">Decks already loaded stay readable; Open source and share show “You’re offline. Try again when connected”</td></tr>
+      <tr><td data-l="Case">Update corrected after publish <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">The card shows the corrected text with an “Updated” mark on the meta line; read state is kept</td></tr>
+      <tr><td data-l="Case">Update withdrawn</td><td data-l="Behaviour">Removed from both decks and the list; a shared link shows “This update isn’t available anymore” with a button to Recent updates</td></tr>
+      <tr><td data-l="Case">Shared link older than 15 days <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Opens the card on its own with “This update is older than 15 days”; Back goes to Recent updates</td></tr>
+      <tr><td data-l="Case">Swipe guide dismissed by a swipe</td><td data-l="Behaviour">Counts as seen; the swipe does not move the card</td></tr>
+      <tr><td data-l="Case">Text longer than the content limits</td><td data-l="Behaviour">The CMS blocks publishing; the card never scrolls</td></tr>
+      <tr><td data-l="Case">Reduce Motion on</td><td data-l="Behaviour">No tilt or fly-out; cards change in place, the sheet appears without sliding</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 12 -->
+<section class="sec reveal" id="s12">
+  <div class="sec-h"><span class="idx">12</span><h2>MoEngage events</h2></div>
+  <p class="sec-sub">14 events and 5 user attributes. Every event that involves a card also carries <span class="ev">update_date</span> and <span class="ev">deck</span> (today | older).</p>
+  <div class="note">
+    <div class="lbl">Rules</div>
+    <ul>
+      <li>Fire once per user action, from the client, <strong>after the action succeeds</strong>.</li>
+      <li><span class="ev">ru_update_viewed</span> fires when a card is on screen, including the first card of a deck.</li>
+      <li>Send ids together with readable names; lists go as array attributes.</li>
+    </ul>
+  </div>
+  <div class="bar"><button class="btn" id="copyEvents" type="button">Copy events as JSON</button><span id="copyMsg" role="status"></span></div>
+  <table id="evTable">
+    <thead><tr><th style="width:220px">Event</th><th>Fires when</th><th style="width:320px">Attributes</th><th style="width:110px">Screens</th></tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>User attributes</h3>
+  <table>
+    <thead><tr><th style="width:220px">Attribute</th><th style="width:120px">Type</th><th>Set when</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Attribute"><span class="ev">ru_coachmark_seen</span></td><td data-l="Type">boolean</td><td data-l="Set when">Swipe guide dismissed</td><td data-l="Used for">Never showing the guide twice, on any device</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">ru_last_opened_at</span></td><td data-l="Type">datetime</td><td data-l="Set when">Each <span class="ev">ru_entry_opened</span></td><td data-l="Used for">Win-back push for students who skip days</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">ru_unread_count</span></td><td data-l="Type">number</td><td data-l="Set when">Daily publish and after each session</td><td data-l="Used for">Push audience and the Home card badge</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">ru_updates_read_total</span></td><td data-l="Type">number</td><td data-l="Set when">Each first view of an update</td><td data-l="Used for">Habit and milestone campaigns</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">ru_last_completed_date</span></td><td data-l="Type">date</td><td data-l="Set when">Each <span class="ev">ru_deck_completed</span> for today’s deck</td><td data-l="Used for">Daily streak</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Suggested campaigns</h3>
+  <div class="grid g2">
+    <div class="card">
+      <div class="k">Push · trigger</div>
+      <h4>Today’s updates are live</h4>
+      <p>At the daily publish. Audience: <span class="ev">ru_unread_count ≥ 3</span> and no <span class="ev">ru_entry_opened</span> in the last 2 days. Opens today’s deck; <span class="ev">entry_source = push</span>.</p>
+    </div>
+    <div class="card">
+      <div class="k">Push · nudge</div>
+      <h4>Finish the week</h4>
+      <p>Audience: did <span class="ev">ru_deck_completed</span> for today but has 5 or more older updates unread. “Revise this week’s updates in 3 minutes.” Opens the older deck.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="sec reveal" id="s13">
+  <div class="sec-h"><span class="idx">13</span><h2>Open questions</h2></div>
+  <table>
+    <thead><tr><th style="width:360px">Question</th><th style="width:150px">Owner</th><th>Current assumption</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Question">Swipe direction: the brief said “swipe right to go next”</td><td data-l="Owner">Product</td><td data-l="Assumption">Swipe left for next, right for previous, as in most card apps</td></tr>
+      <tr><td data-l="Question">Window length: the brief mentions both 10 and 15 days</td><td data-l="Owner">Product</td><td data-l="Assumption">15 days</td></tr>
+      <tr><td data-l="Question">Where updates older than 15 days live (the brief names another study section)</td><td data-l="Owner">Product</td><td data-l="Assumption">They leave Recent updates; destination to confirm</td></tr>
+      <tr><td data-l="Question">Should read updates also appear in Home’s recent activity?</td><td data-l="Owner">Product</td><td data-l="Assumption">Not in this release</td></tr>
+      <tr><td data-l="Question">Share format: link only, or an image of the card plus a link</td><td data-l="Owner">Design</td><td data-l="Assumption">Link only</td></tr>
+      <tr><td data-l="Question">Where Back to studying goes</td><td data-l="Owner">Product</td><td data-l="Assumption">The student’s study plan</td></tr>
+      <tr><td data-l="Question">Real deep-link format for a shared update</td><td data-l="Owner">Engineering</td><td data-l="Assumption">nprep.in/updates/{update_id} as a placeholder</td></tr>
+      <tr><td data-l="Question">#008DFF text on white is 3.4:1, below WCAG AA for small text</td><td data-l="Owner">Design system</td><td data-l="Assumption">Keep for fills and 15 px semibold button text; consider #0072CE for small links</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 14 -->
+<section class="sec reveal" id="s14">
+  <div class="sec-h"><span class="idx">14</span><h2>Screen index</h2></div>
+  <p class="sec-sub">All 13 screens and states in the prototype.</p>
+  <table>
+    <thead><tr><th style="width:230px">Module</th><th>Screens</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Module">1 · Home entry (3)</td><td data-l="Screens">1.0 New updates · 1.0a Today read, older unread · 1.0b All read</td></tr>
+      <tr><td data-l="Module">2 · Swipe guide (1)</td><td data-l="Screens">2.1 First visit</td></tr>
+      <tr><td data-l="Module">3 · Update deck (5)</td><td data-l="Screens">3.1 Today’s card · 3.1a Dragging · 3.2 Details sheet · 3.3 Share · 3.4 Older deck</td></tr>
+      <tr><td data-l="Module">4 · End screens (2)</td><td data-l="Screens">4.1 All caught up · 4.2 Last 15 days done</td></tr>
+      <tr><td data-l="Module">5 · Day-wise list (2)</td><td data-l="Screens">5.1 List · 5.1a Row read / new</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</div>
+
+<div class="foot">Recent updates · PRD · Internal document</div>
+
+<script>
+{
+const EVENTS=[
+ ['ru_entry_opened','Recent updates opens from any entry point','entry_source: home_card | push | deeplink | shared_link · unread_today · opened_screen: deck_today | deck_older | list','1.0 → 3.1, 3.4, 5.1'],
+ ['ru_coachmark_shown','The swipe guide appears on a first visit','entry_source','2.1'],
+ ['ru_coachmark_dismissed','Got it is tapped, or the layer is swiped','seconds_on_guide · method: button | swipe','2.1'],
+ ['ru_update_viewed','A card comes on screen','update_id · position · deck_size · day_offset · verified · source_org · first_view','3.1, 3.4'],
+ ['ru_update_swiped','A card is swiped away','update_id · direction: next | previous · seconds_on_card','3.1a'],
+ ['ru_details_opened','The details sheet opens','update_id · method: swipe_up | tap_hint','3.2'],
+ ['ru_source_opened','Open source is tapped','update_id · source_org','3.2'],
+ ['ru_update_shared','The link is handed to another app or copied. The phone does not report whether it was sent','update_id · channel: apps | copy_link','3.3'],
+ ['ru_deck_completed','The student reaches an end screen','cards_viewed · deck_size · duration_sec','4.1, 4.2'],
+ ['ru_older_opened','View older updates is tapped','unread_older · from: end_today | home_card','4.1, 1.0a'],
+ ['ru_list_opened','The day-wise list opens','from: end_today | end_older | home_all_read','5.1'],
+ ['ru_list_item_opened','An update in the list is tapped','update_id · day_offset · was_read','5.1'],
+ ['ru_back_to_studying','Back to studying is tapped','from: end_today | end_older | list','4.1, 4.2, 5.1'],
+ ['ru_exited','The student leaves a deck before its end screen','screen · position · cards_viewed · duration_sec','3.1, 3.4']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelector('#evTable tbody').innerHTML=EVENTS.map(e=>`<tr><td data-l="Event"><span class="ev">${esc(e[0])}</span></td><td data-l="Fires when">${esc(e[1])}</td><td data-l="Attributes">${esc(e[2])}</td><td data-l="Screens">${esc(e[3])}</td></tr>`).join('');
+
+const btn=document.getElementById('copyEvents');const msg=document.getElementById('copyMsg');
+btn.addEventListener('click',async()=>{const json=JSON.stringify(EVENTS.map(e=>({event:e[0],fires_when:e[1],attributes:e[2],screens:e[3]})),null,2);
+ try{await navigator.clipboard.writeText(json);msg.textContent='Copied 14 events.';}catch(err){msg.textContent='Copy is blocked here; select the table instead.';}});
+
+document.querySelectorAll('.reveal').forEach((el,i)=>{setTimeout(()=>el.classList.add('in'),40+i*25);});
+
+const links=[...document.querySelectorAll('.nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const nav=document.getElementById('nav');
+function spy(){
+  let idx=0;
+  secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=110)idx=i;});
+  links.forEach((a,i)=>a.classList.toggle('on',i===idx));
+  const active=links[idx];
+  if(active){const l=active.offsetLeft,r=l+active.offsetWidth;
+    if(l<nav.scrollLeft||r>nav.scrollLeft+nav.clientWidth){nav.scrollTo({left:l-nav.clientWidth/2+active.offsetWidth/2,behavior:'smooth'});}}
+}
+window.addEventListener('scroll',spy,{passive:true});
+spy();
+}
+</script>
+</body>
+</html>
