@@ -213,6 +213,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Ref">D8</td><td data-l="Decision">The day-wise list has <strong>no buttons</strong>: no Load more, no Back to studying</td><td data-l="Effect">Earlier days load as the student scrolls; the back arrow exits</td></tr>
       <tr><td data-l="Ref">D9</td><td data-l="Decision"><strong>View all updates</strong> on the Home widget and under every card</td><td data-l="Effect">Opens the day-wise list at any point; back returns to the same card</td></tr>
       <tr><td data-l="Ref">D10</td><td data-l="Decision">Look follows <strong>option 3</strong>: light blue fade, centred header, stacked card with a faint topic illustration, dots instead of a “1 of 5” counter</td><td data-l="Effect">No counter or progress bar in the header</td></tr>
+      <tr><td data-l="Ref">D11</td><td data-l="Decision">List taps open a <strong>focused card view</strong>, not the full deck</td><td data-l="Effect">Unread tap → unread updates only, with a note saying so; read tap → that one card. Both return to the list</td></tr>
     </tbody>
   </table>
 </section>
@@ -301,11 +302,12 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <h3>Main path</h3>
   <ol class="steps">
     <li>Student taps the <strong>Recent updates</strong> card on Home (1.0). It opens at the first unread update of today.</li>
-    <li>On the first visit only, a <strong>swipe guide</strong> runs in two steps on dark curved panels from the screen edge: “Swipe left” from the right edge on the first card (2.1), then the mirrored “Swipe right” from the left edge on the next card (2.2). Swiping or tapping the panel both work.</li>
+    <li>On the first visit only, a <strong>swipe guide</strong> runs in two steps as a faint blue glow from the screen edge: “Swipe left” from the right edge on the first card (2.1), then the mirrored “Swipe right” from the left edge on the next card (2.2). Swiping or tapping the glow both work, and the card stays readable under it.</li>
     <li>The student moves through <strong>today’s deck</strong> (3.1) by swiping (left for next, right for previous) or with the round previous / next buttons, and swipes up for the <strong>details sheet</strong> (3.2). The share icon sends a link (3.3); <strong>View all updates</strong> under the card opens the day-wise list.</li>
     <li>After the last card, <strong>All caught up</strong> (4.1) offers View older updates, See all updates by day and Back to studying.</li>
     <li>The <strong>older deck</strong> (3.4) holds the updates from the previous 15 days, newest first. Its end screen (4.2) offers See all updates by day and Back to studying.</li>
     <li>The <strong>day-wise list</strong> (5.1) shows every update from the last 15 days under pinned day headings, with a red dot on unread ones, loading earlier days as the student scrolls. Tapping one opens it as a card.</li>
+    <li>From the list, tapping an <strong>unread</strong> update opens the <strong>unread view</strong> (5.2): unread updates only, with “Showing your unread updates · N left”, ending on Back to all updates (5.2a). Tapping a <strong>read</strong> update opens only that card (5.3); any swipe returns to the list.</li>
   </ol>
 </section>
 
@@ -395,26 +397,27 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <!-- 7 -->
 <section class="sec reveal" id="s7">
   <div class="sec-h"><span class="idx">07</span><h2>Swipe guide (first visit only)</h2></div>
-  <p class="sec-sub">Two steps that teach the gestures by having the student do them. A dark curved panel comes in from the edge the swipe starts at; the rest of the screen stays clear so the card shows.</p>
+  <p class="sec-sub">Two steps that teach the gestures by having the student do them. A faint blue glow comes in from the edge the swipe starts at, sitting in the card’s empty space so the update stays readable.</p>
   <h3>Panel anatomy</h3>
   <ol class="eng">
-    <li><strong>Curved panel</strong>: an ellipse 330 × 600 px, centred on the card area and pushed half off the screen, so about 170 px shows as a curve from the edge. Dark grey (#1E1E22 at 95%) along the curved side, fading to lighter grey (#707078 at 72%) toward the screen edge</li>
-    <li><strong>Icon</strong>: a white curved arrow above a white pointing hand, pointing the way to swipe. It nudges 10 px in that direction every 1.4 s; Reduce Motion keeps it still</li>
-    <li><strong>Text</strong> in white: the gesture in 20 px bold (“Swipe left”), what it does in 15 px over two lines, then “or tap here” in 12 px</li>
-    <li>The whole panel is <strong>tappable and swipeable</strong>. The clear part of the screen lets touches through to the card</li>
+    <li><strong>Glow</strong>: an ellipse 330 × 600 px, pushed half off the screen so about 170 px shows from the edge, starting 128 px from the top. Fill is a soft radial of #0A6FDD at 16% fading to clear, with no shadow, so the card shows through</li>
+    <li><strong>Icon</strong>: a #0A6FDD curved arrow above an outlined pointing hand (white fill), pointing the way to swipe. It nudges 10 px in that direction every 1.4 s; Reduce Motion keeps it still</li>
+    <li><strong>Text</strong> in blue with a soft white halo for legibility: the gesture in 17 px bold #0A6FDD (“Swipe left”), what it does in 13 px #0B3B82 on one line (“to see the next update”, “to go back”), then “or tap here” in 11 px</li>
+    <li>The whole glow is <strong>tappable and swipeable</strong>. The clear part of the screen lets touches through to the card</li>
   </ol>
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
-      <tr><td data-l="Screen"><span class="sid">2.1</span></td><td data-l="Sees">First card with the panel on the <strong>right edge</strong>: arrow pointing left, “Swipe left · to see the next update · or tap here”</td><td data-l="Interaction">Swipe left, or tap the panel → next card and 2.2</td></tr>
-      <tr><td data-l="Screen"><span class="sid">2.2</span></td><td data-l="Sees">Second card with the mirrored panel on the <strong>left edge</strong>: arrow pointing right, “Swipe right · to go back to the previous update · or tap here”</td><td data-l="Interaction">Swipe right, or tap the panel → back to the first card; guide done and <span class="ev">ru_coachmark_seen = true</span></td></tr>
+      <tr><td data-l="Screen"><span class="sid">2.1</span></td><td data-l="Sees">First card with the glow on the <strong>right edge</strong>: arrow pointing left, “Swipe left · to see the next update · or tap here”</td><td data-l="Interaction">Swipe left, or tap the glow → next card and 2.2</td></tr>
+      <tr><td data-l="Screen"><span class="sid">2.2</span></td><td data-l="Sees">Second card with the mirrored glow on the <strong>left edge</strong>: arrow pointing right, “Swipe right · to go back · or tap here”</td><td data-l="Interaction">Swipe right, or tap the glow → back to the first card; guide done and <span class="ev">ru_coachmark_seen = true</span></td></tr>
     </tbody>
   </table>
   <div class="note">
     <div class="lbl">Rules</div>
     <ul>
       <li>Shown once per student, on any device, until both steps are done. There is no Skip button.</li>
-      <li>Swiping up during the guide opens the details sheet and hides the panel; it comes back when the sheet closes.</li>
+      <li>Swiping up during the guide opens the details sheet and hides the glow; it comes back when the sheet closes.</li>
+      <li>Not shown on a single card opened from the list (5.3), where there is no next update.</li>
       <li>If today has a single update, step 1 leads to the end screen and step 2 is not shown.</li>
     </ul>
   </div>
@@ -456,9 +459,12 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <table>
     <thead><tr><th style="width:110px">Screen</th><th style="width:360px">What the student sees</th><th>Interaction → result</th></tr></thead>
     <tbody>
-      <tr><td data-l="Screen"><span class="sid">5.1</span></td><td data-l="Sees">Header “All updates · Last 15 days · newest first”. Day headings (“Today · Wed, 23 Dec · 5 updates”, “Mon, 22 Dec · 1 update” …) <strong>stay pinned at the top</strong> while that day’s rows scroll under them. Rows: headline (2 lines) and exam point (1 line). Unread rows carry a <strong>small red dot</strong> (#EB0000, 8 px); read rows show nothing. <strong>No buttons</strong> in the list</td><td data-l="Interaction">Row → that update as a card in its deck (today’s or older), counter at its position. Back → Home</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.1</span></td><td data-l="Sees">Header “All updates · Last 15 days · newest first”. Day headings (“Today · Wed, 23 Dec · 5 updates”, “Mon, 22 Dec · 1 update” …) <strong>stay pinned at the top</strong> while that day’s rows scroll under them. Rows: headline (2 lines) and exam point (1 line). Unread rows carry a <strong>small red dot</strong> (#EB0000, 8 px); read rows show nothing. <strong>No buttons</strong> in the list</td><td data-l="Interaction">Unread row → 5.2. Read row → 5.3. Back → where the list was opened from (Home or the same card)</td></tr>
       <tr><td data-l="Screen"><span class="sid">5.1a</span></td><td data-l="Sees">Near the bottom: a skeleton day heading and two skeleton rows while the next day loads</td><td data-l="Interaction">Loads one more day when the student is within 80 px of the end, or straight away if the list does not fill the screen. No Load more button</td></tr>
       <tr><td data-l="Screen"><span class="sid">5.1b</span></td><td data-l="Sees">End of the window: “That is every update from the last 15 days.”</td><td data-l="Interaction">Nothing more loads</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.2</span></td><td data-l="Sees">Unread view: the tapped update as a card, header subtitle “Unread updates”, and a white note above the card with a red dot: “Showing your unread updates · 6 left” (“· last one” on the final card). Dots count only the unread updates. No View all updates pill</td><td data-l="Interaction">Order: the tapped update, then unread updates further down the list, then any above it. Swipe or next → next unread; previous → back within the view; back arrow → 5.1</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.2a</span></td><td data-l="Sees">After the last unread update, the card becomes: blue check, “You’ve read all your unread updates”, “Nothing new is waiting. Go back to all updates to revise any of them, or get back to studying.” Buttons: <strong>Back to all updates</strong> (solid #0A6FDD, list icon) and <strong>Back to studying</strong> (light blue)</td><td data-l="Interaction">Back to all updates → 5.1 with no red dots left. Back to studying → the study plan</td></tr>
+      <tr><td data-l="Screen"><span class="sid">5.3</span></td><td data-l="Sees">Single card: only the tapped (read) update, subtitle “From all updates”, a note with a blue dot “Showing this update · swipe to go back”, one dot. No swipe guide</td><td data-l="Interaction">Any swipe, next, previous or back → 5.1</td></tr>
     </tbody>
   </table>
 </section>
@@ -481,6 +487,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Case">Shared link older than 15 days <span class="pill p-nice">Proposed</span></td><td data-l="Behaviour">Opens the card on its own with “This update is older than 15 days”; Back goes to Recent updates</td></tr>
       <tr><td data-l="Case">Student closes the app during the swipe guide</td><td data-l="Behaviour">The guide starts again from step 1 on the next open, until both steps are done</td></tr>
       <tr><td data-l="Case">List fails to load the next day</td><td data-l="Behaviour">The skeleton turns into “Couldn’t load earlier days” with Retry; the days already shown stay</td></tr>
+      <tr><td data-l="Case">Student leaves the unread view midway</td><td data-l="Behaviour">Updates already shown stay read; the next unread tap in the list builds a fresh view from what is still unread</td></tr>
+      <tr><td data-l="Case">A new update is published while the unread view is open</td><td data-l="Behaviour">Not added to the open view; it shows with a red dot in the list afterwards</td></tr>
       <tr><td data-l="Case">Text longer than the content limits</td><td data-l="Behaviour">The CMS blocks publishing; the card never scrolls</td></tr>
       <tr><td data-l="Case">Reduce Motion on</td><td data-l="Behaviour">No tilt or fly-out; cards change in place, the sheet appears without sliding</td></tr>
     </tbody>
@@ -490,7 +498,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <!-- 12 -->
 <section class="sec reveal" id="s12">
   <div class="sec-h"><span class="idx">12</span><h2>MoEngage events</h2></div>
-  <p class="sec-sub">15 events and 5 user attributes. Every event that involves a card also carries <span class="ev">update_date</span> and <span class="ev">deck</span> (today | older).</p>
+  <p class="sec-sub">15 events and 5 user attributes. Every event that involves a card also carries <span class="ev">update_date</span> and <span class="ev">deck</span> (today | older | unread | single).</p>
   <div class="note">
     <div class="lbl">Rules</div>
     <ul>
@@ -553,7 +561,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
 <!-- 14 -->
 <section class="sec reveal" id="s14">
   <div class="sec-h"><span class="idx">14</span><h2>Screen index</h2></div>
-  <p class="sec-sub">All 15 screens and states in the prototype.</p>
+  <p class="sec-sub">All 18 screens and states in the prototype.</p>
   <table>
     <thead><tr><th style="width:230px">Module</th><th>Screens</th></tr></thead>
     <tbody>
@@ -561,7 +569,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
       <tr><td data-l="Module">2 · Swipe guide (2)</td><td data-l="Screens">2.1 Swipe left for next · 2.2 Swipe right to go back</td></tr>
       <tr><td data-l="Module">3 · Update deck (5)</td><td data-l="Screens">3.1 Today’s card · 3.1a Dragging · 3.2 Details sheet · 3.3 Share · 3.4 Older deck</td></tr>
       <tr><td data-l="Module">4 · End screens (2)</td><td data-l="Screens">4.1 All caught up · 4.2 Last 15 days done</td></tr>
-      <tr><td data-l="Module">5 · Day-wise list (3)</td><td data-l="Screens">5.1 List · 5.1a Loading earlier days · 5.1b End of window</td></tr>
+      <tr><td data-l="Module">5 · Day-wise list (6)</td><td data-l="Screens">5.1 List · 5.1a Loading earlier days · 5.1b End of window · 5.2 Unread view · 5.2a Unread done · 5.3 Single card</td></tr>
     </tbody>
   </table>
 </section>
@@ -575,18 +583,18 @@ td:first-child{font-weight:500;color:var(--midnight)}
 const EVENTS=[
  ['ru_entry_opened','Recent updates opens from any entry point','entry_source: home_card | push | deeplink | shared_link · unread_today · opened_screen: deck_today | deck_older | list','1.0 → 3.1, 3.4, 5.1'],
  ['ru_coachmark_shown','A swipe guide step appears on a first visit','step: next | back · entry_source','2.1, 2.2'],
- ['ru_coachmark_completed','The student does the swipe the step asks for, or taps the panel','step: next | back · method: swipe | tap · seconds_on_step','2.1, 2.2'],
+ ['ru_coachmark_completed','The student does the swipe the step asks for, or taps the glow','step: next | back · method: swipe | tap · seconds_on_step','2.1, 2.2'],
  ['ru_update_viewed','A card comes on screen','update_id · position · deck_size · day_offset · verified · source_org · first_view','3.1, 3.4'],
  ['ru_update_swiped','The student moves to another card by swipe or button','update_id · direction: next | previous · method: swipe | button · seconds_on_card','3.1, 3.1a'],
  ['ru_details_opened','The details sheet opens','update_id · method: swipe_up | tap_hint','3.2'],
  ['ru_source_opened','Open source is tapped','update_id · source_org','3.2'],
  ['ru_update_shared','The link is handed to another app or copied. The phone does not report whether it was sent','update_id · channel: apps | copy_link','3.3'],
- ['ru_deck_completed','The student reaches an end screen','cards_viewed · deck_size · duration_sec','4.1, 4.2'],
+ ['ru_deck_completed','The student reaches an end card','cards_viewed · deck_size · duration_sec','4.1, 4.2, 5.2a'],
  ['ru_older_opened','View older updates is tapped','unread_older · from: end_today | home_card','4.1, 1.0a'],
- ['ru_list_opened','The day-wise list opens','from: home_cta | deck_cta | end_today | end_older | home_all_read','5.1'],
+ ['ru_list_opened','The day-wise list opens','from: home_cta | deck_cta | end_today | end_older | home_all_read | unread_end | single_card','5.1'],
  ['ru_list_loaded_more','Earlier days load as the student scrolls the list','days_loaded · oldest_day_offset','5.1a'],
- ['ru_list_item_opened','An update in the list is tapped','update_id · day_offset · was_read','5.1'],
- ['ru_back_to_studying','Back to studying is tapped','from: end_today | end_older','4.1, 4.2'],
+ ['ru_list_item_opened','An update in the list is tapped','update_id · day_offset · was_read · opens: unread_view | single_card · unread_count','5.1 → 5.2, 5.3'],
+ ['ru_back_to_studying','Back to studying is tapped','from: end_today | end_older | unread_end','4.1, 4.2, 5.2a'],
  ['ru_exited','The student leaves a deck before its end screen','screen · position · cards_viewed · duration_sec','3.1, 3.4']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
