@@ -132,8 +132,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <div class="hero-meta">
       <span class="hm">Android + iOS</span>
       <span class="hm">Entry: Home widget</span>
-      <span class="hm">Last 15 days</span>
-      <span class="hm">Two-step swipe guide</span>
+      <span class="hm">Last 10 days</span>
+      <span class="hm">Swipe guide, shown once</span>
       <span class="hm">Unread view</span>
       <span class="hm">15 MoEngage events</span>
     </div>
@@ -147,7 +147,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
     <a href="#s3">Rules</a>
     <a href="#s4">MoEngage events</a>
     <a href="#s5">User attributes</a>
-    <a href="#s6">Open questions</a>
+    <a href="#s6">Decisions</a>
   </div>
 </nav>
 
@@ -165,13 +165,13 @@ td:first-child{font-weight:500;color:var(--midnight)}
     </div>
     <div class="card">
       <div class="k">What it holds</div>
-      <h4>Every update from the last 15 days</h4>
-      <p>Today’s updates come first, then older ones, newest first. Every update is verified on an official source.</p>
+      <h4>The last 10 days as swipe decks</h4>
+      <p>Today’s updates first, then older ones from the last 10 days. Anything older stays in the day-wise list. Every update is verified on an official source.</p>
     </div>
     <div class="card">
       <div class="k">Share</div>
       <h4>A link to one update</h4>
-      <p>The share icon at the top of every card sends a link that opens the same card in NPrep.</p>
+      <p>The share icon on every card sends the link with: “Hey, did you hear about this recent update? {title}. Read more updates on NPrep: {link}”. Link only, no image.</p>
     </div>
     <div class="card">
       <div class="k">Prototype</div>
@@ -220,8 +220,8 @@ td:first-child{font-weight:500;color:var(--midnight)}
      <text x="315" y="216" fill="#6B7394">first visit: swipe guide</text>
      <text x="545" y="216" fill="#6B7394">end card</text>
      <text x="810" y="216" fill="#DDF0FF">primary · #0A6FDD</text>
-     <text x="545" y="82" fill="#6B7394">last 15 days</text>
-     <text x="545" y="358" fill="#6B7394">red dot on unread</text>
+     <text x="545" y="82" fill="#6B7394">last 10 days</text>
+     <text x="545" y="358" fill="#6B7394">keeps older updates</text>
      <text x="830" y="318" fill="#6B7394">unread updates only</text>
      <text x="830" y="406" fill="#6B7394">that update only</text>
     </g>
@@ -256,17 +256,17 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <h3>Step by step</h3>
   <ol class="steps">
     <li>On Home, the student taps the <strong>Recent Updates</strong> widget. It opens at the first unread update. <strong>View all updates</strong> under the widget opens the day-wise list instead.</li>
-    <li><strong>First visit only, step 1:</strong> a faint blue glow comes in from the right edge of the first card, with a blue arrow, a hand and “Swipe left to see the next update, or tap here”. It sits in the card’s empty space, so the update stays readable.</li>
-    <li><strong>Step 2:</strong> on the next card, the mirrored glow comes in from the left edge: “Swipe right to go back”. Swiping the card or tapping the glow both work, and each step ends when the student does it.</li>
+    <li><strong>Swipe guide, first card (shown once):</strong> a faint blue glow comes in from the right edge with a blue arrow, a hand and “Swipe left to see the next update, or tap here”. Whatever the student does next (a swipe, a tap, the next button, opening details or the list) ends it.</li>
+    <li><strong>Swipe guide, second card (shown once):</strong> the mirrored glow comes in from the left edge: “Swipe right to go back”. Again, any action ends it, and the guide never shows again.</li>
     <li>The student moves through today’s cards by swiping (left for next, right for previous) or with the round previous and next buttons at the bottom. Dots between the buttons show where they are.</li>
     <li>Every card has <strong>View all updates</strong> under it. It opens the day-wise list, and back returns to the same card.</li>
-    <li>Swiping up on a card opens a details sheet with key points, <strong>Cite as</strong> and <strong>Open source</strong>. Swiping down closes it.</li>
-    <li>After the last card of today, the card turns into <strong>You’re all caught up</strong> with <strong>View older updates</strong>, <strong>See all updates by day</strong> and <strong>Back to studying</strong> (the primary button, solid blue #0A6FDD).</li>
+    <li>Swiping up on a card opens a details sheet with key points, <strong>Cite as</strong> and <strong>Open source</strong>. The share icon sends the link with the default message.</li>
+    <li>After the last card of today, the card turns into <strong>You’re all caught up</strong> with <strong>View older updates</strong> (the last 10 days), <strong>See all updates by day</strong> and <strong>Back to studying</strong> (primary, solid blue #0A6FDD), which takes the student back to Home.</li>
     <li>After the last older card, the screen offers <strong>See all updates by day</strong> and <strong>Back to studying</strong>.</li>
-    <li>In the day-wise list, day headings stay pinned while scrolling and unread updates carry a small red dot. Earlier days load as the student scrolls.</li>
+    <li>In the day-wise list, day headings stay pinned while scrolling and unread updates carry a small red dot. Earlier days load as the student scrolls, including updates older than 10 days, which live only here. <strong>Back to studying</strong> is pinned at the bottom.</li>
     <li><strong>Tapping an unread update</strong> opens the unread view: that update first, then the other unread ones further down the list, then any above it. A note above the card says “Showing your unread updates · N left”, and the dots count only those updates. After the last one, the card says “You’ve read all your unread updates” with <strong>Back to all updates</strong> (primary) and Back to studying.</li>
     <li><strong>Tapping a read update</strong> opens only that card, with “Showing this update · swipe to go back”. Any swipe, next or back returns to the list.</li>
-    <li>When everything from the last 15 days is read, the Home widget opens the day-wise list directly.</li>
+    <li>When everything from the last 10 days is read, the Home widget opens the day-wise list directly.</li>
   </ol>
 </section>
 
@@ -277,17 +277,17 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <table>
     <thead><tr><th style="width:200px">Rule</th><th>Behaviour</th></tr></thead>
     <tbody>
-      <tr><td data-l="Rule">Swipe guide</td><td data-l="Behaviour">Two steps on the first visit, shown as a faint blue glow from the screen edge with a blue arrow, a hand and the words, so the card stays readable: <strong>swipe left</strong> for next on the first card (glow on the right edge), then the mirrored <strong>swipe right</strong> to go back on the next card (glow on the left edge). Swiping the card or tapping the glow both work; each step ends when the student does it. No Skip button. Saved to the account, so it never shows again on any device</td></tr>
-      <tr><td data-l="Rule">Where it opens</td><td data-l="Behaviour">First unread update of today. If today is read, the first unread older update. If all 15 days are read, the day-wise list</td></tr>
-      <tr><td data-l="Rule">15-day window</td><td data-l="Behaviour">Updates older than 15 days leave the decks and the list</td></tr>
+      <tr><td data-l="Rule">Swipe guide</td><td data-l="Behaviour">Shown <strong>once per student, on the first two cards only</strong>. First card: a faint blue glow from the right edge, “Swipe left to see the next update”. Second card: the mirrored glow from the left edge, “Swipe right to go back”. <strong>Any action ends each step</strong>: a swipe in either direction, a tap, the previous or next button, opening details or the list, or leaving. Saved to the account, so it never shows again on any device</td></tr>
+      <tr><td data-l="Rule">Where it opens</td><td data-l="Behaviour">First unread update of today. If today is read, the first unread older update. If all 10 days are read, the day-wise list</td></tr>
+      <tr><td data-l="Rule">10-day window</td><td data-l="Behaviour">The swipe decks hold the <strong>last 10 days</strong>. Older updates leave the decks and stay in the day-wise list</td></tr>
       <tr><td data-l="Rule">Read</td><td data-l="Behaviour">An update counts as read once its card has been on screen. Read state syncs across devices</td></tr>
       <tr><td data-l="Rule">Gestures</td><td data-l="Behaviour"><strong>Swipe left = next</strong>, swipe right = previous, swipe up = details. The round previous and next buttons do the same. On the first card, swiping right does nothing and the previous button is dimmed</td></tr>
-      <tr><td data-l="Rule">Day-wise list</td><td data-l="Behaviour">Day headings stay pinned while scrolling, newest day first. Unread rows show a small <strong>red dot</strong>; read rows show nothing. Earlier days load as the student scrolls: no Load more button and no buttons at the bottom; the back arrow exits</td></tr>
+      <tr><td data-l="Rule">Day-wise list</td><td data-l="Behaviour">Day headings stay pinned while scrolling, newest day first. Unread rows show a small <strong>red dot</strong>; read rows show nothing. Earlier days load as the student scrolls, with no Load more button. <strong>Back to studying</strong> is pinned at the bottom</td></tr>
       <tr><td data-l="Rule">Unread view</td><td data-l="Behaviour">Opened by tapping an unread update in the list. Unread updates only, with “Showing your unread updates · N left”. Ends on <strong>Back to all updates</strong></td></tr>
       <tr><td data-l="Rule">Single card</td><td data-l="Behaviour">Opened by tapping a read update in the list. Only that card, with “Showing this update · swipe to go back”. Any swipe returns to the list</td></tr>
       <tr><td data-l="Rule">Details sheet</td><td data-l="Behaviour">Closes with a swipe down, a tap outside it, the ×, or Android back</td></tr>
-      <tr><td data-l="Rule">Share</td><td data-l="Behaviour">Sends a link to that update. The link opens the same card in NPrep, or the store if the app is not installed</td></tr>
-      <tr><td data-l="Rule">Back to studying</td><td data-l="Behaviour">Primary button, solid blue <strong>#0A6FDD</strong>, on both end cards</td></tr>
+      <tr><td data-l="Rule">Share</td><td data-l="Behaviour"><strong>Link only</strong>, no image. Default message: “Hey, did you hear about this recent update? {title}. Read more updates on NPrep: {link}”. The link opens the same card in NPrep, or the store if the app is not installed</td></tr>
+      <tr><td data-l="Rule">Back to studying</td><td data-l="Behaviour">Primary button, solid blue <strong>#0A6FDD</strong>, on both end cards and pinned at the bottom of the day-wise list. Takes the student back to <strong>Home</strong></td></tr>
     </tbody>
   </table>
 </section>
@@ -310,7 +310,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
   <table>
     <thead><tr><th style="width:230px">Attribute</th><th style="width:110px">Type</th><th>Set when</th><th>Used for</th></tr></thead>
     <tbody>
-      <tr><td data-l="Attribute"><span class="ev">ru_coachmark_seen</span></td><td data-l="Type">boolean</td><td data-l="Set when">Both swipe guide steps done</td><td data-l="Used for">Never showing the guide twice</td></tr>
+      <tr><td data-l="Attribute"><span class="ev">ru_coachmark_seen</span></td><td data-l="Type">boolean</td><td data-l="Set when">The second guide step ends</td><td data-l="Used for">Never showing the guide again</td></tr>
       <tr><td data-l="Attribute"><span class="ev">ru_last_opened_at</span></td><td data-l="Type">datetime</td><td data-l="Set when">Each <span class="ev">ru_entry_opened</span></td><td data-l="Used for">“New updates are waiting” push for students who skip a day</td></tr>
       <tr><td data-l="Attribute"><span class="ev">ru_unread_count</span></td><td data-l="Type">number</td><td data-l="Set when">Daily publish, and after each session</td><td data-l="Used for">Push audience and the Home widget chip</td></tr>
       <tr><td data-l="Attribute"><span class="ev">ru_updates_read_total</span></td><td data-l="Type">number</td><td data-l="Set when">Each first view of an update</td><td data-l="Used for">Habit and streak campaigns</td></tr>
@@ -325,16 +325,17 @@ td:first-child{font-weight:500;color:var(--midnight)}
 
 <!-- 6 -->
 <section class="sec reveal" id="s6">
-  <div class="sec-h"><span class="idx">06</span><h2>Open questions</h2></div>
+  <div class="sec-h"><span class="idx">06</span><h2>Decisions</h2></div>
+  <p class="sec-sub">Answers to the open questions.</p>
   <table>
-    <thead><tr><th style="width:420px">Question</th><th>Current assumption</th></tr></thead>
+    <thead><tr><th style="width:420px">Question</th><th>Decision</th></tr></thead>
     <tbody>
-      <tr><td data-l="Question">Window length: the brief mentions both 10 and 15 days</td><td data-l="Assumption">15 days</td></tr>
-      <tr><td data-l="Question">Where updates older than 15 days live (the brief names another study section)</td><td data-l="Assumption">They leave Recent updates; the destination needs confirming</td></tr>
-      <tr><td data-l="Question">Should read updates also show in Home’s recent activity?</td><td data-l="Assumption">Not in this release</td></tr>
-      <tr><td data-l="Question">Should the day-wise list keep a Back to studying button?</td><td data-l="Assumption">No buttons in the list; the back arrow exits</td></tr>
-      <tr><td data-l="Question">Share format: a link, or an image of the card plus a link</td><td data-l="Assumption">A link that opens the card</td></tr>
-      <tr><td data-l="Question">Where Back to studying goes</td><td data-l="Assumption">The student’s study plan</td></tr>
+      <tr><td data-l="Question">Window length</td><td data-l="Decision"><strong>10 days</strong></td></tr>
+      <tr><td data-l="Question">Where updates older than the window live</td><td data-l="Decision">Only in the day-wise list</td></tr>
+      <tr><td data-l="Question">Should read updates also show in Home’s recent activity?</td><td data-l="Decision">No</td></tr>
+      <tr><td data-l="Question">Should the day-wise list keep a Back to studying button?</td><td data-l="Decision">Yes, pinned at the bottom</td></tr>
+      <tr><td data-l="Question">Share format</td><td data-l="Decision">Link only, with the default message “Hey, did you hear about this recent update? {title}. Read more updates on NPrep: {link}”</td></tr>
+      <tr><td data-l="Question">Where Back to studying goes</td><td data-l="Decision">Home</td></tr>
     </tbody>
   </table>
 </section>
@@ -348,7 +349,7 @@ td:first-child{font-weight:500;color:var(--midnight)}
 const EVENTS=[
  ['ru_entry_opened','Recent updates opens from any entry point','entry_source: home_card | push | deeplink | shared_link · unread_today · opened_screen: deck_today | deck_older | list'],
  ['ru_coachmark_shown','A swipe guide step appears (first visit)','step: next | back · entry_source'],
- ['ru_coachmark_completed','The student does the swipe the step asks for, or taps the glow','step: next | back · method: swipe | tap · seconds_on_step'],
+ ['ru_coachmark_completed','Any action while a guide step shows ends it','step: next | back · method: swipe | tap | button | details | list | back · seconds_on_step'],
  ['ru_update_viewed','A card comes on screen','update_id · position · deck_size · day_offset · verified · source_org · first_view'],
  ['ru_update_swiped','The student moves to another card by swipe or button','update_id · direction: next | previous · method: swipe | button · seconds_on_card'],
  ['ru_details_opened','The details sheet opens','update_id · method: swipe_up | tap_hint'],
@@ -359,7 +360,7 @@ const EVENTS=[
  ['ru_list_opened','The day-wise list opens','from: home_cta | deck_cta | end_today | end_older | home_all_read | unread_end | single_card'],
  ['ru_list_loaded_more','Earlier days load as the student scrolls the list','days_loaded · oldest_day_offset'],
  ['ru_list_item_opened','An update in the list is tapped','update_id · day_offset · was_read · opens: unread_view | single_card'],
- ['ru_back_to_studying','Back to studying is tapped','from: end_today | end_older | unread_end'],
+ ['ru_back_to_studying','Back to studying is tapped (goes to Home)','from: end_today | end_older | unread_end | list'],
  ['ru_exited','The student leaves before an end card','screen · position · cards_viewed · duration_sec']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
